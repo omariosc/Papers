@@ -1,0 +1,6 @@
+procedure,studies,total_patients,complications,negative_rate,operative_time,evidence_strength
+Appendectomy,5,225000,No difference,Higher with GS (RR 1.58),Longer with PS (+3 min),Strong
+Cholecystectomy,2,20000,Volume-dependent,Not reported,Not reported,Moderate
+Thyroidectomy,1,2031,No difference,N/A,Not reported,Limited
+Pilonidal sinus,1,61,Lower with PS,N/A,Not reported,Limited
+Ileoanal pouch,1,785,No difference,N/A,Not reported,Limited

@@ -1,0 +1,66 @@
+COMPREHENSIVE MERGE AND SCREENING REPORT
+Generated: 2025-09-02 10:03:48
+============================================================
+
+INCLUSION BREAKDOWN BY SOURCE:
+  zotero: 12 papers included
+  google-scholar: 2 papers included
+  extra: 3 papers included
+
+TOTAL MERGED: 15 unique papers
+DUPLICATES REMOVED: 2
+============================================================
+
+EXCLUSION BREAKDOWN BY SOURCE AND REASON:
+
+ZOTERO EXCLUSIONS:
+Total excluded: 56
+  2_Exclude_SC: 37 (66.1%) - Single specialty/no comparison
+  6_Exclude_NR: 12 (21.4%) - Not relevant
+  3_Exclude_TR: 7 (12.5%) - Trainees/residents only
+
+GOOGLE SCHOLAR EXCLUSIONS:
+Total excluded: 66
+  11_Exclude_NoFT: 57 (86.4%) - No full text available
+  2_Exclude_SC: 8 (12.1%) - Single specialty/no comparison
+  6_Exclude_NR: 1 (1.5%) - Not relevant
+
+EXTRA EXCLUSIONS:
+Total excluded: 10
+  8_Exclude_Date: 6 (60.0%) - Outside date range (2020-2025)
+  6_Exclude_NR: 4 (40.0%) - Not relevant
+
+============================================================
+OVERALL EXCLUSION SUMMARY:
+  11_Exclude_NoFT: 57 (43.2%) - No full text available
+  2_Exclude_SC: 45 (34.1%) - Single specialty/no comparison
+  6_Exclude_NR: 17 (12.9%) - Not relevant
+  3_Exclude_TR: 7 (5.3%) - Trainees/residents only
+  8_Exclude_Date: 6 (4.5%) - Outside date range (2020-2025)
+
+Total papers excluded: 132
+Total papers included: 15
+Overall inclusion rate: 10.2%
+
+============================================================
+PDF COLLECTION STATUS:
+  Found: 0
+  Not found: 15
+  Copied to included/: 0
+
+PAPERS MISSING PDFs:
+  1. Statewide Analysis of Pediatric Appendicitis Outcomes by Ped
+  2. Who should perform pediatric laparoscopic cholecystectomies?
+  3. Practice Patterns in the Operative Management of Pediatric T
+  4. Difference in Postoperative Outcomes and Perioperative Resou
+  5. Effect of Physician Specialty Training on Pediatric Appendec
+  6. Analysis of Pediatric Surgery Using the National Healthcare 
+  7. Practice patterns in imaging guidance for ECMO cannulation: 
+  8. Towards defining the surgical workforce for children: A geos
+  9. Pilonidal sinus in adolescence: is there an ideal surgical a
+  10. Rates of Complications After Appendectomy in Children and Ad
+  11. Practice Patterns and Outcomes of Pediatric Thyroid Surgery:
+  12. Temporal trends in ileoanal pouch surgery for paediatric ons
+  13. Cholecystectomies performed in children by pediatric surgeon
+  14. The Impact of General Surgeons on Pediatric Surgical Practic
+  15. Effect of physician specialty training on pediatric appendec

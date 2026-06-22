@@ -1,0 +1,55 @@
+% Motion Analysis Metrics for Surgical Skill Assessment
+% Modified to stay on one page with [p] placement
+
+\begin{table}[b!]
+\centering
+\caption{\textbf{Motion Analysis Metrics for Surgical Skill Assessment.} Commonly studied kinematic metrics with definitions and units.}
+\label{tab:motion-metrics}
+\footnotesize
+\begin{tabular}{p{4cm}p{8cm}p{2.5cm}}
+\toprule
+\textbf{Metric} & \textbf{Definition / Formula} & \textbf{Units} \\
+\midrule
+
+\textbf{Total Path Length} & Sum of distances traveled by instrument tip: $L = \sum_{t=1}^{T-1} \sqrt{(\Delta x)^2 + (\Delta y)^2 + (\Delta z)^2}$\textsuperscript{a} & cm or mm \\
+
+\textbf{Average Velocity} & Total path length divided by total motion time & cm/s \\
+
+\textbf{Number of Movements} & Count of discrete motions (velocity threshold-based) & count \\
+
+\textbf{Task Time} & Duration to complete procedure & seconds \\
+
+\textbf{Idle Time} & Total time instruments not moving (velocity $\approx$ 0) & seconds \\
+
+\textbf{Time in Motion} & Percentage of task time actively moving & \% \\
+
+\textbf{Economy of Motion} & Ratio of optimal path to actual path & ratio or \% \\
+
+\textbf{Average Acceleration} & Mean magnitude of acceleration: $\bar{a} = \frac{1}{T}\sum ||\mathbf{a}(t)||$\textsuperscript{b} & cm/s$^2$ \\
+
+\textbf{Jerk} & Integrated squared jerk normalised: $J = \frac{1}{2} \int (\dddot{\mathbf{x}})^2 dt \cdot \frac{T^5}{L^2}$\textsuperscript{c} & - \\
+
+\textbf{Spectral Arc Length} & Smoothness from frequency spectrum of velocity (negative arc length over normalised frequency) & - \\
+
+\textbf{Number of Submovements} & Count of distinct velocity peaks in trajectory (scattershot algorithm) & count \\
+
+\textbf{Bimanual Coordination} & Time both hands active simultaneously versus one hand idle & \% time \\
+
+\textbf{Depth Perception Error} & Distance from optimal path in depth axis / overshoot & cm \\
+
+\textbf{Peak Velocity} & Maximum instantaneous velocity & cm/s \\
+
+\textbf{Workspace Volume} & 3D volume within which surgeon operates (convex hull) & cm$^3$ \\
+
+\textbf{Tissue Contact Force} & Force applied (mean, peak, variability) & Newton (N) \\
+
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\scriptsize
+\textsuperscript{a}$T$ is the total number of time steps, and $\Delta x$, $\Delta y$, $\Delta z$ represent the changes in x, y, and z coordinates between consecutive time points, computed using the 3D Euclidean distance formula.\\[0.3em]
+\textsuperscript{b}$T$ is the total number of time steps, $\mathbf{a}(t)$ is the acceleration vector at time $t$, and $||\mathbf{a}(t)||$ represents the Euclidean norm (magnitude) of the acceleration vector.\\[0.3em]
+\textsuperscript{c}$\dddot{\mathbf{x}}$ is the third derivative of position (jerk vector), $T$ is task duration, and $L$ is total path length. The normalisation factor $T^5/L^2$ makes the metric dimensionless and independent of task speed and scale.
+\normalsize
+\end{table}

@@ -1,0 +1,139 @@
+% AI-Based Object Detection Architectures for Surgical Tool Detection
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{\textbf{Object Detection Architectures for Surgical Tool Detection.} Comprehensive comparison of modern object detection models applied to laparoscopic instrument detection, evaluated for accuracy, speed, and LMIC deployment feasibility.}
+\label{tab:ai-detection-architectures}\\
+\toprule
+\textbf{Model} & \textbf{Year} & \textbf{Type} & \textbf{Params (M)} & \textbf{GFLOPs} & \textbf{mAP COCO} & \textbf{Surgical mAP} & \textbf{FPS (GPU)} & \textbf{FPS (Jetson)} & \textbf{Anchor} & \textbf{LMIC Feasibility} \\
+\midrule
+\endfirsthead
+
+\multicolumn{11}{c}{\textit{\small (Table \ref{tab:ai-detection-architectures} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Model} & \textbf{Year} & \textbf{Type} & \textbf{Params (M)} & \textbf{GFLOPs} & \textbf{mAP COCO} & \textbf{Surgical mAP} & \textbf{FPS (GPU)} & \textbf{FPS (Jetson)} & \textbf{Anchor} & \textbf{LMIC Feasibility} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{11}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{11}{l}{\textbf{Two-Stage Detectors}} \\
+\midrule
+
+Faster R-CNN & 2015 & Two-stage & 50 (Res50) & 200 & 70--76\% & Cholec80: 90\% F1, m2cai16: 84\% & 5--15 & 1 & Yes (RPN) & ★★☆☆☆ Low (too slow) \\
+
+Mask R-CNN & 2017 & Two-stage + Seg & 44 (Res50) & 250 & 38\% (bbox) & EndoVis2017: 80\% mAP, 98.9\% AP classification & 5 & 0.5 & Yes & ★☆☆☆☆ Very Low (heavy) \\
+
+\midrule
+\multicolumn{11}{l}{\textbf{One-Stage Detectors (YOLO Family)}} \\
+\midrule
+
+YOLOv2 & 2016 & One-stage & 50 & 17 & 76.8\% (VOC) & 70--80\% mAP & 40--60 & 10 (TX2) & Yes & ★★★☆☆ Moderate \\
+
+YOLOv3 & 2018 & One-stage & 62 & 140 & 57.9\% (AP@0.5) & Cholec80: 88\%, EndoVis2019: 90\% F1 & 30 & 8 (FP16) & Yes & ★★★☆☆ Moderate \\
+
+YOLOv5n & 2020 & One-stage & 1.9 & 4.5 & 37.3\% & Cholec80: ~85\% (small variant) & 140 & 15--20 & Auto-anchor & ★★★★★ Excellent \\
+
+YOLOv5s & 2020 & One-stage & 7.5 & 17.3 & 45.4\% & Cholec80: 95\% F1 & 45 & 8--10 & Auto-anchor & ★★★★★ Excellent \\
+
+YOLOv5l & 2020 & One-stage & 46 & 109 & 68.0\% (AP@0.5) & Cataract: 98\% AP & 45 & 2 & Auto-anchor & ★★★☆☆ Moderate \\
+
+YOLOv7 & 2022 & One-stage & 36.9 & 105 & 51.2\% & Custom: 97\% F1 (3\% better than v5) & 65 & 8 (tiny) & Yes & ★★★★☆ High \\
+
+YOLOv8n & 2023 & Anchor-free & 3.2 & 8.7 & 37.3\% & EndoVis2017: 85.7\% & 140 & 30 (Orin Nano) & No & ★★★★★ Excellent \\
+
+YOLOv8s & 2023 & Anchor-free & 11.2 & 28.6 & 44.9\% & m2cai16: 92.1\% F1 & 90 & 15 (Xavier) & No & ★★★★★ Excellent \\
+
+YOLOv8m & 2023 & Anchor-free & 25.9 & 78.9 & 50.2\% & Cholec80: 89.3\% & 65 & 4--6 & No & ★★★☆☆ Moderate \\
+
+YOLOv11n & 2024 & Anchor-free & ~3 & ~8 & ~38\% & Not yet published & ~140 & ~20 & No & ★★★★★ Excellent \\
+
+\midrule
+\multicolumn{11}{l}{\textbf{Other One-Stage Detectors}} \\
+\midrule
+
+SSD (VGG16) & 2016 & One-stage & 26 & 35 & 74.3\% (VOC) & 14-tool dataset: 75\% mAP, 30 FPS & 46 & 15 (Mobile) & Yes & ★★★☆☆ Moderate \\
+
+RetinaNet & 2017 & One-stage & 34 (Res50) & 200 & 39.1\% & Cataract (initial): used but not reported & 5 & 1 & Yes & ★☆☆☆☆ Very Low \\
+
+EfficientDet-D0 & 2020 & One-stage & 3.9 & 2.5 & 34\% & Endoscopy artifact: ~YOLOv5-small & 15--20 & 10 (Xavier) & Yes & ★★★★☆ High \\
+
+\midrule
+\multicolumn{11}{l}{\textbf{Transformer-Based Detectors}} \\
+\midrule
+
+DETR & 2020 & Transformer & 41 & 86 & 42\% & 2023 study: 90\% mAP (better occlusion) & 12 & ~2 & No & ★★☆☆☆ Low \\
+
+Deformable DETR & 2021 & Transformer & 40 & ~180 & ~48\% & Improved small object detection & ~10 & ~1 & No & ★★☆☆☆ Low \\
+
+RT-DETR & 2023 & Transformer & 32 & ~100 & ~53\% & Real-time capable, not widely tested & ~30 & ~5 & No & ★★★☆☆ Moderate \\
+
+\end{longtable}
+\end{landscape}
+\normalsize
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Object Detection Architecture Characteristics.} Additional details on training requirements, strengths, weaknesses, and key surgical applications for major detection architectures.}
+\label{tab:ai-detection-characteristics}
+\footnotesize
+\begin{tabular}{p{2cm}p{2cm}p{2.5cm}p{3cm}p{3cm}p{2.5cm}}
+\toprule
+\textbf{Model} & \textbf{Training Data} & \textbf{Pretrain Source} & \textbf{Strengths} & \textbf{Weaknesses} & \textbf{Key Surgical Studies} \\
+\midrule
+
+\textbf{Faster R-CNN} & 1000+ images & ImageNet + COCO & High accuracy, robust to multiple objects, widely used baseline & Very slow (5--15 FPS), requires RPN, heavy memory & EndoVis15, m2cai16, Cholec80 detection studies \\
+
+\textbf{Mask R-CNN} & 1000+ images & ImageNet + COCO (mask) & Pixel-level segmentation, high accuracy for both detection and segmentation & Very heavy (250 GFLOPs), slow (5 FPS), overkill if only bbox needed & EndoVis2017 winners (0.8 mAP mask), Lee et al. 2021 (98.9\% AP) \\
+
+\textbf{YOLOv3} & Moderate (2000+) & ImageNet + COCO & Good accuracy-speed balance, multi-scale detection, widely documented & Relatively heavy (140 GFLOPs), moderate parameters, struggles with heavy occlusion & EndoVis2019 (90\% F1), Cholec80 (88\% mAP), Reiter 2019 \\
+
+\textbf{YOLOv5n/s} & Moderate (2000+) & COCO & Easy to use, small variants extremely fast, mosaic augmentation, good documentation & Minor controversy (not formal paper), struggles with extreme occlusion (tool tip only) & Cholec80 (95\% F1), Cataract (98\% AP), Tomazevic 2022 (vs Mask R-CNN) \\
+
+\textbf{YOLOv7} & Moderate to high & COCO & SOTA real-time accuracy in 2022, excellent for small objects and crowded scenes, strong benchmark & Larger model, more VRAM needed, deployment harder (tiny version available) & Custom surgical dataset (97\% F1, +3\% vs YOLOv5), Thienpong 2023 \\
+
+\textbf{YOLOv8n/s/m} & ~5000+ for fine-tune & COCO & Excellent speed-accuracy tradeoff, anchor-free (simpler training), robust to occlusion, easy deployment (ONNX/TensorRT) & Struggles with extremely small tool tips at distance in 4K feeds, no built-in temporal smoothing & Cholec80 (89.3\%), m2cai16 (92.1\% F1), EndoVis2017 (85.7\%), Wang et al. 2023, Li 2023 \\
+
+\textbf{SSD (Mobile)} & Few thousand & ImageNet & Lightweight, MobileNet-SSD runs on CPU, straightforward architecture & Struggles with small objects (tools far from camera), outperformed by newer YOLO/RetinaNet & 2018 surgical 14-tool dataset (75\% mAP, 30 FPS), Jiann-Der Lee 2021 \\
+
+\textbf{RetinaNet} & Large preferred & ImageNet + COCO & High detection accuracy, focal loss helps class imbalance (rare tool detection) & Very slow (5 FPS), high memory with large FPN, not real-time & Cataract instrument detection (Arno 2023 initial model), Mehta 2018 \\
+
+\textbf{EfficientDet-D0} & Moderate & ImageNet (EffNet) + COCO & Very parameter-efficient, decent accuracy for low compute, scales up to high accuracy & Smaller models may underperform YOLOv5 of similar size, sensitive to hyperparameters, not extensively validated in surgical & Endoscopy artifact detection (2020), some passing mention in challenges \\
+
+\textbf{DETR} & Large & ImageNet + COCO & End-to-end (no NMS/anchors), global context via transformers, better occlusion handling & Very slow convergence, requires large datasets, computationally heavy, not real-time & 2023 study (90\% mAP, improved occluded instruments), research prototypes \\
+
+\textbf{RT-DETR} & Moderate & COCO & Real-time capable transformer, end-to-end, uncertainty-minimal query selection, efficient hybrid encoder & Higher latency than YOLO, still relatively new (2024), not widely tested in surgical domain & Not widely reported in surgical literature yet, promising for future \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{LMIC Deployment Recommendations for Object Detection Models.} Prioritised recommendations based on hardware availability, accuracy requirements, and resource constraints.}
+\label{tab:ai-detection-lmic-recommendations}
+\footnotesize
+\begin{tabular}{p{1.5cm}p{2.5cm}p{1.5cm}p{4cm}p{3cm}}
+\toprule
+\textbf{Tier} & \textbf{Model} & \textbf{Hardware} & \textbf{Target Context} & \textbf{Rationale} \\
+\midrule
+
+\textbf{Tier 1} & YOLOv5n, YOLOv8n & Pi + Coral USB (\$110), Jetson Nano (\$100) & Primary clinics, basic training & \textcolor{red}{Ultra-low-cost, 15--30 FPS, 75--85\% accuracy, proven on edge devices} \\
+
+\textbf{Tier 2} & YOLOv5s, YOLOv8s & Jetson Orin Nano (\$299) & District hospitals, comprehensive assessment & \textcolor{red}{Best price-performance (60--80 FPS, 85--90\% accuracy), TensorRT INT8 optimisation} \\
+
+\textbf{Tier 3} & YOLOv7, YOLOv8m & Jetson Xavier NX (\$399), Orin NX (\$499) & Regional/teaching hospitals, research & High accuracy (90--95\%), real-time on moderate hardware, advanced analytics \\
+
+\textbf{Research} & Faster R-CNN, Mask R-CNN, DETR & Desktop GPU (RTX 3080+, \$700+) & Well-funded research institutions & Highest accuracy (90--98\%) but too slow for real-time, requires powerful GPU, not scalable \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

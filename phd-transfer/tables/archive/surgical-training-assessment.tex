@@ -1,0 +1,67 @@
+% Combined Surgical Training Assessment Tables
+% Traditional frameworks + motion metrics + tracking technology
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{p{3.5cm}p{1.2cm}p{6cm}p{6cm}p{6cm}}
+\caption{\textbf{Traditional Surgical Assessment Frameworks: Comprehensive Comparison.} Major structured assessment tools for surgical technical skills, including key domains and limitations.}
+\label{tab:traditional-frameworks-combined}\\
+\toprule
+\textbf{Framework} & \textbf{Year} & \textbf{Domains / Criteria} & \textbf{Key Limitations} & \textbf{Critical Issues} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{c}{\textit{\small (Table \ref{tab:traditional-frameworks-combined} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Framework} & \textbf{Year} & \textbf{Domains / Criteria} & \textbf{Key Limitations} & \textbf{Critical Issues} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\textbf{OSATS} (Objective Structured Assessment of Technical Skills) & 1997 & How surgeons handle tissue, timing and efficiency of movements, use of instruments, knowledge of procedure, working with assistants, flow of operation, overall procedure quality & Relies on subjective judgment; requires expert surgeons to rate performance; time-intensive; expert raters may disagree on scores & Expert raters disagree on approximately 21\% of assessments, yet this is considered the ``gold standard'' for surgical skill evaluation \\
+
+\textbf{GRS} (Global Rating Scale) & 2007 & General surgical skills (varies between 5--8 domains depending on adaptation to specific procedures) & Too generic to provide specific feedback; still relies on subjective assessment; varies significantly between different institutions & Provides vague feedback such as ``improve tissue handling'' without clear guidance on what to practice \\
+
+\textbf{FLS} (McGill Inanimate System for Training and Evaluation of Laparoscopic Skills / Fundamentals of Laparoscopic Surgery) & 2004 & Five standardised tasks: moving objects with graspers, cutting precisely, tying knots outside body, tying knots outside then placing inside, tying knots entirely inside body & Only tests basic tasks on artificial models, not real procedures; expensive equipment (\$15,000--30,000) limits access & Most reliable system but cost prevents widespread use. Low-cost versions (\$50--200) work almost as well, questioning need for expensive version \\
+
+\textbf{GOALS} (Global Operative Assessment of Laparoscopic Skills) & 2005 & Understanding depth in 2D view, using both hands together, working efficiently, handling tissue gently, working independently & Only assesses general laparoscopic skills, not specific procedures; requires expert raters & Very similar to OSATS (92\% overlap), suggesting it may be unnecessarily duplicative \\
+
+\textbf{GEARS} (Global Evaluative Assessment of Robotic Skills) & 2012 & Understanding depth, using both hands together, working efficiently, controlling force applied, controlling robotic arms, working independently & Only applicable to robotic surgery; not widely adopted outside specialised robotic training programs & Requires \$1--2 million da Vinci robot system, making it irrelevant for 95\% of global surgeons who lack access \\
+
+\textbf{ASSET} (Arthroscopic Surgical Skill Evaluation Tool) & 2013 & Handling instruments, moving camera, judging depth, positioning instruments properly, using optics, respecting tissue, maintaining workflow, quality of result, overall performance & Mostly tested on simulators rather than real operating rooms; many domains overlap & Very high consistency between items suggests some criteria may be measuring the same underlying skill \\
+
+\textbf{ICSAD} (Imperial College Surgical Assessment Device) & 2002 & Distance instruments travel, number of movements made, time taken, smoothness of motion (measured by sensors, not human judgment) & Requires expensive electromagnetic tracking equipment; metal instruments interfere with sensors; only measures limited aspects of skill & Perfectly objective but cost and technical limitations prevent practical use, motivating development of camera-based alternatives \\
+
+\end{longtable}
+\end{landscape}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Critical Analysis for Surgical Assessment Validity.} Synthesis of key limitations and implications from traditional framework comparison.}
+\label{tab:assessment-validity-paradox}
+\footnotesize
+\begin{tabular}{p{3.5cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Limitation} & \textbf{Evidence} & \textbf{Implications for AI \& LMIC} \\
+\midrule
+
+\textbf{Gold Standard Shows Significant Disagreement} & OSATS reliability (ICC 0.64-0.80) means 20-36\% of variance is unexplained by true skill. Expert raters disagree on approximately 1 in 5 assessments. & AI systems achieving 79\% accuracy match or exceed human inter-rater reliability, making them comparable to the current human baseline rather than inferior to it. \\
+
+\textbf{High Reliability Comes at Cost of Accessibility} & MISTELS achieves near-perfect reliability (ICC 0.998) but costs \$15,000-30,000, limiting access to fewer than 5\% of global training programs. Low-cost replicas (\$50-200) achieve 85-90\% reliability. & For resource-constrained settings, ``good enough'' reliability of 85-90\% at \$50-200 deployed widely provides greater benefit than perfect reliability at \$15,000-30,000 available only to elite institutions. \\
+
+\textbf{Objective Measurement Requires Expensive Equipment} & ICSAD provides perfectly objective measurement (no rater disagreement) but costs \$15,000-50,000 and suffers from metal interference. OSATS costs nothing (requires only expert time) but has subjective variability (ICC 0.64-0.80). & Vision-based AI could combine objectivity (eliminating rater disagreement through consistent algorithms) with accessibility (camera-based systems costing \$0-300 using existing smartphones or webcams). \\
+
+\textbf{Advanced Technology Irrelevant to Most Training Contexts} & GEARS has excellent measurement properties but applies only to robotic surgery requiring \$1-2 million da Vinci systems accessible to fewer than 5\% of global surgeons. & Most surgical skill research focuses on high-technology contexts inaccessible to resource-constrained settings. Research should prioritize laparoscopic and open surgical skills on low-cost platforms relevant to 95\% of global training. \\
+
+\textbf{Assessment Tools May Measure Overlapping Skills} & GOALS correlates very highly (r=0.92) with OSATS, suggesting 85\% shared variance. ASSET shows very high internal consistency suggesting items may be redundant. & Assessment frameworks may not need 5-9 separate domains. Could potentially reduce to 2-3 core components for efficiency without losing ability to distinguish skill levels. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

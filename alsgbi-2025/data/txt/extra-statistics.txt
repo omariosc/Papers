@@ -1,0 +1,25 @@
+EXTRA PAPERS SCREENING STATISTICS
+============================================================
+Generated: 2025-09-01 23:32:28
+Screening Mode: Keyword-based (fallback)
+Year Range: 2020-2025
+
+SUMMARY
+----------------------------------------
+Total entries: 13
+Included: 5 (38.5%)
+Excluded: 8 (61.5%)
+
+EXCLUSION BREAKDOWN
+----------------------------------------
+7_Exclude_Year                        6 (75.0%)
+2_Exclude_PedOnly                     1 (12.5%)
+2_Exclude_NoBothGroups                1 (12.5%)
+
+INCLUDED PAPERS
+----------------------------------------
+1. [2023] Difference in Postoperative Outcomes and Perioperative Resource Utilization Between General Surgeons and Pediatric Surgeons: A Systematic Review
+2. [2022] Are Kids More Than Just Little Adults? A Comparison of Surgical Outcomes
+3. [2022] The Impact of General Surgeons on Pediatric Surgical Practice in North Carolina: The Reality of Pediatric Surgical Care Delivery
+4. [2024] Effect of physician specialty training on pediatric appendectomy outcomes: an NSQIP-P analysis
+5. [2023] Pediatric vs Adult or Mixed Trauma Centers in Children Admitted to Hospitals Following Trauma: A Systematic Review and Meta-Analysis

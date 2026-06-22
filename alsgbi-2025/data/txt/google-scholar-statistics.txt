@@ -1,0 +1,11 @@
+GOOGLE SCHOLAR ABSTRACT SCREENING STATISTICS
+Generated: 2025-09-02 00:15:37
+============================================================
+
+Total papers screened: 68
+Included for full-text: 2 (2.9%)
+Excluded: 66 (97.1%)
+
+Exclusion breakdown:
+  11_Exclude_NoFT: 57
+  2_Exclude_SC: 9

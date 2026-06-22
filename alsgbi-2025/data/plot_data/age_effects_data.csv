@@ -1,0 +1,4 @@
+age_group,outcome,surgeon_type,odds_ratio,ci_lower,ci_upper,p_value,finding
+1-5 years,Reintervention,PS,0.44,0.32,0.61,<0.001,PS better for younger children
+6-12 years,Reintervention,PS,0.78,0.65,0.94,<0.05,PS slight advantage
+13-17 years,Complications,PS,1.66,1.23,2.24,<0.001,GS better for adolescents

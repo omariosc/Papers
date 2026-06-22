@@ -1,0 +1,134 @@
+% ------------------------------------------------------------------------------
+% Chapter: Introduction
+% ------------------------------------------------------------------------------
+
+\chapter{Introduction}
+\label{ch:introduction}
+
+% ------------------------------------------------------------------------------
+% Chapter Contents
+% ------------------------------------------------------------------------------
+\minitocheader
+\minitocsection{ch:introduction:research-questions}{Research Questions}
+\minitocsection{ch:introduction:aim-objectives}{Project Aim \& Objectives}
+\minitocsubsection{ch:introduction:aim-objectives:aim}{Aim}
+\minitocsubsection{ch:introduction:aim-objectives:objectives}{Objectives}
+\minitocsection{ch:introduction:overview}{Transfer Report Overview}
+\minitocunnumberedsection{ch:introduction:bibliography}{Bibliography}
+\minitocfooter
+
+Minimally Invasive Surgery (MIS), particularly laparoscopy, significantly reduces tissue damage, blood loss, infection rates, and recovery times compared to open surgery, resulting in better patient outcomes and reduced cost, making it highly beneficial for resource-constrained environments (RCEs) \citep{rockall_laparoscopy_2014}. However, adoption in RCEs is severely limited due to the scarcity of skilled surgeons, high equipment costs, and challenges related to the quality and availability of surgical training \citep{bodenstedt_comparative_2018}.
+
+The Lancet Commission on Global Surgery highlights a critical global shortage of surgical services, affecting approximately 5 billion people and requiring an additional 143 million surgeries annually \citep{meara_global_2015}. A significant portion of the global shortfall of 44.5 million healthcare workers identified by the World Health Organisation (WHO) is in the surgical sector, exacerbating disparities and poor surgical outcomes in low- and middle-income countries (LMICs) \citep{world_health_organization_world_2016}.
+
+To overcome these challenges, automated artificial intelligence (AI)-driven surgical skill assessment systems offer objective, consistent, and scalable solutions to increase the throughput of surgical trainees. Traditional manual assessment methods, performed by expert surgeons, are subjective, time-consuming, and prone to human bias \citep{levin_automated_2019}. AI-based computer vision technologies capable of real-time surgical tool detection, tracking, and performance evaluation hold promise for enhancing surgical training, addressing skill gaps, reducing ``bad habits'', standardising training pathways and improving patient outcomes in LMICs.
+
+% The clinical imperative for rigorous surgical skill assessment is underscored by compelling evidence linking technical proficiency to patient outcomes. Studies demonstrate that surgeons in the bottom quartile of technical skill exhibit significantly higher postoperative complication rates --- 14\% versus 5\% for top-quartile surgeons in bariatric surgery --- alongside prolonged operative times and increased morbidity. Recent work has further established that AI-derived skill scores correlate with patient recovery metrics, with automated assessment of suturing technique predicting continence recovery outcomes (r≈0.4) following robotic prostatectomy. These outcome correlations validate that technical skill assessment captures clinically meaningful performance dimensions beyond subjective impressions, establishing automated skill evaluation as not merely a training efficiency tool but a patient safety imperative --- particularly critical in LMIC contexts where surgical quality monitoring infrastructure may be limited and objective assessment systems can identify trainees requiring additional supervision before independent practice.
+
+\section{Research Questions}
+\label{ch:introduction:research-questions}
+
+% Outlines the central research questions guiding the PhD.
+
+% What combination of lightweight multi-object tool detection/tracking and sequence models best predicts laparoscopic trainee skill from monocular video under strict edge-compute budgets (CPU/NPU, offline)?
+% How do compression techniques (quantisation/distillation/pruning) affect accuracy–latency trade-offs?
+
+This research addresses critical gaps in automated surgical skill assessment through four interconnected research questions. The questions centre on developing lightweight, deployable AI systems that can operate on monocular video under constrained resources, while maintaining accuracy and real-time speed performance suitable for immediate trainee feedback in resource-constrained environments.
+
+\begin{enumerate}
+% \item \textbf{1. Can we collect novel, high-quality, multimodal datasets that capture laparoscopic tool motion and expert feedback during surgical training, suitable for developing AI-based skill assessment methods?} \textit{To be answered by Chapter 3.}
+%       We will design, update and implement data collection protocols to gather synchronised video and kinematic data during fundamental laparoscopic tasks performed by surgeons of varying skill levels. Additionally, we will capture expert trainer feedback in natural language to create a rich dataset for developing vision-language models. These datasets will address current limitations from existing datasets, opening a new avenue for research in automated skill assessment.
+
+% \item \textbf{2. Can we achieve accurate and real-time laparoscopic tool detection and tracking using lightweight models suitable for deployment on resource-constrained hardware?} \textit{To be answered by Chapter 4.}
+%       We will benchmark state-of-the-art object detection architectures (both convolutional and transformer-based) for laparoscopic tool detection, evaluating their performance across multiple datasets and assessing cross-domain generalisation capabilities. Emphasis will be placed on optimising inference speed and computational efficiency to enable real-time operation on edge devices typical of LMIC training centres.
+
+\item \textbf{Can we develop AI-based methods for \emph{generalisable} and \emph{real-time} surgical skill assessment, thereby addressing current limitations in visual evaluation?} \textit{To be answered by Chapters 4, 5, and 6.}
+      We will design computer-vision pipelines that operate at real-time video frame-rate while remaining physically agnostic to camera model, resolution and scene layout. Emphasis will be placed on domain-generalisation techniques (e.g.\ self-supervision, synthetic data augmentation and modality-invariant representations) to close the performance gap observed when models are ported between training centres or hardware configurations to be data agnostic.
+
+\item \textbf{Can we leverage kinematic data to infer surgical skill, and adopt a data-agnostic approach that mitigates missing-data problems?} \textit{To be answered by Chapters 3, 5 and 6.}
+      The study will analyse kinematic data (e.g. position \& orientation) to identify which features most strongly correlate with expert performance, comparing models trained on kinematics versus video embeddings, and exploring cross-modal generation (e.g.\ synthesising estimated kinematics from vision and vice-versa). We will investigate temporal sequence models to capture surgical motion dynamics. The goal is to establish whether kinematic data can guide visual feature learning and ensure robustness when one data stream is degraded or absent in real-world deployments.
+
+% \item \textbf{3. Can we develop surgical skill metrics that transcend standard classification scores and harmonise assessment across divergent training pathways?} \textit{To be answered by Chapters 6 and 7.}
+%     Building on Questions 1 and 2, we will design a comprehensive metric suite that adapts existing criteria to be more suitable for automated assessment. This will involve collaboration with surgical educators to ensure alignment with existing curricula and assessment frameworks. We will develop protocols to validate automated pass/fail decisions against official criteria, ensuring the system's outputs are interpretable and actionable.
+
+\item \textbf{How do compression techniques (quantisation, distillation, pruning) affect the accuracy-latency trade-offs when deploying skill assessment models on resource-constrained hardware?} \textit{To be answered by Chapters 4 and 7.}
+      We will investigate model compression strategies to enable deployment on low-cost edge devices typical of LMIC training centres. We will quantify the impact of quantisation, knowledge distillation from larger teacher models, and structured pruning on both inference latency and skill prediction accuracy. This will inform the development of a metric suite that integrates continuous proficiency indices, error taxonomy counts, and task-completion criteria. Protocols will be designed to validate automated pass/fail decisions against official criteria, with special consideration for low-resource settings and heterogeneous curricula, ensuring that compression-induced performance degradation remains within clinically acceptable bounds.
+
+\item \textbf{Can vision-language models generate human-like qualitative feedback that meaningfully improves trainee performance?} \textit{The ``nice to have'' question for a potential Chapter 8.}
+      This is an ambitious question, in an extension to the four core research questions, which explores whether large vision-language models can transform quantitative skill metrics into personalised, actionable feedback that mimics expert surgical trainer commentary. Technical challenges include the limited availability of paired video-feedback datasets, computational requirements of large models conflicting with edge deployment constraints, and ensuring feedback accuracy and safety. Operational challenges include the difficulty of organising a clinical trial during the PhD period, requiring ethical approval, recruitment of surgical trainees, longitudinal performance tracking, and statistical validation of training improvements. While technical proof-of-concept is achievable, full clinical validation may extend beyond the thesis timeline and could constitute future work or collaboration with clinical partners.
+\end{enumerate}
+
+\section{Project Aim \& Objectives}
+\label{ch:introduction:aim-objectives}
+
+% Summarises the overall aim and measurable objectives of the PhD.
+
+\subsection{Aim}
+\label{ch:introduction:aim-objectives:aim}
+
+% The overarching aim of the project.
+Develop, design, and evaluate the software core of an end-to-end, vision-only automated surgical skill assessment system that delivers real-time feedback and competency classification during laparoscopic training. The system will track laparoscopic tool motion using artefact-free video data, convert these trajectories into objective, educator-aligned skill estimates, and be optimised for edge deployment as a low-cost, offline package suitable for use in low-resource training environments.
+% FFPR: Develop the software core of an end-to-end automated surgical skill assessment system that delivers real-time feedback and competency classification during laparoscopic training.
+% Dom: Design, build, and evaluate a vision-only, edge-deployable AI system that tracks laparoscopic tool motion and converts it into objective, educator-aligned skill estimates, using artifact-free video data and delivering a low-cost, offline package suitable for training in low-resource settings.
+
+\subsection{Objectives}
+\label{ch:introduction:aim-objectives:objectives}
+
+To measure the success of the project in achieving its aim, the following specific, measurable, achievable, relevant, and time-bound (SMART) objectives have been defined:
+
+\begin{itemize}
+%   \item \textbf{Evidence-based}: Conduct a literature review of global laparoscopic training practices (LMICs vs.\ HICs), existing skill metrics and assessment gaps, thereby informing subsequent research questions and experimental design.
+  
+  \item \textbf{Efficiency}: Ensure the algorithms operate on cost-constrained hardware standard in LMICs, measured by model sizes and computational resource requirements.
+  
+  \item \textbf{Latency}: Provide feedback at genuine real-time rates suitable for in-session learning, measured by algorithm speeds.
+  
+  \item \textbf{Accuracy}: Match or exceed expert-level precision in metric estimation and pass/fail decisions, measured by standard classification metrics (F1-score, accuracy, precision, recall).
+  
+  \item \textbf{Generalisability}: Maintain performance across diverse camera configurations, training boxes and computing platforms, measured by cross-domain validation.
+\end{itemize}
+
+Achieving all of these objectives will require algorithmic breakthroughs that enable deployment on mobile phones or other low-cost devices coupled with inexpensive training hardware.
+
+\section{Transfer Report Overview}
+\label{ch:introduction:overview}
+
+This transfer report documents the progress made during the first year of the PhD and outlines the research plan for the remaining period. The report is structured as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter~\ref{ch:literature-review}: Literature Review} --- Provides a comprehensive review of laparoscopic surgical training, traditional and AI-based skill assessment methods, tool detection and tracking approaches, and challenges specific to deployment in low- and middle-income countries. The review establishes the current state of research, identifies key gaps in existing work, and justifies the methodological direction taken in this thesis.
+
+    \item \textbf{Chapter~\ref{ch:datasets}: Introducing Novel Laparoscopic Surgical Training Datasets} --- Presents two novel multimodal datasets collected during Year 1: (1) LASK, a 7-degree-of-freedom electromagnetic tracking dataset with synchronised video for fundamental laparoscopic tasks (peg transfer, circle-cutting, knot-tying) performed by surgeons across multiple skill levels; and (2) LAVA, a video-language dataset capturing expert trainer feedback during surgical training sessions. These datasets address critical gaps in existing resources by providing artefact-free video data, precise kinematic ground truth, and linguistic feedback suitable for developing advanced AI methods for tool tracking and skill assessment.
+
+    \item \textbf{Chapter~\ref{ch:detection}: Real-Time Laparoscopic Tool Detection for Surgical Training in Low-Resource Settings} --- Presents a comprehensive benchmarking study of state-of-the-art object detection architectures (both convolutional and transformer-based) for laparoscopic tool detection. The chapter evaluates model performance across multiple datasets, assesses cross-domain generalisation capabilities, and demonstrates real-time inference on edge computing devices suitable for resource-constrained environments. This work establishes the foundation for tool tracking by identifying optimal detection frameworks that balance accuracy, speed, and computational efficiency.
+\end{itemize}
+
+% \textbf{Appendices}
+
+The appendices provide supporting documentation for the transfer submission and detail the broader context of professional development activities undertaken during Year 1:
+
+\begin{itemize}
+    \item \textbf{Appendix~\ref{ch:plan}: Research Plan for Year 2 and Beyond} --- Outlines the planned research structure for the remaining PhD period, including Chapter 5 (tool tracking and pose estimation using spatio-temporal deep learning), Chapter 6 (automated skill assessment and feedback systems), and Chapter 7 (edge optimisation and deployment in LMICs). Includes a Gantt chart with key milestones and a publication strategy targeting both AI and clinical venues.
+
+    \item \textbf{Appendix~\ref{appendix:grad}: Graduate Record of Achievement and Development (GRAD)} --- Contains the formal Graduate School statements documenting research progress, professional development activities, challenges encountered during Year 1, ethical approval status, and academic integrity declarations.
+
+    \item \textbf{Appendix~\ref{appendix:ethical-approval}: Ethical Approval Documentation} --- Provides the complete ethical approval documentation from the Research Ethics Committee for Engineering and Physical Sciences, including the original approval (MEEC 22-023) and amendment (Reference 2211) for the project titled ``Surgical Skill Motion and Evaluation Metrics Data Collection'', along with the ALSGBI collaboration proposal.
+
+    \item \textbf{Appendix~\ref{appendix:data-management}: Data Management Plan} --- Details the comprehensive data management strategy for handling sensitive surgical training data, including storage protocols, backup procedures, encryption standards, data sharing arrangements, and long-term preservation plans compliant with University policies and GDPR regulations.
+
+    \item \textbf{Appendix~\ref{appendix:risk-assessment}: Risk Assessment} --- Presents the risk assessment conducted for data collection activities at clinical training venues, identifying potential hazards (equipment-related, travel-related, data security), likelihood and severity ratings, and mitigation strategies to ensure safe and compliant research practices.
+
+    \item \textbf{Appendix~\ref{appendix:training}: Training and Professional Development Record} --- Documents extensive professional development activities undertaken during Year 1, including MSc completion, conference attendance, research dissemination, leadership roles, teaching responsibilities, hackathon participation, work experience and volunteering -- aligned with the UKRI Researcher Development Framework.
+
+    \item \textbf{Appendix~\ref{appendix:research-outputs}: Research Outputs} --- Lists research outputs from interdisciplinary collaborations, conference abstracts and posters presented at international venues, and book chapters.
+
+    \item \textbf{Appendix~\ref{appendix:viva-questions}: Potential Viva Questions} --- Provides preparation material for the transfer viva examination, anticipating questions about research methodology, dataset collection protocols, technical implementation decisions, clinical relevance, deployment considerations, and future research directions.
+\end{itemize}
+
+\clearpage
+\phantomsection
+\label{ch:introduction:bibliography}
+{\footnotesize
+\bibliographystyle{config/lsharvard}
+\bibliography{references}
+}

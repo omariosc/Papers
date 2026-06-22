@@ -1,0 +1,6 @@
+study,procedure,surgeon_type,volume_threshold,outcome_measure,effect_size,p_value,finding
+Curwen 2024,Cholecystectomy,High-volume GS,>20/year,Morbidity reduction,0.68,<0.005,High-volume GS superior to low-volume PS
+Curwen 2024,Cholecystectomy,Low-volume PS,<10/year,Morbidity reduction,0.0,<0.005,Comparison group
+Knotts 2020,Various pediatric,GS,31 cases,Complication rate,0.043,<0.05,Learning curve plateau at 31 cases
+Oh 2021,Index operations,Both,Per 10-case increase,Mortality odds ratio,0.72,<0.05,Volume-outcome stronger than specialty
+Snyder 2024,Appendectomy,Both GS and PS,Per 10 cases/year,Complication odds ratio,0.95,<0.05,Both surgeon types show volume effect

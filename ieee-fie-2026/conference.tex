@@ -1,0 +1,458 @@
+% Building Responsible AI Literacy Through a Humanitarian Hackathon for High School Students
+% IEEE FIE 2026 Conference Paper - Full Innovative Practice
+% Topic: P-12 Education, Informal Learning, Computing Outreach
+
+% ============================================================================
+% ANONYMOUS SUBMISSION TOGGLE
+% ============================================================================
+\newif\ifanonymous
+\anonymousfalse    % CHANGE THIS: \anonymoustrue (blind review) or \anonymousfalse (camera-ready)
+
+% ============================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% PDF compliance: Force Type 1 fonts, disable Type 3, EMBED all fonts
+\pdfminorversion=7
+\pdfsuppresswarningpagegroup=1
+\pdfcompresslevel=9
+
+% Force font embedding - critical for EDAS validation
+\pdfgentounicode=1
+\input{glyphtounicode}
+
+% Font encoding and Type 1 fonts BEFORE any other packages
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}  % Times Roman font (Type 1)
+
+% Standard packages
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\usepackage[pdftex,
+            pdftitle={Building Responsible AI Literacy Through a Humanitarian Hackathon},
+            pdfsubject={Innovative Practice in Computing Education},
+            pdfkeywords={P-12, Informal learning, Computer science},
+            pdfproducer={LaTeX with IEEEtran},
+            pdfcreator={pdfLaTeX},
+            bookmarks=false,
+            hidelinks,
+            unicode=true,
+            pdfborder={0 0 0}]{hyperref}
+\ifanonymous
+  \hypersetup{pdfauthor={},draft}
+\else
+  \hypersetup{pdfauthor={Omar Choudhry},draft}
+\fi
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+% ============================================================================
+% TITLE AND AUTHORS
+% ============================================================================
+
+\title{Building Responsible AI Literacy Through a Humanitarian Hackathon for High School Students}
+
+\ifanonymous
+% ANONYMOUS VERSION
+  \author{\IEEEauthorblockN{Anonymous Author(s)}
+  \IEEEauthorblockA{\textit{Department: ***}\\
+  \textit{University: ***}\\
+  City, Country: ***\\
+  Email: ***}
+  }
+\else
+  % IDENTIFIED VERSION
+  \author{%
+  \IEEEauthorblockN{Omar Choudhry}
+  \IEEEauthorblockA{\textit{School of Computer Science} \\
+  \textit{University of Leeds}\\
+  Leeds, United Kingdom \\
+  O.Choudhry@leeds.ac.uk \\
+  ORCID: 0000-0003-4434-3550}
+  \and
+  \IEEEauthorblockN{Natalie Duffield-Moore}
+  \IEEEauthorblockA{\textit{Educational Engagement} \\
+  \textit{University of Leeds}\\
+  Leeds, United Kingdom \\
+  N.Duffield-Moore@leeds.ac.uk}
+  \and
+  \IEEEauthorblockN{Cara Lee}
+  \IEEEauthorblockA{\textit{Educational Engagement} \\
+  \textit{University of Leeds}\\
+  Leeds, United Kingdom \\
+  C.I.Lee@leeds.ac.uk}
+  }
+\fi
+
+\maketitle
+
+% ============================================================================
+% STRUCTURED ABSTRACT
+% ============================================================================
+
+\begin{abstract}
+This innovative practice full paper describes a six-hour university outreach hackathon designed to develop responsible Generative Artificial Intelligence (GenAI) literacy in pre-university students. Although GenAI tools are now ubiquitous in educational and professional contexts, secondary-school students rarely receive structured instruction on how to evaluate AI outputs critically. We designed and delivered ``Hack for Humanity,'' an event at a UK university that engaged 94 students aged 16-18 from 12 schools and colleges in project-based work on three humanitarian challenges aligned with United Nations Sustainable Development Goals. A bespoke ``AI: The Good, Bad, and Ugly'' workshop progressively introduced productive AI use, common failure points (hallucinations, overconfidence, bias), academic integrity, online safety, and prompt engineering via the CLEAR framework (Context, Limits, Examples, Ask, Review). The guiding principle ``Trust, but verify'' was reinforced through ambassador mentorship and through judging criteria that assessed how teams used AI rather than whether they used it. We evaluated outcomes via a post-event survey (n=77, 82\% response rate) and compared winning teams to the rest of the cohort. Nearly nine in ten students (88.3\%) reported improved AI understanding, and winning teams showed significantly stronger AI literacy (Cohen's d=0.69, p=0.020) and creative confidence (d=0.99, p=0.003), evidence that responsible AI practice supports rather than constrains innovation. As a secondary, sponsor-aligned outcome, gains in AI understanding correlated with stronger expressed application intent (r=0.279, p=0.014). The model offers a replicable design for embedding responsible AI literacy in time-constrained outreach.
+\end{abstract}
+
+\begin{IEEEkeywords}
+P-12, Informal learning, Computer science
+\end{IEEEkeywords}
+
+% ============================================================================
+% INTRODUCTION
+% ============================================================================
+
+\section{Introduction}
+
+As Generative Artificial Intelligence (GenAI) tools become ubiquitous in educational and professional contexts, secondary school students increasingly use these technologies for coursework, research, and creative projects. Yet this rapid adoption has outpaced critical AI literacy development. Students routinely employ ChatGPT, Claude, and other GenAI platforms without understanding their limitations, biases, or ethical implications \cite{long2020ai,ng2021ai}. This creates a pressing gap where pre-university students possess technical access to powerful AI tools but lack frameworks for responsible, critical engagement.
+
+Computing education faces a pedagogical challenge. How do we teach responsible AI use within time-constrained contexts like outreach events, where traditional semester-long curricula are infeasible? Within schools, K-12 educators themselves often lack the training needed to teach responsible GenAI use effectively. Casal-Otero et al.'s \cite{casal2023ai} systematic review of 179 studies found that AI literacy instruction at the K-12 level remains scarce, with wide-scale teacher upskilling hampered by insufficient professional development infrastructure and the rapid pace of AI tool evolution. Traditional approaches either ignore AI literacy entirely, relegating it to optional ``ethics days,'' or separate technical skills from ethical considerations \cite{grosz2019embedded}. Neither approach prepares students for authentic AI-assisted problem-solving where technical and ethical decisions are inherently intertwined. University-led outreach events offer an alternative pathway, bypassing school-level capacity constraints while reaching students directly with expert-facilitated, scaffolded AI literacy instruction.
+
+This paper presents ``Hack for Humanity,'' a six-hour hackathon that integrates responsible GenAI literacy as a foundational element rather than a supplementary add-on. We designed a replicable intervention combining three components: (1) authentic humanitarian challenges aligned with UN SDGs, (2) an ``AI: The Good, Bad, and Ugly'' workshop teaching productive AI use, failure-point recognition, and prompt engineering, and (3) a ``Trust, but verify'' principle reinforced throughout challenge work and embedded within judging criteria that assessed how teams used AI, not merely whether they used it.
+
+Our contributions are threefold. First, we present the first documented implementation of a structured responsible AI literacy framework embedded within a youth hackathon format, with rigorous evaluation (77 survey responses, 82\% response rate) demonstrating feasibility and positive outcomes. Second, we challenge the assumption that ethics education constrains innovation. Winning teams showed higher AI literacy, suggesting responsible practices scaffold rather than hinder creative problem-solving. Third, as a secondary outcome relevant to the educational engagement and School of Computer Science sponsors who funded the event for its widening-participation and admissions-profile remit, gains in AI understanding were associated with stronger expressed application intent, evidence that a literacy-first design can also satisfy the institutional aims that justify sponsorship.
+
+The following sections review relevant literature, describe the hackathon design, present evaluation results, and discuss implications for computing education practice.
+
+% ============================================================================
+% BACKGROUND AND RELATED WORK
+% ============================================================================
+
+\section{Background and Related Work}
+
+Our intervention bridges three literature streams: hackathons as informal learning environments, AI literacy education for pre-university students, and computing outreach for broadening participation. Theoretically, the hackathon format aligns with Kolb's experiential learning cycle \cite{kolb1984experiential}: students gain concrete experience, engage in reflective observation, form abstract conceptualizations, and undertake active experimentation. This alignment is supported by meta-analytic evidence that active learning significantly increases student performance in science, technology, engineering, and mathematics (STEM) disciplines \cite{freeman2014active,prince2004active}.
+
+\subsection{Hackathons as Informal Learning}
+
+A hackathon is a short, time-bounded event, typically running from a few hours to a weekend, in which teams collaboratively design and prototype technological responses to a defined problem. Hackathons have emerged as popular informal computing education formats, characterized by intensive, time-constrained collaborative problem-solving \cite{nandi2016hackathons}. They have been established as legitimate learning platforms where participants gain technical skills, teamwork capabilities, and domain knowledge through authentic project work. Schulten and Chounta's systematic review \cite{schulten2024hackathons} synthesized evidence across 127 studies, confirming learning effectiveness while noting that pedagogical design varies widely. The hackathon structure also embodies principles of problem-based learning \cite{hmelo2004problem}, where ill-structured problems drive knowledge construction through collaborative inquiry.
+
+For youth hackathons specifically, Remshagen and Huett \cite{remshagen2023youth} emphasized authentic community problems over hypothetical challenges, demonstrating that real stakeholder needs increased engagement and learning transfer. Warner and Guo \cite{warner2017hack} found that learning outcomes depended critically on mentorship quality and challenge authenticity.
+
+However, existing literature reveals a critical gap: few hackathons systematically integrate responsible technology development. Most treat ethics as peripheral (if addressed at all), rather than central to challenge work. Taylor and Clarke \cite{taylor2018everybody} noted that mainstream hackathon culture often prioritizes rapid prototyping over careful consideration of societal impacts, creating an ``ethics debt'' that grows with each iteration.
+
+\subsection{AI Literacy for K-12 Contexts}
+
+The emergence of accessible GenAI tools has catalyzed urgent calls for K-12 AI literacy education \cite{touretzky2019envisioning,ng2021ai}. Long and Magerko \cite{long2020ai} proposed a comprehensive AI literacy framework encompassing four competencies: knowing what AI is, using AI tools, evaluating AI outputs critically, and creating with AI responsibly. Their framework emphasizes that critical evaluation (understanding limitations, biases, and ethical implications) must develop alongside technical proficiency.
+
+Kong et al. \cite{kong2024ai} evaluated a project-based AI literacy course for senior secondary students in Hong Kong, demonstrating significant learning gains when abstract concepts were grounded in practical application. Their findings support constructivist approaches where students learn AI principles through authentic design challenges. Yim's critical review \cite{yim2024critical} synthesized K-12 AI literacy frameworks, identifying common themes: the need for age-appropriate content, ethical reasoning development, and integration across disciplines rather than standalone courses.
+Federiakin et al. \cite{federiakin2024prompt} conceptualized prompt engineering as a 21st-century literacy requiring explicit instruction. They argued that effective AI interaction is not intuitive but learnable through structured scaffolding.
+% ---a perspective that informed our ``Trust, But Verify'' framework design
+
+Despite this growing body of work, implementation remains predominantly in formal classroom settings. Few studies examine AI literacy integration in informal environments like hackathons, workshops, or outreach events where time constraints preclude semester-long curricula.
+
+\subsection{Computing Outreach and Recruitment}
+
+Computing outreach programs aim to broaden participation, increase diversity, and support university recruitment \cite{alvarado2010women}. Decker et al.'s \cite{decker2016framework} systematic review of computing outreach activities found that the majority of efforts targeted middle and high school students, with hands-on formats producing stronger engagement than lecture-based approaches. Their review also noted that authentic contexts, e.g., real problems and professional tools, enhanced participant interest in computing degrees, though evaluation practices varied widely across programs.
+
+Guzdial and Tew \cite{guzdial2006imagineering} introduced the concept of ``imagineering inauthentic legitimate peripheral participation,'' arguing that outreach should provide students with experiences that feel authentic while remaining accessible to novices. This principle guided our design: humanitarian challenges provided authentic contexts while scaffolding (AI workshop, frameworks) ensured accessibility.
+
+However, existing outreach literature provides limited guidance on AI-focused interventions. Most studies predate widespread GenAI adoption, leaving open questions about how AI tools transform outreach design and outcomes.
+
+\subsection{Research Gap and Contribution}
+
+No prior work systematically integrates AI literacy within youth hackathon formats with rigorous evaluation. Our contribution addresses this gap by presenting a model that: (1) embeds ethical reasoning throughout technical work rather than separating concerns, (2) provides structured support for learning in compressed timeframes, and (3) demonstrates that a literacy-first design can additionally satisfy the institutional admissions-profile outcomes that typically justify sponsorship of extracurricular outreach.
+
+% ============================================================================
+% HACKATHON DESIGN AND IMPLEMENTATION
+% ============================================================================
+
+\section{Hackathon Design and Implementation}
+
+This section describes ``Hack for Humanity'' in detail, enabling replication by other institutions.
+
+\subsection{Event Overview}
+
+The hackathon took place in January 2026 at the University of Leeds, lasting six hours (9:30--15:30). We recruited 94 students aged 16-18 from 12 secondary schools and colleges across the region. Students self-organized into 21 teams of 4-5 members. The event was jointly organized and funded by the university's educational engagement team and the School of Computer Science, in partnership with the AI in Medicine research group and a student Artificial Intelligence society, with 4 undergraduate student ambassadors providing peer mentorship. This funding reflects a dual sponsor remit, namely outreach that develops pre-university learners and raises institutional profile for admissions. AI literacy is the intervention's primary aim, and admissions-profile effects are evaluated as a secondary, sponsor-aligned outcome.
+
+The event hosts, all doctoral researchers in AI in Medicine, each introduced their personal educational pathways from secondary school through undergraduate degrees to their current research positions. Each host had followed a different route (e.g., different A-level combinations, different undergraduate disciplines, international study), demonstrating to students that there is no single ``correct'' path into computing or AI research. This design choice aimed to broaden students' perceptions of who belongs in computer science.
+
+Three learning goals were communicated to students at the outset: (1) ``I understand how AI can be used to address real-world challenges,'' (2) ``I feel more confident working creatively in a team to solve a problem,'' and (3) ``I'm more interested in studying AI/Computer Science (or related STEM) at university.'' These goals directly informed the post-event survey design, enabling alignment between intended outcomes and measured results.
+
+\subsection{Event Structure and Schedule}
+
+Table \ref{tab:agenda} presents the complete event schedule. A critical design decision positioned the AI workshop immediately before the design phase, implementing just-in-time learning so that students learn responsible AI principles precisely when they need to apply them.
+
+\input{sections/table1_agenda.tex}
+
+The six-hour duration balanced depth and feasibility. Shorter events (2-3 hours) would preclude meaningful AI literacy development. Longer formats (full days or weekends) create accessibility barriers for secondary school students with parental, transportation, and academic commitments.
+
+\subsection{Humanitarian Problem Statements}
+
+We selected three challenges from the IEEE GenAI for Good Challenge\footnote{https://ieeeht.org/get-involved/funding-opportunities/genai-for-good/}, which aligns with UN SDGs and provides authentic context. Each challenge included detailed materials to encourage verification of AI suggestions against real-world constraints:
+
+\textbf{Healthcare in The Gambia (SDG 3: Good Health and Well-being):} Teams designed an AI-powered chatbot for prevention and control of non-communicable diseases (NCDs), where nearly half of all adults live with hypertension. Challenge materials provided real-world context: health system constraints, low-literacy user needs, and multilingual access requirements informed by the World Health Organization (WHO) and the UN Inter-Agency Task Force on NCDs.
+
+\textbf{Agriculture in Lesotho (SDG 2: Zero Hunger):} Teams prototyped an AI-powered agricultural extension chatbot to deliver localized, evidence-based farming advice to smallholder farmers via SMS, WhatsApp, and voice. Materials detailed climate vulnerability, limited extension services, and the need to reach rural populations, developed in collaboration with the Food and Agriculture Organization (FAO) of the UN.
+
+\textbf{Climate Resilience in Bangladesh (SDG 13: Climate Action):} Teams developed an AI-powered extreme weather advisor to help rural communities prepare for droughts, heatwaves, and erratic rainfall. Materials included climate projections from the World Meteorological Organization (WMO), existing early warning infrastructure, and the needs of low-literacy farmers and women in climate-vulnerable regions.
+
+Before beginning challenge work, teams assigned internal roles: Project Manager (team leader), Product Owner (feature prioritization), Presenter (demonstration to judges), Researcher (evidence-based decision-making), and Designer (prototype creation). Students were encouraged to use AI itself to understand the qualities needed for each role, reinforcing productive AI use from the outset. This structure distributed responsibility across team members and ensured that each student had a defined contribution, though we did allow students to take on multiple roles and adapt them as needed.
+
+Authentic problem framing served pedagogical purposes beyond engagement. Real-world complexity necessitated careful AI use. Students could not simply prompt ``solve NCD prevention in The Gambia'' but instead needed to understand context, verify AI suggestions against authentic constraints, and consider stakeholder perspectives. This authenticity scaffolded responsible AI practices organically.
+
+\subsection{AI Workshop: ``The Good, Bad, and Ugly''}
+
+This workshop constitutes our core pedagogical innovation. Branded as ``AI: The Good, The Bad, and The Ugly,'' the session used progressive revelation to move students from productive AI use through critical awareness to responsible practice.
+
+\textbf{The Good} framed GenAI as a thinking partner, emphasizing the motto ``use it to think better and work faster, then check and improve.'' Students learned that AI is effective for brainstorming, planning, explaining concepts, and drafting first versions quickly, as well as for practice tasks such as quizzes, flashcards, and interview preparation. Four specific best uses were demonstrated with example prompts: generating solution ideas (``Give 10 solution ideas for\ldots, then pick 1--2''), clarifying concepts (``Explain like I'm 16, with one example''), planning demonstrations (user journey, key screens, 2-minute script), and improving writing for clarity, tone, and structure. This section also introduced quality habits for effective team-based AI use: ask for multiple options then compare and choose rather than accepting the first answer; request assumptions and risks then decide how to address them; create a checklist for the build and demonstration; and maintain a ``source list'' tracking where facts originate. This positive framing established AI as a valuable collaborator, which was necessary for subsequent critical engagement.
+
+\textbf{The Bad} introduced five common failure points: \textit{hallucinations} (fabricating facts, quotes, references, or statistics), \textit{overconfidence} (sounding certain even when guessing), \textit{bias} (reproducing unfair stereotypes or unbalanced viewpoints), \textit{shallow reasoning} (missing edge cases or constraints), and \textit{out-of-date knowledge} (not reflecting latest policies or research). Students then learned five corresponding protection strategies: verify key claims with reliable sources such as websites, textbooks, or teachers; ask for citations then open and read them; cross-check by requesting a second approach or counter-arguments; use number ranges rather than ``precise'' fabricated statistics; and if unsure, acknowledge this in demonstrations and show how validation would be done later.
+
+\textbf{The Ugly} addressed higher-stakes risks. For \textit{academic integrity}, students learned that submitting AI-written work as one's own constitutes cheating, that invented citations and fabricated data are forms of academic dishonesty, and that over-reliance can erode one's own voice and understanding. The recommended best practice was to use AI for drafts and ideas, then rewrite in one's own words and cite sources. For \textit{online safety}, students were alerted to AI-powered scams and fake profiles, deepfakes that can harm reputations, and the importance of never generating or sharing abusive content, with guidance to stop, screenshot if safe, and report to a teacher.
+
+The workshop concluded with two practical tools. A privacy framework provided concrete do's and don'ts: use fictional examples or made-up names; keep prompts ``data-light'' by describing situations rather than people; use anonymized or public datasets for numbers; and ask ``Could this identify someone?'' Conversely, students were instructed never to paste personal data (names, addresses, phone numbers, medical information), upload photos of people, share passwords or private school documents, or copy copyrighted material without permission. A prompt engineering framework using the mnemonic CLEAR (Context, Limits, Examples, Ask, Review) taught students to structure effective prompts. A worked example demonstrated this: assigning the AI a role (``helpful coach for a 16--18 hackathon team''), providing context (the specific challenge track), specifying the task with constraints (no personal data, realistic in one day, no coding assumed), requesting a structured output format (table with columns for Idea, User, How AI Helps, Risks, Mitigation), and including a review step (``Ask 3 questions that would improve the idea, then wait for answers''). Students also learned to be specific about audience and goals, give constraints, ask for structure, request failure modes and mitigations, and iterate on outputs.
+
+The workshop's guiding principle, reinforced in the summary and throughout subsequent challenge work, was ``Trust, but verify''. Students were encouraged to treat GenAI as a powerful assistant rather than an infallible authority. Student ambassadors modeled these strategies during design and development phases, reinforcing workshop concepts through peer mentorship.
+
+\subsection{Judging Criteria and Incentive Structure}
+
+Judges evaluated teams on four equally weighted criteria: \textbf{Novelty} (originality of idea and approach), \textbf{Technical Creativity} (effective and clever use of AI), \textbf{Presentation} (clarity, confidence, and communication), and \textbf{Impact} (relevance, feasibility, and user-centered thinking). Importantly, the Technical Creativity criterion assessed not only whether teams used AI but how they used it, including evidence of verification practices, transparent acknowledgment of AI-generated content, and awareness of limitations. This design embedded responsible AI use within the judging structure rather than treating it as a separate criterion, reinforcing the workshop's message that responsible practices and technical quality are inseparable. Each of the three challenge tracks produced a winner, and one overall hackathon champion was selected from among them.
+
+\subsection{Tools and Resources}
+
+Students accessed ChatGPT, Claude, Gemini, and other GenAI platforms freely. Design tools included Canva, Figma, and PowerPoint for prototyping. We intentionally avoided restricting tool choices, instead emphasizing critical evaluation regardless of specific platform. Challenge materials (fact sheets, stakeholder perspectives, contextual data) were provided as PDFs, encouraging students to verify AI suggestions against authentic information.
+
+To structure mentorship interactions, each team received three consulting tickets, each redeemable for a strict five-minute session with a host or ambassador. This constraint was pedagogically intentional. By limiting access, students were encouraged to think carefully about what to ask, formulate precise questions, and make the most of each session. Hosts and ambassadors were instructed to assist as fully as possible within each session, but students had to identify the right questions to receive useful guidance. This mechanism mirrored the workshop's emphasis on thoughtful, purposeful interaction with expert resources, paralleling the critical questioning skills taught for AI use.
+
+Following the prize ceremony, the ambassador Q\&A session covered entry requirements, course structure, and specializations for the Leeds computer science programmes, with links to admissions pathways and open days connecting the experience to concrete next steps.
+
+% ============================================================================
+% EVALUATION AND RESULTS
+% ============================================================================
+
+\section{Evaluation and Results}
+
+\subsection{Methodology}
+
+Following the event, we distributed a voluntary, anonymous online survey via Google Forms. The survey assessed satisfaction ratings, learning outcomes, application likelihood, and open-ended feedback. We received 77 responses from 94 participants, yielding an 81.9\% response rate, which is substantially higher than typical educational surveys and suggests strong engagement. Table \ref{tab:statistics} summarizes key descriptive statistics.
+
+We analyzed quantitative data using nonparametric methods appropriate for ordinal scales. Group comparisons used Mann-Whitney U tests, associations used Spearman rank correlations, and multi-group comparisons used Kruskal-Wallis H tests. Effect sizes (Cohen's d, where d=0.2 is small, d=0.5 medium, and d=0.8 large) quantified practical significance. Qualitative responses underwent thematic coding to identify patterns. All analyses used $\alpha$=0.05 significance level.
+
+This evaluation was conducted as part of educational program assessment. Survey participation was voluntary and anonymous, with no personally identifiable information retained in the analysis dataset. Participating schools facilitated student involvement in accordance with their institutional safeguarding policies. Generative AI tools assisted with thematic coding of open-ended survey responses, and all AI-generated themes were verified by the author against original response data. 
+
+\input{sections/table2_statistics.tex}
+
+\subsection{Participant Demographics}
+
+Figure \ref{fig:schools} shows participant distribution across 12 schools, color-coded by institution type. In the UK education system, sixth form colleges are post-16 institutions serving students aged 16-19 preparing for university, high schools and academies are non-selective state secondary schools, specialist schools have a particular academic focus (e.g., mathematics), and grammar schools are academically selective. Five sixth form colleges contributed the majority of participants (62.3\%), reflecting our recruitment through post-16 computing teachers. Two institutions provided the largest cohorts (33.8\% and 14.3\%), with remaining schools contributing 1-10 students each. Students heard about the event primarily through schools and teachers (82.8\% combined), validating our partnership-based recruitment strategy.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure1_school_distribution.pdf}
+\caption{Distribution of survey respondents across 12 participating schools (n=77), color-coded by UK institution type. Sixth form colleges (post-16 institutions) contributed the majority of participants (62.3\%). Bars are hatched where school type is specialist or unclassified to aid grayscale accessibility.}
+\label{fig:schools}
+\end{figure}
+
+\subsection{Satisfaction Ratings}
+
+Figure \ref{fig:satisfaction} presents satisfaction ratings across five event components. Group work and practical activities received the highest satisfaction (84.4\% ``Fully,'' Mean ($\mu$)=2.81/3.0), confirming that hands-on collaborative problem-solving drove engagement. Presenting and sharing work also rated highly (70.1\% ``Fully,'' $\mu$=2.68), suggesting students valued the communication and demonstration aspects. Overall satisfaction reached 63.6\% ``Fully satisfied'' ($\mu$=2.62, 95\% confidence interval [CI] [2.51, 2.74]), with only 1.3\% reporting ``Not really,'' indicating broad positive reception.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure2_session_satisfaction.pdf}
+\caption{Stacked horizontal bar chart showing satisfaction ratings across five event components on a 3-point scale (Fully, Partly, Not really; n=77). Group work received the highest proportion of ``Fully'' satisfied responses (84.4\%), while campus tour scored lowest (59.7\%).}
+\label{fig:satisfaction}
+\end{figure}
+
+Campus tour (59.7\% ``Fully'') and ambassador Q\&A (61.0\% ``Fully'') scored lower, suggesting these components, while valuable, were less central to the hackathon experience than challenge work and presentations.
+
+\subsection{Learning Outcomes}
+
+Figure \ref{fig:learning} displays learning outcome agreement percentages. Nearly all students (98.7\%) agreed they were more familiar with hackathon events ($\mu$=3.51/4.0), and 97.4\% felt more familiar with the university campus ($\mu$=3.43). Crucially, 88.3\% reported better AI understanding ($\mu$=3.22), our primary learning objective. This substantial majority demonstrates that the AI workshop, combined with applied practice during the 145-minute design and development phases, effectively developed AI literacy within a time-constrained context.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure3_learning_outcomes.pdf}
+\caption{Self-reported learning outcomes on a 4-point agreement scale (Strongly agree to Strongly disagree; n=77). Each bar shows the proportion of students agreeing or disagreeing with each outcome statement. AI understanding (88.3\% agreement), the primary learning objective, is the lowest-rated yet still substantial.}
+\label{fig:learning}
+\end{figure}
+
+Students also reported strong gains in creative confidence (94.9\%, $\mu$=3.43) and tool confidence using Canva/Figma/GenAI platforms (92.3\%, $\mu$=3.40). These self-reported gains suggest the hackathon successfully integrated technical skill development with critical literacy.
+
+\subsection{Application Interest as a Secondary Outcome}
+
+Because the event was funded partly on its admissions-pipeline rationale, we measured application interest as a secondary, sponsor-aligned outcome. Figure \ref{fig:recruitment} shows application likelihood for various degree pathways. Two-thirds of students (67.5\%) expressed likelihood of applying for computer science degrees generally ($\mu$=2.90/4.0). For Leeds specifically, 39.0\% indicated likelihood of applying for CS ($\mu$=2.31, 95\% CI [28.8\%, 50.1\%]) and 49.4\% for STEM degrees ($\mu$=2.45).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure4_application_likelihood.pdf}
+\caption{Stacked horizontal bar chart showing self-reported likelihood of applying for computing and STEM degrees on a 4-point scale (Very likely to Very unlikely; n=77). General CS interest (67.5\% likely) exceeds Leeds-specific interest (39.0\%), reflecting geographic and preference factors.}
+\label{fig:recruitment}
+\end{figure}
+
+Importantly, AI understanding significantly predicted Leeds CS application intent (Spearman r=0.279, p=0.014), alongside hackathon familiarity (r=0.236, p=0.039) and CS courses knowledge (r=0.234, p=0.040). We read these correlations not as evidence that the hackathon should be reframed as a recruiting tool, but that a literacy-first design can also satisfy the admissions-profile aims that motivate institutional funding. Prioritising critical AI evaluation did not come at the expense of computing appeal.
+
+\subsection{Winning Teams Analysis}
+
+Table \ref{tab:winners} compares winning teams (n=11) against other teams (n=66) across five metrics. Winning teams showed significantly higher scores on all measures except campus familiarity. Most notably, winners demonstrated stronger AI understanding ($\mu$=3.64 vs 3.15, d=0.69, p=0.020) and creative confidence ($\mu$=3.91 vs 3.35, d=0.99, p=0.003). Figure \ref{fig:winners} visualizes these comparisons with 95\% confidence intervals.
+
+\input{sections/table3_winners.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure5_winners_comparison.pdf}
+\caption{Grouped bar chart comparing mean scores of winning teams (n=11) and other teams (n=66) across five outcome measures. Error bars represent 95\% confidence intervals. All differences are statistically significant (Mann-Whitney U test): *p$<$0.05, **p$<$0.01. Y-axis begins at 1.5 (scale minimum is 1.0) to emphasize between-group differences.}
+\label{fig:winners}
+\end{figure}
+
+This finding challenges common assumptions that ethics education limits creativity. If verification practices were burdensome, we would expect winning teams to show lower AI understanding, having prioritized speed and novelty. Instead, the opposite occurred. Teams with stronger AI literacy produced more innovative solutions, suggesting that critical evaluation encouraged deeper problem understanding and more thoughtful solution design.
+
+\subsection{Qualitative Insights}
+
+Thematic analysis of open-ended responses identified seven themes in what students found most enjoyable. Teamwork and group collaboration dominated (42 of 77 responses), followed by the design and development process (21 responses), and campus experiences (8 responses). Representative responses included ``Working with a team to develop a product in a short amount of time'' and ``creating our own apps/websites to solve real problems.'' Student motivations were split between career-oriented rationales (n=16, e.g., ``I need stuff for my CV [r\'{e}sum\'{e}],'' ``personal statement'' [university application essay]) and intrinsic interest (n=16, e.g., ``passion for computing,'' ``I enjoy computer science''), suggesting the event appeals to diverse student profiles.
+
+Notably, improvement suggestions focused on logistics (primarily requesting more time for challenges, n=9, and more content depth, n=10) rather than critiquing the AI literacy or ethics components. No students identified the AI workshop as unwanted or unnecessary, suggesting participants perceived the verification practices as valuable and desired more engagement rather than less.
+
+% ============================================================================
+% DISCUSSION AND IMPLICATIONS
+% ============================================================================
+
+\section{Discussion and Implications}
+
+\subsection{Key Findings and Theoretical Contributions}
+
+This study demonstrates three main findings with implications for existing literature. First, AI literacy is teachable within brief outreach contexts. The workshop and subsequent applied practice yielded measurable learning (88.3\% reported improved AI understanding), extending Nandi and Mandernach's \cite{nandi2016hackathons} informal learning framework and answering Schulten and Chounta's \cite{schulten2024hackathons} call for research on hackathon learning mechanisms.
+
+Second, critical AI evaluation and innovation are complementary rather than oppositional. Winning teams showed higher AI understanding (d=0.69) and creative confidence (d=0.99), suggesting that structured verification deepens problem understanding and solution quality. This operationalizes Long and Magerko's \cite{long2020ai} ``evaluate AI critically'' competency and supports Federiakin et al.'s \cite{federiakin2024prompt} argument that prompt engineering requires explicit instruction rather than generic advice.
+
+Third, the pedagogical case and the institutional sponsorship case for events of this kind need not compete. Our intervention was funded by educational engagement and the School of Computer Science partly on its admissions-profile rationale, and AI understanding predicted application intent (r=0.279, p=0.014). Rather than reframing the hackathon as a recruiting tool, the design shows that prioritising responsible AI literacy is itself consistent with the secondary admissions outcomes that justify university sponsorship. This complements Decker et al.'s \cite{decker2016framework} finding that hands-on outreach enhances computing interest, and extends Kong et al.'s \cite{kong2024ai} project-based AI literacy work into a six-hour informal setting via just-in-time learning, realizing Guzdial and Tew's \cite{guzdial2006imagineering} ``inauthentic legitimate peripheral participation'' through scaffolded peer mentorship.
+
+\subsection{Implications for Practice}
+
+For educators implementing similar interventions, we recommend six design principles derived from our experience and evaluation evidence:
+
+\begin{enumerate}
+\item \textbf{Authenticity Over Hypotheticals:} Use real-world problems with genuine stakeholders and constraints. The UN SDG-aligned challenges necessitated responsible AI use organically, as students could not simply prompt ``solve NCD prevention in The Gambia'' without understanding context.
+\item \textbf{Just-in-Time Learning:} Position ethics instruction immediately before application. Our 15-minute AI workshop format fits standard class periods, and the progressive revelation structure (benefits $\rightarrow$ risks $\rightarrow$ strategies) is adaptable to classrooms, clubs, or enrichment activities.
+\item \textbf{Scaffold, Don't Lecture:} Provide concrete verification frameworks rather than abstract principles. Students need actionable strategies (cross-reference, assumption check, stakeholder consideration).
+\item \textbf{Embed Responsibility in Assessment:} Integrate responsible AI use within existing judging criteria (e.g., ``Technical Creativity'' includes how AI was used, not just whether). When ethics ``counts,'' students engage seriously.
+\item \textbf{Leverage Peer Mentorship:} Undergraduate student ambassadors (4 for 94 students in our case) and PhD students (3) provided responsive support, modeling responsible AI practices during challenge work. Teams of 4-5 balanced collaborative learning with individual contribution.
+\item \textbf{Measure Rigorously:} Collect systematic evidence to evaluate effectiveness. Our 82\% response rate enabled robust conclusions, and institutions should plan data collection alongside event design. We believe having set time after judging whilst waiting for other teams to complete their presentations was a perfect slot for students to complete the feedback form.
+\end{enumerate}
+
+For institutions weighing how to fund extracurricular AI outreach, our findings offer a pragmatic argument that a literacy-first design can also deliver the secondary, sponsor-aligned outcomes that motivate institutional investment. Students who gained AI understanding became more interested in computing degrees, suggesting that ethics-centred design strengthens rather than weakens the admissions-profile case for sponsorship. Cross-departmental partnerships across educational engagement, computer science schools, research groups, and student societies can pool the funding, expertise, and recruitment channels needed to sustain such programmes.
+
+% ============================================================================
+% LIMITATIONS AND FUTURE WORK
+% ============================================================================
+
+\section{Limitations and Future Work}
+
+This study has several limitations. First, single-site implementation at one university limits generalizability. Replication across institutions, countries, and contexts is necessary to establish broader applicability. Different cultural contexts may require adapted AI literacy content (e.g., varying privacy regulations, academic integrity norms, digital infrastructure).
+
+Second, we relied on self-reported data collected immediately post-event. Social desirability bias may inflate reported learning, as students may overestimate gains or underreport challenges to appear positive. Longer-term retention data would strengthen claims about sustained AI literacy development. Additionally, we lack objective AI literacy assessments (e.g., pre/post tests, performance tasks) to triangulate self-reports.
+
+Third, absence of a control group precludes causal attribution. We cannot isolate the AI workshop's specific effect from other hackathon components (authentic challenges, peer collaboration, university exposure). Within-subjects correlations are informative but weaker than experimental comparisons. Future research should compare hackathons with versus without AI literacy interventions.
+
+Fourth, winning teams' higher AI understanding might reflect selection effects rather than causal relationships. Perhaps students with pre-existing critical thinking skills both learned AI literacy more effectively and produced better solutions. However, the finding that AI understanding predicted application intent across all teams (not just winners) suggests genuine learning occurred broadly.
+
+Fifth, our sample skewed toward high-performing schools (a sixth-form college and a selective mathematics school contributed 48\% of respondents), potentially limiting representativeness. Broader sampling across comprehensive schools, alternative provision, and lower socioeconomic backgrounds is needed.
+
+Future work should address these limitations through: (1) multi-site replication with diverse student populations, (2) longitudinal follow-up tracking actual university enrollment and computing pathway persistence, (3) experimental comparison of hackathons with/without AI literacy components, (4) objective AI literacy assessments (scenario-based tests, artifact analysis), and (5) qualitative case studies examining how teams applied the verification strategies during challenge work.
+
+Additionally, investigating scalability is critical. Our model required substantial resources (venue, ambassadors, challenge materials, judging panel). Lower-resource implementations, such as virtual hackathons, classroom adaptations, or asynchronous versions, could broaden access while potentially reducing effectiveness.
+
+% ============================================================================
+% CONCLUSIONS
+% ============================================================================
+
+\section{Conclusions}
+
+``Hack for Humanity'' invited 94 students aged 16-18 to build AI-powered solutions for humanitarian challenges, and to learn to question what their AI tools told them. Nearly nine in ten students (88.3\%) reported improved AI understanding after applying ``Trust, but verify'' practice. Winning teams demonstrated significantly stronger AI literacy (d=0.69, p=0.020) and creative confidence (d=0.99, p=0.003). As a secondary, sponsor-aligned outcome, AI understanding also predicted application intent (r=0.279, p=0.014), evidence that a literacy-first design can satisfy the admissions-profile aims that justify institutional sponsorship.
+
+As GenAI tools become ubiquitous, the question is not whether to teach critical evaluation but how. Brief, well-structured interventions within authentic problem-solving contexts can achieve measurable outcomes. The progressive workshop, just-in-time positioning, consulting ticket mechanism, and integration of verification within judging criteria provide concrete design patterns for educators embedding AI literacy in outreach. The students left with more than prototypes. They left with the ability to critically evaluate AI outputs, a skill that will serve them whether or not they pursue computing degrees.
+
+% ============================================================================
+% ACKNOWLEDGMENTS
+% ============================================================================
+
+\ifanonymous
+\section*{Acknowledgments}
+Acknowledgments removed for anonymous review.
+\else
+\section*{Acknowledgments}
+We thank the University Education Engagement team, the Leeds AI Society, School of Computer Science, and AI-Medical CDT for supporting this event. We are grateful to the student ambassadors and PhD students who provided mentorship, and to the 94 participating students for their enthusiasm and creativity.
+\fi
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{20}
+
+\bibitem{long2020ai}
+D.~Long and B.~Magerko, ``What is AI Literacy? Competencies and Design Considerations,'' in \textit{Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems}, 2020, pp.~1--16.
+
+\bibitem{ng2021ai}
+D.~T.~K.~Ng, J.~K.~L.~Leung, S.~K.~W.~Chu, and M.~S.~Qiao, ``Conceptualizing AI literacy: An exploratory review,'' \textit{Computers and Education: Artificial Intelligence}, vol.~2, p.~100041, 2021.
+
+\bibitem{casal2023ai}
+L.~Casal-Otero, A.~Catal\'{a}, C.~Fern\'{a}ndez-Morante, M.~Taboada, B.~Cebreiro, and S.~Barro, ``AI literacy in K-12: A systematic literature review,'' \textit{International Journal of STEM Education}, vol.~10, no.~1, p.~29, 2023.
+
+\bibitem{grosz2019embedded}
+B.~J.~Grosz, D.~G.~Grant, K.~Vredenburgh, J.~Behrends, L.~Hu, A.~Simmons, and J.~Waldo, ``Embedded EthiCS: Integrating Ethics across CS Education,'' \textit{Communications of the ACM}, vol.~62, no.~8, pp.~54--61, 2019.
+
+\bibitem{kolb1984experiential}
+D.~A.~Kolb, \textit{Experiential Learning: Experience as the Source of Learning and Development}.\hskip 1em plus 0.5em minus 0.4em Englewood Cliffs, NJ: Prentice Hall, 1984.
+
+\bibitem{freeman2014active}
+S.~Freeman, S.~L.~Eddy, M.~McDonough, M.~K.~Smith, N.~Okoroafor, H.~Jordt, and M.~P.~Wenderoth, ``Active learning increases student performance in science, engineering, and mathematics,'' \textit{Proceedings of the National Academy of Sciences}, vol.~111, no.~23, pp.~8410--8415, 2014.
+
+\bibitem{prince2004active}
+M.~Prince, ``Does active learning work? A review of the research,'' \textit{Journal of Engineering Education}, vol.~93, no.~3, pp.~223--231, 2004.
+
+\bibitem{nandi2016hackathons}
+A.~Nandi and M.~Mandernach, ``Hackathons as an Informal Learning Platform,'' in \textit{Proceedings of the 47th ACM Technical Symposium on Computing Science Education (SIGCSE '16)}, 2016, pp.~346--351.
+
+\bibitem{schulten2024hackathons}
+C.~Schulten and I.-A.~Chounta, ``How do we learn in and from Hackathons? A systematic literature review,'' \textit{Education and Information Technologies}, vol.~29, pp.~20103--20134, 2024.
+
+\bibitem{hmelo2004problem}
+C.~E.~Hmelo-Silver, ``Problem-based learning: What and how do students learn?'' \textit{Educational Psychology Review}, vol.~16, no.~3, pp.~235--266, 2004.
+
+\bibitem{remshagen2023youth}
+A.~Remshagen and K.~C.~Huett, ``Youth Hackathons in Computing for the Community: A Design Case,'' \textit{TechTrends}, vol.~67, pp.~508--520, 2023.
+
+\bibitem{warner2017hack}
+J.~Warner and P.~J.~Guo, ``Hack.edu: Examining how college hackathons are perceived by student attendees and non-attendees,'' in \textit{Proceedings of the 2017 ACM Conference on International Computing Education Research}, 2017, pp.~254--262.
+
+\bibitem{taylor2018everybody}
+N.~Taylor and L.~Clarke, ``Everybody's hacking: Participation and the mainstreaming of hackathons,'' in \textit{CHI Conference on Human Factors in Computing Systems}, 2018, pp.~1--12.
+
+\bibitem{touretzky2019envisioning}
+D.~Touretzky, C.~Gardner-McCune, F.~Martin, and D.~Seehorn, ``Envisioning AI for K-12: What should every child know about AI?'' in \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, vol.~33, 2019, pp.~9795--9799.
+
+\bibitem{kong2024ai}
+S.-C.~Kong, M.-Y.~W.~Cheung, and O.~Tsang, ``Developing an artificial intelligence literacy framework: Evaluation of a literacy course for senior secondary students using a project-based learning approach,'' \textit{Computers and Education: Artificial Intelligence}, vol.~6, p.~100214, 2024.
+
+\bibitem{yim2024critical}
+I.~H.~Y.~Yim, ``A critical review of teaching and learning artificial intelligence (AI) literacy: Developing an intelligence-based AI literacy framework for primary school education,'' \textit{Computers and Education: Artificial Intelligence}, vol.~7, p.~100319, 2024.
+
+\bibitem{federiakin2024prompt}
+D.~Federiakin, D.~Molerov, O.~Zlatkin-Troitschanskaia, and A.~Maur, ``Prompt engineering as a new 21st century skill,'' \textit{Frontiers in Education}, vol.~9, p.~1366434, 2024.
+
+\bibitem{alvarado2010women}
+C.~Alvarado and Z.~Dodds, ``Women in CS: An evaluation of three promising practices,'' in \textit{Proceedings of the 41st ACM Technical Symposium on Computer Science Education}, 2010, pp.~57--61.
+
+\bibitem{decker2016framework}
+A.~Decker, M.~M.~McGill, and A.~Settle, ``Towards a common framework for evaluating computing outreach activities,'' in \textit{Proceedings of the 47th ACM Technical Symposium on Computing Science Education (SIGCSE '16)}, 2016, pp.~627--632.
+
+\bibitem{guzdial2006imagineering}
+M.~Guzdial and A.~E.~Tew, ``Imagineering inauthentic legitimate peripheral participation: An instructional design approach for motivating computing education,'' in \textit{Proceedings of the Second International Workshop on Computing Education Research}, 2006, pp.~51--58.
+
+\end{thebibliography}
+
+\end{document}

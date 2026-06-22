@@ -1,0 +1,92 @@
+{
+  "total_entries": 13,
+  "total_pdfs": 14,
+  "matched_count": 10,
+  "unmatched_entries": [
+    {
+      "id": "2",
+      "title": "Are Kids More Than Just Little Adults? A Comparison of Surgical Outcomes"
+    },
+    {
+      "id": "12",
+      "title": "Pediatric trauma system models: do systems using adult trauma surgeons exclusively compare favorably"
+    },
+    {
+      "id": "13",
+      "title": "Access to pediatric surgery delivered by general surgeons and anesthesia providers in Uganda: Result"
+    }
+  ],
+  "unmatched_pdfs": [
+    {
+      "folder_id": "4261",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4261/Eakes A.M. et al. - 2023 - Difference in Postoperative Outcomes and Perioperative Resource Utilization Between General Surgeons.pdf"
+    },
+    {
+      "folder_id": "4686",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4686/Allan - 2006 - Determinants of good outcome in pyloric stenosis.pdf"
+    },
+    {
+      "folder_id": "4700",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4700/Grabski et al. - 2021 - Access to pediatric surgery delivered by general surgeons and anesthesia providers in Uganda Result.pdf"
+    },
+    {
+      "folder_id": "4706",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4706/Purcell et al. - 2022 - The Impact of General Surgeons on Pediatric Surgical Practice in North Carolina The Reality of Pedi.pdf"
+    }
+  ],
+  "mappings": {
+    "1": {
+      "title": "Difference in Postoperative Outcomes and Perioperative Resource Utilization Between General Surgeons",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4665/Snyder et al. - 2024 - Effect of physician specialty training on pediatric appendectomy outcomes an NSQIP-P analysis.pdf",
+      "match_method": "title_similarity"
+    },
+    "3": {
+      "title": "Comparison of pediatric surgical outcomes by the surgeon's degree of specialization in children",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4691/Moore et al. - 2023 - Pediatric vs Adult or Mixed Trauma Centers in Children Admitted to Hospitals Following Trauma A Sys.pdf",
+      "match_method": "title_similarity"
+    },
+    "4": {
+      "title": "The Impact of General Surgeons on Pediatric Surgical Practice in North Carolina: The Reality of Pedi",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4662/Purcell et al. - 2022 - The Impact of General Surgeons on Pediatric Surgical Practice in North Carolina The Reality of Pedi.pdf",
+      "match_method": "title_similarity"
+    },
+    "5": {
+      "title": "Effect of physician specialty training on pediatric appendectomy outcomes: an NSQIP-P analysis",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4684/Pranikoff et al. - 2002 - Differences in outcome with subspecialty care Pyloromyotomy in North Carolina.pdf",
+      "match_method": "title_similarity"
+    },
+    "6": {
+      "title": "Specialty versus generalist care of children with appendicitis: An outcome comparison",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4672/Alexander et al. - 2001 - Specialty versus generalist care of children with appendicitis An outcome comparison.pdf",
+      "match_method": "title_similarity"
+    },
+    "7": {
+      "title": "Pediatric Emergency Surgery Course in Uganda: Long-Term Follow-Up and Insights From Further Dissemin",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4697/Stiles et al. - 2015 - Pediatric trauma system models do systems using adult trauma surgeons exclusively compare favorably.pdf",
+      "match_method": "title_similarity"
+    },
+    "8": {
+      "title": "Are general paediatric surgery outcomes comparable between district general hospital and regional re",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4655/McMullin et al. - 2022 - Are Kids More Than Just Little Adults A Comparison of Surgical Outcomes.pdf",
+      "match_method": "title_similarity"
+    },
+    "9": {
+      "title": "Differences in outcome with subspecialty care: Pyloromyotomy in North Carolina",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4678/Prieto and Jones - 2011 - Are general paediatric surgery outcomes comparable between district general hospital and regional re.pdf",
+      "match_method": "title_similarity"
+    },
+    "10": {
+      "title": "Determinants of good outcome in pyloric stenosis",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4657/Rhee et al. - 2013 - Comparison of pediatric surgical outcomes by the surgeon's degree of specialization in children.pdf",
+      "match_method": "title_similarity"
+    },
+    "11": {
+      "title": "Pediatric vs Adult or Mixed Trauma Centers in Children Admitted to Hospitals Following Trauma: A Sys",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Extra/files/4675/Klazura et al. - 2024 - Pediatric Emergency Surgery Course in Uganda Long-Term Follow-Up and Insights From Further Dissemin.pdf",
+      "match_method": "title_similarity"
+    }
+  },
+  "source": "Extra Papers",
+  "ris_file": "data/ris/Extra/Extra.ris",
+  "base_directory": "data/ris/Extra"
+}

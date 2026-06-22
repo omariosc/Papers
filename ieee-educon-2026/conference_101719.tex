@@ -1,0 +1,237 @@
+% Reflections from a Free Workshop Series Teaching Artificial Intelligence to Non-Specialists
+% IEEE EDUCON 2026 Conference Paper
+% Topic: Equity, Diversity, and Inclusion (EDI) in Engineering Education
+
+% ============================================================================
+% ANONYMOUS SUBMISSION TOGGLE
+% ============================================================================
+% Set to \anonymoustrue for blind review submission
+% Set to \anonymousfalse for camera-ready submission
+% ============================================================================
+
+\newif\ifanonymous
+\anonymoustrue     % CHANGE THIS: \anonymoustrue (blind review) or 
+\anonymousfalse % (camera-ready)
+
+% ============================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% PDF compliance: Force Type 1 fonts, disable Type 3, EMBED all fonts
+\pdfminorversion=7
+\pdfsuppresswarningpagegroup=1
+\pdfcompresslevel=9
+
+% Force font embedding - critical for EDAS validation
+\pdfgentounicode=1
+\input{glyphtounicode}
+
+% Font encoding and Type 1 fonts BEFORE any other packages
+% mathptmx automatically embeds Times fonts
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}  % Times Roman font (Type 1) - embeds by default
+
+% Standard packages
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[pdftex,
+            pdfauthor={Omar Choudhry},
+            pdftitle={What Happens When You Remove All Barriers to AI Education?},
+            pdfsubject={Equity, Diversity, and Inclusion in Engineering Education},
+            pdfkeywords={artificial intelligence education, interdisciplinary learning, non-specialist AI literacy, equity diversity and inclusion, engineering education},
+            pdfproducer={LaTeX with IEEEtran},
+            pdfcreator={pdfLaTeX},
+            pdflang={en-UK},
+            bookmarks=false,
+            hidelinks,
+            unicode=true,
+            pdfborder={0 0 0}]{hyperref}
+\hypersetup{draft}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{What Happens When You Remove All Barriers to AI Education?}
+
+% Conditional author block based on \ifanonymous flag
+\ifanonymous
+% ANONYMOUS VERSION - No author information for blind review
+  \def\Institution{***}
+  \def\FullInstitution{***}
+  \def\ShortInstitution{***}
+  \author{\IEEEauthorblockN{Anonymous Author}
+  \IEEEauthorblockA{\textit{Department: ***}\\
+  \textit{University: ***}\\
+  City, Country: ***\\
+  Email: ***\\
+  ORCID: ***}
+  }
+\else
+  % IDENTIFIED VERSION - Full author information for camera-ready
+  \def\Institution{University of Leeds}
+  \def\FullInstitution{University of Leeds Artificial Intelligence Society}
+  \def\ShortInstitution{AI Society}
+  \author{\IEEEauthorblockN{Omar Choudhry}
+  \IEEEauthorblockA{\textit{School of Computer Science} \\
+  \textit{University of Leeds}\\
+  Leeds, United Kingdom \\
+  O.Choudhry@leeds.ac.uk \\
+  ORCID: 0000-0003-4434-3550}
+  }
+\fi
+
+\maketitle
+
+\begin{abstract}
+Most university AI education remains siloed within technical departments, creating knowledge gaps for non-technical disciplines. This study examines a free, five-session workshop series designed to broaden AI education access for non-specialist university students and staff. Five sessions were delivered in both separate in-person and online formats to participants from $>$16 disciplines. We achieved 343 registrations with 93.8\% satisfaction. Participants valued interactive elements, non-specialist explanations, and interdisciplinary discussions. Sustained engagement through post-workshop consultations and collaborative projects demonstrates effectiveness. Key success factors include progressive curriculum, hands-on practice, and integrated ethics. This replicable framework, with materials openly available on GitHub, demonstrates practical pathways to democratise AI education beyond traditional computer science boundaries.
+\end{abstract}
+
+\begin{IEEEkeywords}
+artificial intelligence education, interdisciplinary learning, non-specialist AI literacy, equity diversity and inclusion, engineering education
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+% With $>$300 memberships, the society faced a strategic decision.
+The \FullInstitution, re-founded in 2024 after a period of inactivity, emerged with an aim to create an Artificial Intelligence (AI) Hub connecting diverse research groups and communities engaged in AI and machine learning research within the university and wider geographic area. Rather than focusing exclusively on advanced technical talks that would primarily serve computer science students, we recognised an opportunity to address a critical gap to provide foundational AI education to the broader university community less likely to engage with highly technical content. This paper presents a comprehensive analysis of a free, five-session workshop series we designed to democratise AI education for non-specialist university students. Our workshops aimed to demystify AI, address public concerns through accessible education, and encourage participants to continue their learning journey. Our core research question was: Can a structured, progressive workshop format combining theoretical foundations with hands-on experimentation effectively deliver AI literacy to students from diverse academic backgrounds? We hypothesised that an interdisciplinary approach emphasising both technical understanding and ethical considerations would foster engagement across disciplinary boundaries. The intervention addressed three objectives: (1) provide foundational AI knowledge accessible to non-technical students, (2) develop critical thinking skills regarding AI applications and limitations, and (3) create a scalable, replicable model adaptable for different educational contexts. This work contributes to engineering education research in three ways: (1) demonstrates that systematic, free workshop-based approaches can effectively broaden AI literacy across disciplines; (2) provides empirical evidence of high engagement and satisfaction across diverse disciplinary backgrounds; and (3) offers a replicable, open-source framework addressing equity, diversity, and inclusion (EDI) challenges in AI education. 
+
+\section{Background}
+
+The worldwide rapid proliferation of AI and Generative AI technologies has created an unprecedented demand for AI literacy that extends far beyond traditional computer science departments. With AI becoming a household term, the public discourse reflects mixed emotions, including concerns about job displacement (64\% of U.S. adults believe AI will reduce jobs \cite{pewai2025}), algorithmic bias, and ethical implications. Yet, most universities continue to deliver AI education through expensive, technically-focused degree programmes that inadvertently exclude students from non-technical disciplines, creating a significant equity gap in who can access and understand these transformative technologies.
+
+This equity gap compounds existing diversity imbalances: women represent only 22\% of the global AI talent pool and 14\% in senior positions \cite{interface2024}, with only 18\% of authors at leading AI conferences being women \cite{ainow2019}. Ethnic minorities remain significantly under-represented \cite{cset2025}. These imbalances risk perpetuating algorithmic bias \cite{usedai2023}, requiring both workforce diversification and broadening AI literacy across disciplines.
+
+Face-to-face workshop-based learning offers distinct pedagogical advantages. Meta-analyses demonstrate that active learning approaches improve student performance and reduce failure rates \cite{freeman2014}, while workshops combining theory with interactive practice increase confidence, motivation, and self-efficacy \cite{hernandez2022,lapp2022}.
+
+\section{Methodology}
+
+% \subsection{Pedagogical Design Philosophy}
+% rather than technical implementation skills
+Our pedagogical approach prioritised theoretical understanding over tool-specific training, employing simple language, real-world examples, and analogies to make AI concepts accessible to diverse, non-technical audiences. This facilitated engagement regardless of technical background and developed transferable understanding applicable across different platforms.
+
+% \subsection{Workshop Design}
+
+% : in-person workshops were conducted weekday evenings and online workshops were conducted weekend mornings (these times were judged to be most suitable for university students), 
+The workshop series (Table~\ref{tab:logistics}) comprised five instructional sessions, delivered separately in both in-person and online formats with the final session delivered in hybrid mode to maximise accessibility. Rather than making all workshops hybrid, we wanted to improve the interactivity of both workshops by repeating all in-person workshops online. Online workshops were conducted in a staggered manner, first running a few weeks after the in-person workshops to give opportunities to those unable to attend in the week who wished to catch-up. Recordings were uploaded to our YouTube channel for those who couldn't attend live.
+
+% Insert Table I here
+\input{sections/table1_logistics}
+
+% \subsection{Participant Recruitment}
+Participants were recruited through the \ShortInstitution's mailing list and community group chat. We deliberately imposed no prerequisites or fees to remove barriers to participation, targeting non-specialists across all disciplines.
+% \subsection{Data Collection}
+Data collection employed post-workshop surveys administered via Google Forms, registration data from the university ticketing system, and qualitative feedback through open-ended survey questions. Ethical considerations were addressed through data anonymization at source; all survey responses were collected without identifiable information (names, email addresses, or institutional identifiers), and no formal ethics approval was required under institutional guidelines.
+
+Participants were encouraged to complete surveys at the end of each session to ensure timely feedback. However, completion rates were low, as most participants did not submit surveys despite encouragement. This presents a key learning lesson for future implementations: allocating dedicated time during sessions for survey completion is essential, as participants are unlikely to complete them afterwards. 
+% This limitation should be considered when interpreting the satisfaction and feedback data presented.
+
+\section{Curriculum}
+
+The workshop series employed a scaffolded curriculum progressing from conceptual introductions to independent application.
+
+\textbf{Workshop 1: Introduction to AI} introduced fundamental AI concepts through accessible explanations and hands-on experimentation. Participants identified AI applications in everyday life, learned how AI differs from traditional programming, and explored basic machine learning principles. The centrepiece activity utilised Google's Teachable Machine platform, enabling participants to train image classification models directly in their browsers without coding. This immediate, visual feedback helped participants intuitively grasp concepts like training data requirements, model accuracy, and over-fitting. Ethical considerations were introduced early, covering bias, fairness, privacy, and societal impact, with group brainstorming sessions applying AI to everyday challenges.
+
+\textbf{Workshop 2: Building a Machine Learning Pipeline} explored fundamental AI components, covering data types, preprocessing, and ML algorithms including linear and logistic regression, decision trees, and K-means clustering. The pipeline workflow integrated data loading, exploratory analysis, preprocessing, model training via scikit-learn Pipelines, and evaluation. NLP fundamentals introduced tokenisation and word embeddings. Participants were encouraged to use generative AI tools (ChatGPT, Gemini) for code generation and debugging, with a comprehensive Jupyter notebook walkthrough.
+
+\textbf{Workshop 3: Neural Networks} provided intuitive explanations of architectures, beginning with biological neurons as analogy. Participants learned perceptron fundamentals, activation functions, forward and backward propagation, and gradient descent optimisation through Iris classification and MNIST digit recognition. Topics included training curves, confusion matrices, and common problems (over-fitting, under-fitting, vanishing gradients). Convolutional neural networks introduced hierarchical feature learning for image processing. Critical reflection addressed whether neural networks truly simulate biological brains.
+
+\textbf{Workshop 4: Ethics of AI} transitioned to encourage participants to explore critical ethical issues surmounting from prior more technical workshops through highly interactive discussions. The session addressed job displacement concerns, bias and discrimination in AI systems, privacy and trust issues, the black-box nature of complex models and explainability needs, over-reliance and autonomy questions, accessibility challenges, responsibility and accountability, environmental impact of training large models, security vulnerabilities, intellectual property debates, political implications, surveillance capabilities, and misinformation spread. Five-minute discussion activities throughout encouraged critical thinking and leveraged the interdisciplinary audience's diverse perspectives. This session was described as potentially "the most insightful and thought-provoking".
+
+\textbf{Workshop 5: AI Mini-Hackathon} served as the capstone, consolidating learning through collaborative, open-ended projects. Teams selected datasets from online repositories, performed exploratory data analysis and cleaning, applied unsupervised learning for insight discovery, selected and trained appropriate models using Microsoft's algorithm selection flowcharts \cite{microsoft2024mlcheatsheet}, and developed visualisations and presentations. Throughout the series, participants had multiple opportunities to reflect on their learning and discuss with peers through team-based hackathon projects, collaborative activities in each workshop, post-session feedback forms, and ongoing discussions in the community WhatsApp group. Post-workshop, teams had adequate time to prepare presentations for the final workshop, judged on technical implementation, creativity, insight quality, and presentation clarity.
+
+\textbf{Workshop 6: AI Project Showcase} provided a platform for hackathon project presentations, though time constraints led to individual rather than group presentations.
+
+\section{Results}
+
+\subsection{Summary}
+The workshop series attracted 343 total registrations (Table~\ref{tab:logistics}). Participants represented remarkable disciplinary diversity (Figure~\ref{fig:disciplines}), spanning $>$16 academic fields from medicine and law to engineering and humanities. While not all participants completed surveys, the majority of attendees were undergraduates, with some postgraduate taught students, postgraduate researchers, and staff members. Participant satisfaction was exceptionally high, with 93.8\% rating overall workshop quality at $>$4 on a five-point scale (Figure~\ref{fig:satisfaction}). Qualitative feedback revealed consistent appreciation for specific pedagogical elements (Table~\ref{tab:feedback}). These outcomes demonstrate success in addressing our first objective of providing accessible AI knowledge to non-technical students, as evidenced by high satisfaction among participants from diverse non-computing disciplines.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure2_disciplines}
+\caption{\textbf{Participant disciplinary diversity.} Horizontal bar chart showing percentage distribution of survey respondents (n=26) across academic disciplines.}
+% Participants spanned computer science (23\%), data science and AI-related master's programmes (15\%), medicine (8\%), law (4\%), mechanical engineering (4\%), business analytics (4\%), and ten additional disciplines including biomedical science, digital media, culture studies, and food science (each $\sim$4\%). This breadth demonstrates successful engagement beyond traditional computer science boundaries, reaching students from medicine, law, humanities, and social sciences.
+\label{fig:disciplines}
+\end{figure}
+
+% \subsection{Satisfaction and Engagement}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure3_satisfaction}
+\caption{\textbf{High participant satisfaction with workshop quality.} Vertical bar chart displaying distribution of satisfaction ratings on a five-point Likert scale (1=very dissatisfied to 5=very satisfied). Of survey respondents (n=16 for Workshop 1), 93.8\% rated overall workshop quality at 4 or 5, with ratings of 4 and 5 highlighted in dark gray.}
+% The chart shows one rating of 3 (6.2\%), seven ratings of 4 (43.8\%), and eight ratings of 5 (50.0\%), with no ratings of 1 or 2.
+\label{fig:satisfaction}
+\end{figure}
+
+\input{sections/table3_feedback}
+
+The qualitative feedback themes, particularly emphasis on ethical discussions and interdisciplinary perspectives, indicate progress toward our second objective of developing critical thinking skills about AI applications and limitations.
+
+\subsection{Learning Outcomes and Continued Engagement}
+Participants expressed strong interest in advancing their AI knowledge beyond the workshop series (Figure~\ref{fig:interests}). The in-person workshops consistently attracted high attendance (Figure~\ref{fig:workshop_photo}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/figure4_interests}
+\caption{\textbf{Topics of interest for continued learning beyond the workshop series.} Horizontal bar chart showing frequency of topics participants expressed interest in pursuing further. NLP was most requested, followed by computer vision.}
+% The diversity of interests reflects both technical depth (neural architectures, optimisation) and domain applications (healthcare, finance, education), demonstrating that the introductory series successfully sparked curiosity for advanced AI topics across different disciplinary contexts.
+\label{fig:interests}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/working_photo}
+\caption{\textbf{Participants engaged in hands-on AI learning in Workshop 1.}}
+% Photograph of the in-person session showing attendees working at individual computer workstations in a packed computer lab. The full capacity attendance (57 registrations in a 39-seat lab, necessitating the subsequent venue upgrade to 100 seats) demonstrates the high demand for accessible AI education beyond computer science departments. Participants are using Google's Teachable Machine platform to train image classification models, providing immediate visual feedback on machine learning concepts. The photograph illustrates both the interactive, hands-on pedagogical approach and the successful engagement of a diverse, interdisciplinary audience. All participants provided consent for photography and educational use.
+\label{fig:workshop_photo}
+\end{figure}
+
+% The post-workshop consultation service and collaborative projects demonstrate sustained engagement beyond the formal series. The five interdisciplinary projects spanning chemical engineering, geology, finance, and computer science illustrate participants' motivation to apply AI concepts within their domains.
+
+\subsection{Delivery Logistics and Adaptations}
+
+Initial workshops exceeded the 39-seat lab capacity, necessitating a move to a 100-seat cluster. Logistical challenges included requests for longer than one-hour sessions, initial acoustics issues (resolved with improved speakers), and tension between participants preferring coding versus pure theory, reflecting successful engagement of diverse backgrounds.
+
+\subsection{Post-Workshop Support and Sustained Engagement}
+
+Beyond the structured workshop series, we established a consultation service enabling participants to apply AI concepts within their disciplinary contexts. This resulted in consultations ranging from single sessions to ongoing collaborations throughout the semester, demonstrating sustained motivation to apply workshop learning. Workshop attendees received invitations to more advanced, technical \ShortInstitution's talks.
+
+\subsection{Open Educational Resources}
+
+All workshop materials (PowerPoint presentations, Jupyter notebooks, datasets, and supplementary resources) were made openly available on GitHub (\url{https://github.com/omariosc/aisoc-workshops}). This open-source approach promotes reproducibility, enables adaptation, and supports asynchronous self-learning for participants who missed sessions or wished to review content. This openly available, documented framework directly fulfills our third objective of creating a scalable, replicable model adaptable for different educational contexts.
+% Jupyter notebooks were designed to run on Google Colab, a free cloud platform requiring no local installation, further reducing barriers to access. This commitment to openness aligns with our equity goals, extending impact beyond the 343 registered participants to potentially global audiences.
+
+\section{Discussion}
+
+\subsection{Equity, Diversity and Inclusion (EDI)}
+
+This intervention successfully democratised AI education through three interconnected EDI principles. Equity was achieved by removing financial barriers (free access, no prerequisites, accessible technologies), enabling broad participation across socioeconomic backgrounds. Diversity manifested across disciplines from law and medicine to engineering and humanities, with good representation from women and ethnic minorities, facilitating rich interdisciplinary discussions. Inclusion was realised through theoretical pedagogy emphasising conceptual understanding via simple language rather than tool-specific training. Interactive elements (Teachable Machine, Jupyter notebooks) received consistent positive feedback. In-person preference (84.0\%) suggests strong value placed on face-to-face interaction.
+
+\subsection{Unique Contribution and Institutional Context}
+
+This intervention addresses a significant institutional gap, as the university currently offers no comparable programmes focused on accessible AI education for non-specialists. While many institutions provide advanced AI courses for computer science students or expensive professional development programmes, few offer free, theory-focused workshops specifically designed to improve both technical understanding and critical engagement with non-technical aspects of AI (ethics, societal impact, limitations) for interdisciplinary audiences. This dual focus on accessibility and comprehensive AI literacy distinguishes our approach from typical technical training programmes and positions it as a model for addressing equity gaps in AI education at the institutional level.
+
+\subsection{Limitations}
+
+The feedback showed some requests for more coding with others preferring theory-only. Whilst this conflict confirms we reached a genuinely diverse audience, serving participants typically excluded from technical AI education, it also presents a design challenge for future implementations. Furthermore, this single-institution study may limit generalisability. As participants were inherently motivated, having already joined \ShortInstitution, there may be self-selection bias. We relied on self-reported satisfaction data rather than knowledge assessments. Critically, we did not implement formal pre- and post-workshop assessments to measure actual learning gains, which limits our ability to quantitatively evaluate knowledge transfer and conceptual understanding improvements. Long-term outcome tracking was informal rather than systematic. Registration counts do not reflect actual attendance (no-show rates unknown). Future studies should implement formal pre- and post-assessments to measure learning outcomes quantitatively rather than relying solely on satisfaction surveys. To improve assessment completion rates, we recommend providing incentives such as small giveaways or direct compensation, and incorporating time gaps between sessions to allow for meaningful knowledge assessment. Allocating dedicated in-session time for assessments, rather than post-workshop completion, would also likely improve participation. Despite these constraints, the scale of engagement and consistently positive feedback across diverse disciplines suggest the model's core principles are sound.
+
+\subsection{Recommendations}
+
+For institutions implementing similar programmes, we recommend: (1) differentiated instruction pathways for varying skill levels; (2) prerequisite guidance systems for self-assessment; (3) modular content customisable for disciplinary contexts; (4) longer sessions balancing lecture, activity, and discussion; (5) dedicated online rather than hybrid formats; (6) ongoing communities of practice for continued learning.
+
+\section{Conclusion}
+
+This work demonstrates that systematic, free, workshop-based approaches can effectively broaden AI literacy when designed with attention to pedagogical accessibility. With 343 participants spanning $>$16 disciplines and 93.8\% satisfaction, our theoretical approach successfully engaged non-technical students typically excluded from AI education. While this study demonstrates engagement success through satisfaction metrics, future implementations should incorporate formal learning outcome assessments to quantify knowledge gains. The success of this model, made openly available through GitHub, provides a replicable framework for institutions addressing EDI challenges in engineering and technology education. By challenging the paradigm that AI education must remain within technical departments or fee-bearing programmes, this intervention contributes to inclusive engineering education discourse and demonstrates practical pathways towards preparing a more diverse cohort to navigate and shape an AI-driven future.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

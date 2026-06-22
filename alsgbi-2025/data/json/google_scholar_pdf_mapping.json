@@ -1,0 +1,354 @@
+{
+  "total_entries": 67,
+  "total_pdfs": 57,
+  "matched_count": 52,
+  "unmatched_entries": [
+    {
+      "id": "27",
+      "title": "Implementation of guidelines limiting postoperative opioid prescribing at a children\u2019s hospital"
+    },
+    {
+      "id": "37",
+      "title": "Transitional Care in Patients With Hirschsprung Disease: Those Left Behind"
+    },
+    {
+      "id": "40",
+      "title": "Advancing care coordination & patient and family engagement in pediatric surgery through enhanced re"
+    },
+    {
+      "id": "42",
+      "title": "An evidence-based guideline supporting restricted opioid prescription after pediatric appendectomy"
+    },
+    {
+      "id": "44",
+      "title": "High ligation in adolescents: is it enough?"
+    },
+    {
+      "id": "49",
+      "title": "Ultrasound Diagnosis of Acute Appendicitis in Pediatrics: A Community Hospital Network Experience"
+    },
+    {
+      "id": "51",
+      "title": "Effects of Anterior Fundoplication on Postoperative Dysphagia and Reflux After Laparoscopic Esophago"
+    },
+    {
+      "id": "54",
+      "title": "Bariatric surgery"
+    },
+    {
+      "id": "55",
+      "title": "A retrospective study about incidental appendectomy during the laparoscopic treatment of intussuscep"
+    },
+    {
+      "id": "56",
+      "title": "Development and Evaluation of a Transition Model for Adolescents With Inflammatory Bowel Disease Mov"
+    },
+    {
+      "id": "58",
+      "title": "Laparoscopic Heller\u2013Dor Is a Persistently Effective Treatment for Achalasia Even in Pediatric Patien"
+    },
+    {
+      "id": "59",
+      "title": "Tumors of the Small Intestine, Colon, and Rectum"
+    },
+    {
+      "id": "62",
+      "title": "Vascular and Gastrointestinal Access in Children"
+    },
+    {
+      "id": "63",
+      "title": "Development and current status of treatment for pediatric indirect inguinal hernia"
+    },
+    {
+      "id": "64",
+      "title": "Paediatric Care in a Combined Trauma Centre \u2014 A Retrospective Cohort Study Examining Major Trauma Pr"
+    }
+  ],
+  "unmatched_pdfs": [
+    {
+      "folder_id": "4566",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4566/Chesover et al. - 2022 - The Impact of Hospital Surgical Volume on Healthcare Utilization Outcomes After Pediatric Thyroidect.pdf"
+    },
+    {
+      "folder_id": "4550",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4550/Reistrup et al. - 2023 - Low incidence of recurrence and chronic pain after groin hernia repair in adolescents a systematic.pdf"
+    },
+    {
+      "folder_id": "4534",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4534/Lelli Chiesa et al. - 2020 - Improving standard of pediatric surgical care in a low resource setting the key role of academic pa.pdf"
+    },
+    {
+      "folder_id": "4569",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4569/Pio et al. - 2024 - Congenital lung malformations a nationwide survey on management aspects by the Italian Society of P.pdf"
+    },
+    {
+      "folder_id": "4556",
+      "path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4556/Van Arendonk et al. - 2024 - Interfacility Transfer of Children With Time-Sensitive Surgical Conditions, 2002-2017.pdf"
+    }
+  ],
+  "mappings": {
+    "1": {
+      "title": "Who should perform pediatric laparoscopic cholecystectomies? A systematic review of the literature",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4515/Lyttle et al. - 2024 - Management of Pediatric Solid Organ Injuries.pdf",
+      "match_method": "title_similarity"
+    },
+    "2": {
+      "title": "Effect of Physician Specialty Training on Pediatric Appendectomy Outcomes: A National Analysis",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4517/French et al. - 2024 - Effects of Anterior Fundoplication on Postoperative Dysphagia and Reflux After Laparoscopic Esophago.pdf",
+      "match_method": "title_similarity"
+    },
+    "3": {
+      "title": "Rates of Complications After Appendectomy in Children and Adolescents: Pediatric Surgical Compared t",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4522/Gibbons et al. - 2021 - Recurrence after laparoscopic high ligation in adolescents A multicenter international retrospectiv.pdf",
+      "match_method": "title_similarity"
+    },
+    "4": {
+      "title": "Development of a Standardized Program for the Collaboration of Adult and Children's Surgeons",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4652/DeLong et al. - 2022 - Development of a Standardized Program for the Collaboration of Adult and Children's Surgeons.pdf",
+      "match_method": "title_similarity"
+    },
+    "5": {
+      "title": "Readiness of Graduating General Surgery Residents To Perform Common Pediatric Surgery Procedures",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4548/Lam and Seemann - 2024 - Advancing care coordination & patient and family engagement in pediatric surgery through enhanced re.pdf",
+      "match_method": "title_similarity"
+    },
+    "6": {
+      "title": "Older children with torso trauma could be managed by adult trauma surgeons in collaboration with ped",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4512/Cinelli et al. - Paediatric Care in a Combined Trauma Centre \u2014 A Retrospective Cohort Study Examining Major Trauma Pr.pdf",
+      "match_method": "title_similarity"
+    },
+    "7": {
+      "title": "Which Surgical Specialist Should Perform Metabolic Bariatric Surgery in Children and Adolescents?",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4474/Curwen - 2024 - Who should perform pediatric laparoscopic cholecystectomies A systematic review of the literature.pdf",
+      "match_method": "title_similarity"
+    },
+    "8": {
+      "title": "Cholecystectomies performed in children by pediatric surgeons compared to general surgeons in North ",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4541/Zimmermann et al. - 2023 - Management of Children and Adolescents with Chest Trauma in Pediatric and Non-Pediatric Departments\u2014.pdf",
+      "match_method": "title_similarity"
+    },
+    "9": {
+      "title": "Which Pediatric Breast Lesions Are Best Managed by Pediatric Surgeons?",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4525/Tashlizky Madar et al. - 2021 - A management model for admission and treatment of pediatric trauma cases.pdf",
+      "match_method": "title_similarity"
+    },
+    "10": {
+      "title": "Collaborative implementation of robotic surgery into an academic pediatric surgery practice",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4584/Stephenson et al. - 2024 - Implementation of Guidelines Limiting Postoperative Opioid Prescribing at a Children\u2019s Hospital.pdf",
+      "match_method": "title_similarity"
+    },
+    "11": {
+      "title": "Higher rates of regional disease but improved outcomes in pediatric versus adult melanoma",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4615/Sincavage et al. - 2025 - Older Children Undergoing Inguinal Hernia Repair Have Higher Recurrence Rates Than Younger Children.pdf",
+      "match_method": "title_similarity"
+    },
+    "12": {
+      "title": "Adolescent inguinal hernia repair: a review of the literature and recommendations for selective mana",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4631/Lobe and Bianco - 2022 - Adolescent inguinal hernia repair a review of the literature and recommendations for selective mana.pdf",
+      "match_method": "title_similarity"
+    },
+    "13": {
+      "title": "Variation in Treatment of Young Adult Distal Radius Fractures by Pediatric and Adult Orthopaedic Sur",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4578/Adams et al. - 2023 - Management of splenic injury in children and young adults a survey of surgeons investigating factor.pdf",
+      "match_method": "title_similarity"
+    },
+    "14": {
+      "title": "Pediatric thyroid cancer: to whom do you send the referral?",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4571/Ugolini et al. - 2022 - Uniportal Video-Assisted Thoracic Surgery in a Pediatric Hospital Early Results and Review of the L.pdf",
+      "match_method": "title_similarity"
+    },
+    "15": {
+      "title": "The State of Pediatric Kidney Transplantation in India: A Survey-based Analysis of Practices, Challe",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4637/Wallace et al. - 2024 - Collaborative Implementation of Robotic Surgery Into an Academic Pediatric Surgery Practice.pdf",
+      "match_method": "title_similarity"
+    },
+    "16": {
+      "title": "Older Children Undergoing Inguinal Hernia Repair Have Higher Recurrence Rates Than Younger Children ",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4641/Purcell et al. - 2023 - Cholecystectomies performed in children by pediatric surgeons compared to general surgeons in North.pdf",
+      "match_method": "title_similarity"
+    },
+    "17": {
+      "title": "Common Conditions II: Acute Appendicitis, Intussusception, and Gastrointestinal Bleeding",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4649/Moreci et al. - 2025 - Readiness of Graduating General Surgery Residents To Perform Common Pediatric Surgery Procedures.pdf",
+      "match_method": "title_similarity"
+    },
+    "18": {
+      "title": "Preferred technique of creating pneumoperitoneum for laparoscopy by pediatric surgeons",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4610/Shah and Shah - 2022 - Preferred technique of creating pneumoperitoneum for laparoscopy by pediatric surgeons.pdf",
+      "match_method": "title_similarity"
+    },
+    "19": {
+      "title": "Controversy in the classification of appendicitis and utilization of postoperative antibiotics",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4608/Buonpane et al. - 2022 - Controversy in the classification of appendicitis and utilization of postoperative antibiotics.pdf",
+      "match_method": "title_similarity"
+    },
+    "20": {
+      "title": "Can a children's hospital still cut it? Comparing outcomes of pediatric, adolescent and young adult ",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4520/Uppal et al. - 2025 - Ultrasound Diagnosis of Acute Appendicitis in Pediatrics A Community Hospital Network Experience.pdf",
+      "match_method": "title_similarity"
+    },
+    "21": {
+      "title": "Frequency of splenectomy for pediatric splenic injury in Brazil: a retrospective analysis",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4624/Model et al. - 2024 - Variation in Treatment of Young Adult Distal Radius Fractures by Pediatric and Adult Orthopaedic Sur.pdf",
+      "match_method": "title_similarity"
+    },
+    "22": {
+      "title": "Pediatric bowel management options and organizational aspects",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4481/Mo et al. - 2020 - Development and current status of treatment for pediatric indirect inguinal hernia.pdf",
+      "match_method": "title_similarity"
+    },
+    "23": {
+      "title": "Recurrence after laparoscopic high ligation in adolescents: a multicenter international retrospectiv",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4506/Liu et al. - 2022 - A retrospective study about incidental appendectomy during the laparoscopic treatment of intussuscep.pdf",
+      "match_method": "title_similarity"
+    },
+    "24": {
+      "title": "Pediatric versus adult paradigms for management of adolescent injuries within a regional trauma syst",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4552/Coile et al. - 2021 - A Handoff Protocol for Pediatric Trauma Patients at a Rural Level One Trauma Center Reduces Length o.pdf",
+      "match_method": "title_similarity"
+    },
+    "25": {
+      "title": "Pediatric liver and transplant surgery: results of an international survey and expert consensus reco",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4597/Bokova et al. - 2023 - Pediatric Bowel Management Options and Organizational Aspects.pdf",
+      "match_method": "title_similarity"
+    },
+    "26": {
+      "title": "Oncologic safety of Carrel patch hepaticojejunostomy for treating cystic-type choledochal cyst in ch",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4587/Ishii et al. - 2022 - Oncologic safety of Carrel patch hepaticojejunostomy for treating cystic-type choledochal cyst in ch.pdf",
+      "match_method": "title_similarity"
+    },
+    "28": {
+      "title": "Nationwide questionnaire survey on pediatric pancreatic tumors in Japan",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4564/Muenyi et al. - 2023 - Establishing Pediatric Trauma Programs in Low- and Middle-Income Countries.pdf",
+      "match_method": "title_similarity"
+    },
+    "29": {
+      "title": "Unraveling the landscape of pediatric pancreatic tumors: Insights from Japan",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4589/Lemoine et al. - 2023 - Pediatric Liver and Transplant Surgery Results of an International Survey and Expert Consensus Reco.pdf",
+      "match_method": "title_similarity"
+    },
+    "30": {
+      "title": "Uniportal video-assisted thoracic surgery in a pediatric hospital: early results and review of the l",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4562/B\u00f6ckle et al. - 2021 - Analysis of Pulmonary Surgery in Children and Adolescents in Germany Who Is doing What.pdf",
+      "match_method": "title_similarity"
+    },
+    "31": {
+      "title": "Congenital lung malformations: a nationwide survey on management aspects by the Italian Society of P",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4581/Makita et al. - 2024 - Nationwide questionnaire survey on pediatric pancreatic tumors in Japan.pdf",
+      "match_method": "title_similarity"
+    },
+    "32": {
+      "title": "The impact of hospital surgical volume on healthcare utilization outcomes after pediatric thyroidect",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4604/Scorletti et al. - 2020 - Can a children's hospital still cut it Comparing outcomes of pediatric, adolescent and young adult.pdf",
+      "match_method": "title_similarity"
+    },
+    "33": {
+      "title": "Establishing pediatric trauma programs in low-and middle-income countries",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4575/Lampridis - 2025 - Unraveling the landscape of pediatric pancreatic tumors Insights from Japan.pdf",
+      "match_method": "title_similarity"
+    },
+    "34": {
+      "title": "Analysis of pulmonary surgery in children and adolescents in germany: who is doing what?",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4401/Snyder et al. - 2024 - Effect of physician specialty training on pediatric appendectomy outcomes an NSQIP-P analysis.pdf",
+      "match_method": "title_similarity"
+    },
+    "35": {
+      "title": "Surgical considerations in the management of short bowel syndrome",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4413/Rolle et al. - 2021 - Rates of Complications After Appendectomy in Children and Adolescents Pediatric Surgical Compared t.pdf",
+      "match_method": "title_similarity"
+    },
+    "36": {
+      "title": "Interfacility Transfer of Children With Time-Sensitive Surgical Conditions, 2002-2017",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4487/Sayce and Scholz - 2025 - Vascular and Gastrointestinal Access in Children.pdf",
+      "match_method": "title_similarity"
+    },
+    "38": {
+      "title": "A handoff protocol for pediatric trauma patients at a rural level one trauma center reduces length o",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4544/Freedman-Weiss et al. - 2020 - An Evidence-Based Guideline Supporting Restricted Opioid Prescription after Pediatric Appendectomy.pdf",
+      "match_method": "title_similarity"
+    },
+    "39": {
+      "title": "Low incidence of recurrence and chronic pain after groin hernia repair in adolescents: a systematic ",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4595/Gibbons et al. - 2021 - Recurrence after laparoscopic high ligation in adolescents A multicenter international retrospectiv.pdf",
+      "match_method": "title_similarity"
+    },
+    "41": {
+      "title": "Penetrating Pediatric Trauma",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4497/Provenzano et al. - 2023 - Laparoscopic Heller\u2013Dor Is a Persistently Effective Treatment for Achalasia Even in Pediatric Patien.pdf",
+      "match_method": "title_similarity"
+    },
+    "43": {
+      "title": "Management of Children and Adolescents with Chest Trauma in Pediatric and Non-Pediatric Departments\u2014",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4539/Taylor et al. - 2021 - High ligation in adolescents Is it enough.pdf",
+      "match_method": "title_similarity"
+    },
+    "45": {
+      "title": "Pilonidal sinus in pediatric age: primary vs. secondary closure",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4634/Lautz et al. - 2022 - Higher rates of regional disease but improved outcomes in pediatric versus adult melanoma.pdf",
+      "match_method": "title_similarity"
+    },
+    "46": {
+      "title": "Improving standard of pediatric surgical care in a low resource setting: the key role of academic pa",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4602/Telles et al. - 2024 - Frequency of splenectomy for pediatric splenic injury in Brazil a retrospective analysis.pdf",
+      "match_method": "title_similarity"
+    },
+    "47": {
+      "title": "Lessons learned after 101 cases of single-site magnetic-assisted cholecystectomy in children",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4528/Toselli et al. - 2020 - Lessons Learned After 101 Cases of Single-Site Magnetic-Assisted Cholecystectomy in Children.pdf",
+      "match_method": "title_similarity"
+    },
+    "48": {
+      "title": "A management model for admission and treatment of pediatric trauma cases",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4504/Bergstr\u00f6m et al. - 2022 - Development and Evaluation of a Transition Model for Adolescents With Inflammatory Bowel Disease Mov.pdf",
+      "match_method": "title_similarity"
+    },
+    "50": {
+      "title": "Colonic Derotation Revisited: The\" Deloyers Procedure\" for Long-Segment Hirschsprung Disease",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4518/Elhalaby et al. - 2024 - Colonic Derotation Revisited The Deloyers Procedure for Long-Segment Hirschsprung Disease.pdf",
+      "match_method": "title_similarity"
+    },
+    "52": {
+      "title": "Management of pediatric solid organ injuries",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4618/Banerjee et al. - 2024 - The State of Pediatric Kidney Transplantation in India A Survey-based Analysis of Practices, Challe.pdf",
+      "match_method": "title_similarity"
+    },
+    "53": {
+      "title": "Medical and Surgical Aspects of Intestinal Failure in the Child",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4559/Mercer - 2023 - Surgical considerations in the management of short bowel syndrome.pdf",
+      "match_method": "title_similarity"
+    },
+    "57": {
+      "title": "Pediatric Surgery",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4621/Keane et al. - 2021 - Pediatric Thyroid Cancer To Whom Do You Send the Referral.pdf",
+      "match_method": "title_similarity"
+    },
+    "60": {
+      "title": "Iatrogenic esophageal perforation caused by endoscopic dilatation of caustic stricture: current mana",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4496/El-Asmar et al. - 2021 - Iatrogenic esophageal perforation caused by endoscopic dilatation of caustic stricture Current mana.pdf",
+      "match_method": "title_similarity"
+    },
+    "61": {
+      "title": "Pediatric Trauma",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4644/Huang et al. - 2022 - Older Children with Torso Trauma Could Be Managed by Adult Trauma Surgeons in Collaboration with Ped.pdf",
+      "match_method": "title_similarity"
+    },
+    "65": {
+      "title": "National Management Trends in Pediatric Splenic Trauma \u2013 Are We There yet?",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4532/Eldredge et al. - 2024 - National Management Trends in Pediatric Splenic Trauma \u2013 Are We There yet.pdf",
+      "match_method": "title_similarity"
+    },
+    "66": {
+      "title": "Management of splenic injury in children and young adults: a survey of surgeons investigating factor",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4592/Yanchar et al. - 2021 - Pediatric versus adult paradigms for management of adolescent injuries within a regional trauma syst.pdf",
+      "match_method": "title_similarity"
+    },
+    "67": {
+      "title": "Pediatric Supracondylar Humerus Fracture Outcomes by Pediatric and Nonpediatric Orthopedists",
+      "pdf_path": "/Users/scsoc/Library/CloudStorage/OneDrive-UniversityofLeeds/University/PhD/Papers/ALSGBI 2025/data/ris/Google Scholar/files/4535/Barrial et al. - 2020 - Pilonidal sinus in pediatric age primary vs. secondary closure.pdf",
+      "match_method": "title_similarity"
+    }
+  },
+  "source": "Google Scholar",
+  "ris_file": "data/ris/Google Scholar/Google Scholar.ris",
+  "base_directory": "data/ris/Google Scholar"
+}

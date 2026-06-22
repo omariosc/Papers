@@ -1,0 +1,85 @@
+% ------------------------------------------------------------------------------
+% Custom Commands
+% Omar Shaur Choudhry
+% ------------------------------------------------------------------------------
+
+% --- Custom Command for Event Boxes ---
+% This command creates a colored box for an event.
+% It now uses 'tcbox' with a fixed width, which allows long text to wrap to the next line.
+% #1 is the color, #2 is the text.
+\newcommand{\eventbox}[2]{%
+  \tcbox[on line, colback=#1, colframe=#1, rounded corners, boxrule=0pt, boxsep=0pt, top=1pt, bottom=1pt, left=2pt, right=2pt, halign=center, valign=center, width=3.0cm]{\footnotesize #2}%
+}
+
+% --- Custom Command for Highlighting ---
+\newcommand{\highlight}[2]{{\colorbox{#1!60}{#2}}}
+
+% --- Custom Command for the Paper Cover Page ---
+% This command creates a centred title page with the document's header and footer.
+% #1: Paper Title
+% #2: Conference / Venue
+% #3: Authors
+\newcommand{\papercover}[3]{
+    \begin{titlepage}
+        % Apply the 'fancy' pagestyle to this page to show the header/footer.
+        \thispagestyle{fancy}
+        \centering
+        % Add some space so the title isn't too close to the header.
+        \vspace*{4cm}
+        {\Huge\bfseries #1\par} % Paper Title
+        \vspace{2cm}
+        {\Large #2\par} % Where it was presented
+        \vspace{1.5cm}
+        {\large #3\par} % Authors
+        \vfill % Pushes the footer down to the bottom of the page
+    \end{titlepage}
+}
+
+% --- Mini Table of Contents Commands ---
+% Custom commands for chapter mini-TOCs with proper formatting
+% Section entry (bold, blue, with dots and page number)
+\newcommand{\minitocheader}{%
+  \section*{Chapter Contents}
+  \vspace{-1.5em}
+  \noindent\hrule
+  \vspace{0.5em}
+}
+
+\newcommand{\minitocfooter}{%
+  \vspace{-1em}
+  \noindent\hrule
+  \vspace{1.5777em}
+}
+
+% Section entry: #1 = label, #2 = title
+\newcommand{\minitocsection}[2]{%
+  \noindent\hspace{0.5em}\textbf{\hyperref[#1]{\ref{#1}\hspace{0.5em}#2}}\dotfill\textbf{\pageref{#1}}\par
+}
+
+% Unnumbered section entry (for List of Publications, References, etc.): #1 = label, #2 = title
+\newcommand{\minitocunnumberedsection}[2]{%
+  \noindent\hspace{0.5em}\textbf{\hyperref[#1]{#2}}\dotfill\textbf{\pageref{#1}}\par
+}
+
+% Subsection entry: #1 = label, #2 = title
+\newcommand{\minitocsubsection}[2]{%
+  \noindent\hspace{2em}\hyperref[#1]{\ref{#1}\hspace{0.5em}#2}\dotfill\pageref{#1}\par
+}
+
+% --- List Names ---
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Figures}
+% \renewcommand{\bibname}{References}  % Now handled locally in main.tex as "Bibliography"
+
+% --- Camera-Ready Formatting ---
+% Redefine \textcolor{blue}{...} to render as black (normal text)
+\let\oldtextcolor\textcolor
+\renewcommand{\textcolor}[2]{%
+  \def\tempa{#1}%
+  \def\tempblue{blue}%
+  \ifx\tempa\tempblue
+    #2% Render blue text as normal black
+  \else
+    \oldtextcolor{#1}{#2}% Keep other colors unchanged (including red)
+  \fi
+}

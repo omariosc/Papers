@@ -1,0 +1,35 @@
+% ------------------------------------------------------------------------------
+% Title Page Configuration
+% by Daniel Wise 2019
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+\ProvidesPackage{config/titlepage}[2025/01/01 Title Page Configuration]
+\NeedsTeXFormat{LaTeX2e}
+
+% ------------------------------------------------------------------------------
+% Title Page Command
+% ------------------------------------------------------------------------------
+\renewcommand{\maketitle}{
+    \thispagestyle{empty}
+    \begin{center}
+    	\vspace*{2cm}
+        \textbf{\huge \projecttitle} \par
+        \vspace*{1.5cm}
+    	\includegraphics[width = 6cm]{images/Leeds/Leeds_Crest.png} \par
+        \vspace*{1.5cm}
+        {\Large{\name}} \par
+    	{\large The University of Leeds}\par
+    	{\large Faculty of Engineering and Physical Sciences}\par
+    	{\large School of Computer Science}\par
+        {\large Supervisors: Dr Dominic Jones, Dr Sharib Ali and Mr Chandra Shekhar Biyani}\par
+    	\vspace{2cm}
+        \textbf{\large Transfer Report}\par
+    	% \Large Submitted in accordance with the requirements for the degree of\\[1mm]
+        % \large \textit{\course}\par
+    	{\large \submissiondate} \par
+    \end{center}
+
+    \pagenumbering{roman}
+    \setcounter{page}{0}
+}

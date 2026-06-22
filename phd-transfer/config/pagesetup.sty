@@ -1,0 +1,87 @@
+% ------------------------------------------------------------------------------
+% Page Setup Configuration
+% by Daniel Wise 2019
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+\ProvidesPackage{config/pagesetup}[2025/01/01 Page Setup Configuration]
+\NeedsTeXFormat{LaTeX2e}
+
+% ------------------------------------------------------------------------------
+% Page Geometry and Spacing
+% ------------------------------------------------------------------------------
+\usepackage{geometry}
+\geometry{a4paper, margin=1in, twoside}
+\usepackage{setspace}
+\usepackage[titles,subfigure]{tocloft}  % titles + subfigure options prevent conflicts
+
+% Add bold leader dots for chapters in TOC
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappagefont}{\bfseries}  % Bold page numbers for chapters
+
+% Create custom List of Equations
+\newlistof{myequations}{equ}{List of Equations}
+\newcommand{\myequations}[1]{%
+  \addcontentsline{equ}{myequations}{\protect\numberline{\theequation}#1}
+}
+\setlength{\cftmyequationsnumwidth}{2.5em}
+\setlength{\cftmyequationsindent}{0em}
+
+\onehalfspacing
+
+% ------------------------------------------------------------------------------
+% Chapter Page Positioning
+% ------------------------------------------------------------------------------
+% Chapters start on new pages, with behavior depending on version:
+%   - Print version: Chapters start on right-hand (odd) pages, blank pages inserted if needed
+%   - Digital version: Chapters start on new pages (no right-page requirement)
+% This applies to:
+%   - Regular chapters (\chapter{...})
+%   - Starred chapters (\chapter*{...})
+%   - All front matter, main content, and appendices
+
+\makeatletter
+% Define version-aware page break for chapters
+% This will be overridden in main.tex if version toggles are defined
+\@ifundefined{chapterbreak}{%
+  % Default: use openright setting if no version toggle defined
+  \newcommand{\chapterbreak}{%
+    \if@openright\cleardoublepage\else\clearpage\fi
+  }
+}{}
+
+% Override \chapter to use version-aware page break
+\let\orig@chapter\@chapter
+\renewcommand{\@chapter}[2][]{%
+  \chapterbreak
+  \orig@chapter[#1]{#2}}
+
+% Override \chapter* to use version-aware page break
+\let\orig@schapter\@schapter
+\renewcommand{\@schapter}[1]{%
+  \chapterbreak
+  \orig@schapter{#1}}
+\makeatother
+
+% Custom \cleardoublepage command
+% Ensures chapters start on odd pages by inserting blank even pages when needed
+% Blank pages use empty page style (no headers/footers)
+\makeatletter
+\def\cleardoublepage{%
+  \clearpage
+  \if@openright
+    \ifodd\c@page\else
+      \hbox{}                        % Empty page content
+      \thispagestyle{empty}          % No header/footer on blank page
+      \newpage
+      \if@twoside
+        \ifodd\c@page\else
+          \hbox{}
+          \thispagestyle{empty}
+          \newpage
+        \fi
+      \fi
+    \fi
+  \fi
+}
+\makeatother

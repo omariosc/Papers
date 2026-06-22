@@ -1,0 +1,128 @@
+% ------------------------------------------------------------------------------
+% Appendix: Plan
+% ------------------------------------------------------------------------------
+
+\chapter{Plan}
+\label{ch:plan}
+
+% Outlines the planned structure, timeline, and publication strategy for the PhD.
+
+\section{Chapter Ideas}
+\label{ch:plan:chapter-ideas}
+
+% Lists the planned structure and logical flow of technical and non-technical chapters.
+
+\begin{enumerate}
+    \item Introduction
+    \item Literature Review
+    \item Introducing Novel Laparoscopic Surgical Training Datasets
+    \item Real-Time Laparoscopic Tool Detection for Surgical Training in Low-Resource Settings
+    \item Real-Time Laparoscopic Tool Tracking and Pose Estimation Using Deep Learning
+    \item AI-Enhanced Laparoscopic Skill Assessment and Feedback
+    \item AI-Driven Surgical Skill Training in Low- and Middle-Income Countries
+    \item Conclusion
+\end{enumerate}
+
+The research begins with establishing context (Chapter 1) and reviewing existing literature (Chapter 2), followed by presenting the novel multimodal dataset collected throughout the PhD (Chapter 3). The technical work follows a sequential pipeline: first, evaluating existing state-of-the-art tool detection methods to identify surgical instruments in video frames to draw insights into generalisability and inference speed for resource-constrained environments (Chapter 4); second, implementing tracking and pose estimation to follow tool trajectories across temporal sequences (Chapter 5); third, developing AI-enhanced skill assessment and feedback systems that leverage detected and tracked tools (Chapter 6); and finally, integrating these components into a deployed system optimised for resource-constrained environments in LMICs (Chapter 7). This ordered approach ensures each technical component builds upon the previous work, with detection providing the foundation for tracking, both informing skill assessment, and all three components contributing to practical deployment considerations. The thesis concludes with a synthesis of contributions and directions for future work (Chapter 8). If we are able to complete the technical chapters ahead of schedule, there is potential to extend Chapter 7 into a comprehensive evaluation of the deployed system in real-world settings (i.e. Real-World Surgical Skill Improvements Using AI-Driven Training Enhancements).
+
+\section{Project Plan}
+\label{ch:plan:project-plan}
+
+% Outlines the timeline, milestones, and Gantt chart for the remaining PhD duration.
+
+\begin{figure}[b!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{gantt_chart.png}
+    \caption{\textbf{Gantt Chart.} Each row represents a chapter (1-8), with colours indicating the year of work (yellow for Year 1, green for Year 2, blue for Year 3). Chapter numbers correspond to the chapter structure outlined in Section \ref{ch:plan:chapter-ideas}. Key milestones include: FFPR (First Formal Progress Review) at 6 months, Transfer (from provisional candidacy to full PhD student) at 12-15 months, APR (Annual Progress Review) conducted annually, and Viva (final examination) at the end of Year 3.}
+    \label{fig:gantt_chart}
+\end{figure}
+
+I do not like having extremely fine-grained plans or detailed Gantt charts, as they are rarely followed. However, I have included a rough plan (Figure \ref{fig:gantt_chart}) showing how I imagine breaking down the main tasks required for the completion of the PhD during each year of the project. Each number block refers to the work which will be required in each of the chapters in Section \ref{ch:plan:chapter-ideas}. Currently, I have completed all data collection work relating to Chapter 3 (Introducing Novel Laparoscopic Surgical Training Datasets), though we will need to do more work on curating the datasets to be released as open source. We will be exploiting as many opportunities as feasible to collect high quality data throughout the PhD. I am currently working on extending my MIUA-accepted work on the dataset for a full publication in December 2025. Chapter 4 (Real-Time Laparoscopic Tool Detection for Surgical Training in Low-Resource Settings) has been substantially completed during Year 1. I am currently focusing on Chapter 5 (Real-Time Laparoscopic Tool Tracking and Pose Estimation Using Deep Learning), performing data analysis and data mining on the datasets I have collected to identify areas of surgical tool tracking that require improvement, where we can exploit our dataset to significantly improve upon the state-of-the-art. Looking ahead, I am preparing the tool tracking work towards a MICCAI paper for Spring 2026, which will subsequently be extended to a journal article in Summer 2026.
+
+\section{Publication Plan}
+\label{ch:plan:publication-plan}
+
+% Outlines the planned publications, conferences, and dissemination routes.
+
+The following publications are categorised using priority and audience labels: \eventbox{requiredcolor}{Required} indicates core publications essential for thesis completion, while \eventbox{nicecolor}{Nice to have} denotes exploratory work that would enhance but is not essential for the research contribution. Audience labels distinguish between \eventbox{aitagcolor}{AI} venues primarily targeting technical communities (e.g. computer vision, machine learning, etc.) and \eventbox{clinicalcolor}{Clinical} venues addressing surgical education and medical audiences.
+
+\subsection{Planned Publications}
+
+% Core publications representing major thesis contributions, ordered by research timeline.
+
+The research strategy prioritises disseminating findings at medical and surgical conferences once substantive stages of research are completed, with full research culminating in journal publications. Conference presentations will showcase dataset releases (LASK \& LAVA), technical methods (tracking, skill assessment), and deployment outcomes, enabling engagement with clinical audiences and gathering feedback to inform final publications. This approach ensures that technical rigour is maintained while building visibility within both AI and surgical communities throughout the PhD timeline.
+
+\begin{enumerate}
+    \item \textbf{LASK: A Multimodal Surgical Training Dataset for Laparoscopic Skill Assessment} \eventbox{requiredcolor}{Required} \eventbox{aitagcolor}{AI}
+
+    Introduces the novel 7-DoF electromagnetic tracking dataset collected throughout the PhD, establishing the foundation for all subsequent technical work. This publication will present the complete kinematic dataset with video, electromagnetic sensor data, and demographic data on surgeons/participants for fundamental laparoscopic training tasks (peg-transfer, circle-cutting, knot-tying). It will detail the data collection protocol, sensor calibration, and dataset structure, providing a valuable resource for the research community. The dataset enables the development of advanced AI methods for surgical tool tracking and skill assessment, addressing a critical gap in existing resources.
+
+    \item \textbf{LAVA: A Multimodal Laparoscopic Audio-Visual Assessment Dataset with Expert Surgical Feedback} \eventbox{requiredcolor}{Required} \eventbox{aitagcolor}{AI}
+
+    Presents the video-language component of our data collection efforts, featuring audio-text pairs of expert surgical feedback during training sessions. This novel dataset enables vision-language model development for surgical training contexts and provides the foundation for automated feedback systems. Complements LASK by adding the linguistic dimension essential for trainee guidance over a longitudal recording of entire training sessions.
+
+    \item \textbf{Real-Time Surgical Tool Tracking and Pose Estimation in Laparoscopic Training} \eventbox{requiredcolor}{Required} \eventbox{aitagcolor}{AI}
+
+    Develops state-of-the-art tracking methods leveraging our 7-DoF ground truth to significantly advance surgical tool tracking beyond current bounding-box approaches. Explores spatio-temporal architectures including video graph networks and Mamba state-space models to capture long-range temporal dependencies in surgical motion. Demonstrates end-to-end latency measurements from image capture to pose output, per-tool performance analysis addressing class imbalance, and deployment optimisations (quantisation, pruning, efficient caching strategies) for resource-constrained settings. This work provides the technical foundation for automated skill assessment by enabling precise tool trajectory analysis.
+
+    \item \textbf{Real-Time Surgical Skill Assessment in Laparoscopic Training Tasks} \eventbox{requiredcolor}{Required} \eventbox{aitagcolor}{AI}
+
+    Integrates tool detection, tracking, and kinematic analysis into a unified framework for automated surgical skill evaluation. Employs spatio-temporal learning methods to model surgical workflow dynamics and applies state-space models to capture the sequential nature of surgical tasks. Validates against expert assessments using our multimodal dataset and demonstrates real-time performance suitable for immediate trainee feedback. Represents the culmination of the technical pipeline developed throughout the thesis.
+
+    \item \textbf{Objective and Automated Assessment of Laparoscopic Surgical Skill - A Narrative Review} \eventbox{nicecolor}{Nice to have} \eventbox{aitagcolor}{AI}
+
+    Comprehensive review of automated surgical skill assessment literature. Priority is lower as technical work takes precedence and the problem is well-established in the clinical domain. Novelty has been demonstrated through dataset and method contributions; a narrative review would provide completeness but is not essential for establishing the research contribution.
+\end{enumerate}
+
+\subsection{Potential Conference Papers}
+
+% Exploratory research directions and dissemination opportunities that would enhance the thesis but are not essential for completion. Ordered by research timeline and dependency on core work.
+
+Beyond the planned publications, there exists significant value in presenting concise, focused contributions at both smaller-scale more intimate AI-focused venues and clinical conferences. Workshops at venues such as MICCAI provide opportunities to engage with technical specialists and receive expert feedback on methodological innovations, while clinical conferences (e.g. ALSGBI, BAPES, BAUS, etc.) enable direct dialogue with surgical educators and practitioners who will ultimately benefit from and deploy these systems. This dual-audience dissemination strategy ensures the research remains grounded in clinical needs while advancing the technical state-of-the-art. Though the list below is quite broad, it would be fantastic to be able to submit at least a few of these papers during the PhD if time permits.
+
+\begin{itemize}
+
+    \item \textbf{Real-Time Surgical Skill Feedback Using Vision-Language Models in Laparoscopic Training Tasks} \eventbox{nicecolor}{Nice to have} \eventbox{aitagcolor}{AI}
+
+    Extends automated skill assessment by integrating vision-language models to generate natural language feedback for trainees. Leverages LAVA dataset to develop models that translate detected errors and suboptimal movements into actionable verbal guidance. Would represent a significant advancement beyond numerical scoring towards interpretable AI feedback systems.
+
+    \item \textbf{Using Causal Machine Learning to Find Most Important Estimators for Laparoscopic Surgical Skill} \eventbox{nicecolor}{Nice to have} \eventbox{aitagcolor}{AI}
+
+    Applies causal inference methods to identify which kinematic features most strongly influence skill assessments, moving beyond correlation to causation. Inspired by Prof. Arthur Gretton's presentation on kernel methods for causal discovery presented at the OxML summer school at the University of Oxford. Would provide theoretical grounding for skill metric selection and potentially reveal novel indicators of surgical competence from our multimodal dataset.
+
+    \item \textbf{Using Variational Autoencoders to Understand Surgical Skill Using Kinematic Data} \eventbox{nicecolor}{Nice to have} \eventbox{aitagcolor}{AI}
+
+    Explores unsupervised learning approaches to discover latent representations of surgical skill from 7-DoF kinematic trajectories. Investigates Bayesian autoencoders and SubLign (deep latent variable models with alignment) to identify intrinsic skill dimensions that may not be captured by traditional metrics. Would offer insights into the underlying structure of surgical expertise and inform feature engineering for skill assessment models.
+
+    \item \textbf{Surgical Skill Classification from Laparoscopic Training Tasks} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    Develops straightforward classification methods to categorise entire training videos into skill levels (novice/intermediate/expert). Designed for medical conference audiences, demonstrating practical applications of AI for surgical education without requiring detailed technical understanding. Validates the clinical utility of our dataset and establishes baseline classification performance.
+
+    \item \textbf{Increasing Surgeon Self-Practice Through Gamification of an AI Laparoscopic Skills Trainer} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    Evaluates a fully deployed mobile application that uses gamification principles to encourage surgical trainees to increase independent practice time. Measures engagement metrics, practice frequency, and skill progression using our automated assessment system. Excellent medical conference paper demonstrating real-world impact and translational potential of the research, but not essential for the core technical contribution.
+
+    \item \textbf{The AI LapTeacher: Real-Time Laparoscopic Surgical Skill Assessment and Feedback} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    Showcases the complete system integrating detection, tracking, and skill assessment into a deployable training platform. Targets medical audiences at major surgical conferences to demonstrate practical applications and gather clinical validation. Would be an excellent venue for presenting the work to potential end-users and establishing collaborations.
+
+    % \item \textbf{Do Outcomes Differ Between Adult and Paediatric Surgeons? A Scoping Review} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    % Reviews surgical outcome differences between adult and paediatric surgeons to inform training requirements.
+
+    % \item \textbf{Global Variations in Minimally Invasive Surgery Training Pathways - A Narrative Review} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    % Examines international differences in laparoscopic surgery training to contextualise the need for standardised AI-driven assessment tools.
+
+    % \item \textbf{Training Laparoscopic Surgeons Worldwide Using AI} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    % Perspective piece discussing the potential for AI systems to democratise surgical training in resource-constrained settings.
+
+    \item \textbf{Problems with ``Objective'' Surgical Skill Metrics for Automated AI-Driven Assessment} \eventbox{nicecolor}{Nice to have} \eventbox{aitagcolor}{AI}
+
+    Critical analysis of limitations in current surgical skill metrics and challenges in defining ``objective'' assessment. However, this could fall under the nice-to-have narrative review publication. Nevertheless, it would be nice to have a focused abstract on this.
+
+    \item \textbf{Reflections on Surgical Engagement in AI-Driven Research} \eventbox{nicecolor}{Nice to have} \eventbox{clinicalcolor}{Clinical}
+
+    Commentary on strategies for effective collaboration between AI researchers and clinical stakeholders in surgical innovation. Highlights lessons learned and best practices for interdisciplinary research. This may be done after the PhD as a reflection piece.
+\end{itemize}

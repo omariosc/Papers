@@ -1,0 +1,42 @@
+% ------------------------------------------------------------------------------
+% Headers and Footers Configuration
+% by Daniel Wise 2019
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+\ProvidesPackage{config/headers}[2025/01/01 Headers and Footers Configuration]
+\NeedsTeXFormat{LaTeX2e}
+
+% ------------------------------------------------------------------------------
+% Headers and Footers
+% ------------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}                              % clear all header/footer fields
+\setlength{\headheight}{14.5pt}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% Marks: what to show for chapter/section
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter\ --\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{Section \thesection\ --\ #1}}
+
+% Page numbers: right on odd, left on even
+\fancyhead[RO]{\thepage}
+\fancyhead[LE]{\thepage}
+
+% Titles: section on odd-left, chapter on even-right
+\fancyhead[LO]{\nouppercase{\rightmark}}   % odd pages: Section ...
+\fancyhead[RE]{\nouppercase{\leftmark}}    % even pages: Chapter ...
+
+% Blank footer
+\fancyfoot{}
+
+% Use same header on chapter-opening pages (override 'plain')
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[RO]{\thepage}
+  \fancyhead[LE]{\thepage}
+  \fancyhead[LO]{\nouppercase{\rightmark}}
+  \fancyhead[RE]{\nouppercase{\leftmark}}
+  \renewcommand{\headrulewidth}{0.3pt}
+}

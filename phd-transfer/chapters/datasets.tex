@@ -1,0 +1,993 @@
+% ------------------------------------------------------------------------------
+% Chapter: Introducing Novel Laparoscopic Surgical Training Datasets
+% ------------------------------------------------------------------------------
+
+\chapter[Novel Laparoscopic Training Datasets]{Introducing Novel Laparoscopic Surgical Training Datasets}
+\label{ch:datasets}
+
+% TODO: Expand on TRIPOD points
+% TODO: Add better figures, pipelines, setup, etc.
+% TODO: Add data analysis section with appropriate tables and figures
+
+% TODO: Address following points from MSc feedback
+% There are likely more urgent problems in LMICs than lack of LMIC-specific surgical data to train training tools. 
+% To strengthen this section further, you could have some detail on economic and political factors that could affect model deployment in LMICs, which would add depth to your critical analysis.
+% The limitations of the 3D sensor data for producing a ground truth for the 2D vision task could be explained further, for example by visualizing the generated ground-truth and comparing with the hand-produced ground truth. 
+% To further strengthen this section, consider discussing specific challenges in dataset curation, like quality control and annotation difficulties, and how the dataset accounts for unique LMIC constraints.
+
+% ------------------------------------------------------------------------------
+% Chapter Contents
+% ------------------------------------------------------------------------------
+\minitocheader
+\minitocsection{ch:datasets:introduction}{Introduction}
+\minitocsubsection{ch:datasets:introduction:comparison}{Comparison with Existing Datasets}
+\minitocsubsection{ch:datasets:introduction:objectives}{Chapter Objectives}
+\minitocsubsection{ch:datasets:introduction:structure}{Chapter Structure and Reporting Approach}
+\minitocsection{ch:datasets:eblus}{The E-BLUS Examination Programme}
+\minitocsubsection{ch:datasets:eblus:task-selection}{E-BLUS Task Selection}
+\minitocsubsection{ch:datasets:eblus:rationale}{Rationale for E-BLUS Selection}
+\minitocsubsection{ch:datasets:eblus:global-assessment}{Global Performance Assessment}
+\minitocsection{ch:datasets:tasks}{Laparoscopic Training Tasks}
+\minitocsubsection{ch:datasets:tasks:peg-transfer}{Peg-Transfer Exercise}
+\minitocsubsection{ch:datasets:tasks:circle-cutting}{Pattern Cutting (Circle-Cutting) Exercise}
+\minitocsubsection{ch:datasets:tasks:knot-tying}{Intracorporeal Knot-Tying Exercise}
+\minitocsection{ch:datasets:methodology}{Study Design}
+\minitocsubsection{ch:datasets:methodology:setting}{Data Collection Setting}
+\minitocsubsection{ch:datasets:methodology:equipment}{Collection Equipment \& Physical Setup}
+\minitocsection{ch:datasets:participants}{Dataset Acquisition}
+\minitocsubsection{ch:datasets:participants:recruitment}{Participant Recruitment \& Eligibility}
+\minitocsubsection{ch:datasets:participants:demographics}{Participant Demographics \& Characteristics}
+\minitocsubsection{ch:datasets:participants:protocol}{Data Acquisition Protocol}
+\minitocsubsection{ch:datasets:annotations}{Annotations \& Ground Truth Labels}
+\minitocsubsection{ch:datasets:distribution}{Class Distribution \& Balance}
+\minitocsubsection{ch:datasets:applications}{Potential Applications}
+\minitocsubsection{ch:datasets:caveats}{Limitations}
+% \minitocsection{ch:datasets:discussion}{Discussion}
+\minitocsection{ch:datasets:future}{Future Work}
+\minitocsection{ch:datasets:summary}{Chapter Summary}
+\minitocsubsection{ch:datasets:summary:contributions}{Main Contributions}
+\minitocsubsection{ch:datasets:summary:conclusions}{Conclusions}
+\minitocunnumberedsection{ch:datasets:publications}{List of Publication}
+\minitocunnumberedsection{ch:datasets:bibliography}{Bibliography}
+\minitocfooter
+
+The PhD focuses on the surgical training pathways for laparoscopic surgeons in LMICs, which have limited access to laparoscopic surgical training. This research focuses on developing advanced AI models for computer-assisted surgical skill evaluation, which can accurately and objectively assess technical surgical skills using laparoscopic tools, providing feedback and expertise classification evaluation on various subskills (e.g. speed, efficiency, handling, bimanual dexterity, depth perception, etc.) to surgical trainees. This would equip them with more access to local and cheap high-quality training, reducing the burden on surgical experts and accelerating the technical progression of surgical trainees in these resource-constrained environments. However, to build the models, we would require appropriate surgical training data, which must be collected, and a series of objective metrics, which must be validated. Thus, this chapter presents the development of novel multimodal datasets for automated laparoscopic surgical skill assessment. These datasets address critical gaps in existing surgical training resources and establishes a foundation for developing AI models capable of operating in resource-constrained environments.
+
+\section{Introduction}
+\label{ch:datasets:introduction}
+
+% TRIPOD+AI Item 3a: Background and rationale, including references to existing datasets
+% TRIPOD+AI Item 3b: Describe the target population and intended purpose in the care pathway
+% TRIPOD+AI Item 3c: Describe any known health inequalities between sociodemographic groups
+
+% Summarising the problems with existing datasets and the need for collecting ours, including its novelties. Discussion of accessibility challenges in low- and middle-income countries.
+
+Effective surgical training is paramount to increase the throughput of required surgical procedures across the world, but especially in LMICs \citep{meara_global_2015}. Though laparoscopic surgery has key advantages which give it more unique benefits compared to invasive procedures, training opportunities are severely lacking in LMICs compared to HICs. Computer-assisted systems powered by AI can provide objective skill assessment and improve access to quality surgical education \citep{bodenstedt_comparative_2018}. However, the development of such AI tools is fundamentally hampered by a scarcity of publicly available, well-annotated datasets -- especially those that combine synchronised video with detailed instrument motion data or expert trainer feedback, especially for non-in-vivo training tasks relevant to fundamental skill acquisition and RCE contexts \citep{ali2023comprehensivesurveyrecentdeep,maier-hein_surgical_2022}. Laparoscopic tool motion is inherently linked to surgical skill \citep{jones_analysis_2018}. However, most datasets fail to capture this dimension, due to the difficulties of acquiring accurate 3D instrument pose data in non-robotic settings. Furthermore, existing datasets rarely document the longitudinal progression of trainee skills over complete training sessions. Neither do they include the textual pairs from trainer-trainee conversations, which are critical components of surgical education. Naturally, an automated surgical skill assessment system is not as useful without feedback to guide improvement -- the trainees do not currently rely on pass/fail metrics during the training sessions, but rather on the expert feedback and guidance provided by their trainers. Critically, empirical observations from our data collection events reveal that all trainees demonstrated measurable performance improvement throughout their training sessions, despite the fact that expert trainers provided written feedback forms documenting specific areas for improvement. This universal improvement was not driven by knowledge of quantitative global assessment scores, time limits, or binary pass/fail criteria, which trainees did not receive during active training, but rather by the real-time, contextual verbal guidance from experienced consultants. This observation underscores the fundamental pedagogical value of naturalistic expert feedback and motivates the development of AI systems capable of replicating this instructional modality. Thus, an automated AI system only capable of assessment will be insufficient in the real-world.
+
+This chapter introduces two complementary datasets designed to address these critical limitations in surgical training data. The \textbf{LASK} (\textbf{LA}paroscopic \textbf{S}kill \& \textbf{K}inematics) dataset provides synchronised video and seven degrees-of-freedom (7-DoF) instrument motion tracking across multiple training tasks which assess basic laparoscopic skills. The \textbf{LAVA} (\textbf{L}aparoscopic \textbf{A}udio) \& \textbf{V}ideo \textbf{A}ssessment dataset captures complete training sessions with both visual and audio recordings, enabling analysis of trainee-trainer interactions throughout the learning process. Both datasets are currently being curated and will be made publicly available to the research community.
+
+\subsection{Comparison with Existing Datasets}
+\label{ch:datasets:introduction:comparison}
+
+% Comprehensive comparison of existing laparoscopic surgical datasets highlighting their characteristics, annotation types, and limitations.
+
+% TODO: Include comparison table of existing datasets
+
+Most publicly available laparoscopic datasets are in-vivo and image-only, providing phase labels, tool presence, or 2D bounding boxes but \emph{no} instrument pose ground truth \citep{bouget_vision-based_2017,ali2023comprehensivesurveyrecentdeep,nwoye_cholectrack20_2023,hong_cholecseg8k_2020,EndoVisSubInstrumentGrandChallenge}. Various Cholec and EndoVis challenge datasets exemplify this limitation. The few datasets that do include accurate, comprehensive kinematics are predominantly robotic: JIGSAWS and ROSMA supply time-synchronised 6-DoF tip pose and jaw angle, yet were captured on costly da Vinci platforms and do not represent non-robotic training realities or RCE constraints \citep{gao_jhu_2015,rivas-blanco_surgical_2023}.
+
+Training task datasets remain particularly scarce and limited. PETRAW is entirely simulated and does not represent realistic visual conditions \citep{huaulmePEgTRAnsferWorkflow2023}. SimSurgSkill only logs coarse VR controller data. The WMU box-trainer dataset provides sparse 2D annotations without motion data \citep{fathabadi_box-trainer_2022}. Furthermore, existing datasets rarely capture the pedagogical dimension of surgical training, i.e. the expert guidance, feedback, and progressive skill development that occurs during actual training sessions. Consequently, no open resource currently delivers continuous ground-truth position, orientation, or jaw angles plus surgeon-level skill metadata throughout a realistic non-robotic training task, nor captures the longitudinal progression and trainer-trainee interactions during complete training sessions.
+
+\subsection{Chapter Objectives}
+\label{ch:datasets:introduction:objectives}
+
+% TRIPOD+AI Item 4: Specify the study objectives
+
+% Describing what we aimed to achieve through this chapter and the specific research questions the dataset is designed to address.
+
+The primary objective of this chapter is: \textbf{``Can we collect novel datasets that fill critical gaps in publicly available surgical training data for surgical skill assessment and feedback?''} Specifically, we aim to establish a comprehensive, open-access dataset that enables the development of AI algorithms for automated surgical skill assessment and feedback. Whilst this chapter does not aim to answer any research questions directly, except for perhaps the actual feasability of reliability obtaining ground truth 7-DoF laparoscopic instrument kinematic data during standard training tasks, it can help us address the following key questions in future work:
+
+\begin{enumerate}
+    \item \textbf{How accurately can 3D tool pose (position, orientation, and jaw opening) be estimated from 2D video, given ground-truth kinematic data?} Given our hypothesis for tool motions being the best predictors for assessing surgical skill combined with the lack of ability to obtain tool pose data in the real-world, we need to be able to estimate this directly from the images.
+
+    \item \textbf{What motion-based features correlate with experience-driven surgical skill levels?} Understanding which kinematic features (e.g. path length, smoothness, idle time, bimanual coordination, etc.) distinguish novice from expert performance is essential for developing objective, automated skill assessment systems that can replace or augment subjective rating scales like OSATS and provide more meaningful quantitative feedback during training.
+
+    \item \textbf{How does surgeon handedness and experience level affect instrument manipulation patterns?} Individual differences in laterality and prior experience may require personalised training approaches. Identifying how handedness influences tool manipulation strategies and learning curves can inform adaptive training curricula that account for individual trainee characteristics rather than applying one-size-fits-all instruction.
+
+    \item \textbf{How do trainer-trainee interactions during training sessions influence skill acquisition and performance improvement?} Verbal feedback and pedagogical guidance are critical components of surgical education, yet remain poorly understood in the surgical data science domain. Analysing the relationship between specific trainer instructions, trainee responses, and subsequent performance changes can reveal effective teaching strategies and inform the design of intelligent tutoring systems.
+
+    \item \textbf{Can we train AI models to provide real-time, actionable, human-like feedback to trainees based on their performance, rather than quantitative metrics?} Trainees benefit from naturalistic, contextual feedback (e.g. ``instead of reaching over to grasp the needle on the other side of the box, think about how you could use both tools simultaneously instead'') rather than abstract numerical scores. Developing AI systems capable of generating expert-like verbal guidance would enable autonomous training systems deployable in settings without consistent access to experienced surgical instructors, particularly relevant for LMICs and remote training contexts.
+\end{enumerate}
+
+\subsection{Chapter Structure and Reporting Approach}
+\label{ch:datasets:introduction:structure}
+
+The structure and content of this chapter have been informed by the TRIPOD+AI (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis with Artificial Intelligence) reporting guideline \citep{collins2024reporting}. While TRIPOD+AI is primarily designed for studies developing or evaluating prediction models, its comprehensive framework for transparent reporting has guided the types of information to present about this dataset.
+
+Specifically, TRIPOD+AI emphasises the importance of documenting data sources, participant characteristics, data collection procedures, outcome definitions, quality control measures, and ethical considerations. These reporting recommendations have motivated the organisation of this chapter to ensure that researchers can independently evaluate the dataset's suitability for their research questions, assess its generalisability, and understand any potential limitations or biases. By providing comprehensive information about the dataset's characteristics and development process, we aim to facilitate the responsible development of AI systems.
+
+\section{The E-BLUS Examination Programme}
+\label{ch:datasets:eblus}
+
+The LASK and LAVA datasets are built around the European Training in Basic Laparoscopic Urological Skills (E-BLUS) examination, a standardised curriculum designed to assess and certify fundamental laparoscopic competencies in urological training. This section describes the E-BLUS programme structure, the rationale for its selection, and the specific training tasks included in our data collection.
+
+The E-BLUS certification is based on the Program for Laparoscopic Urologic Skills (PLUS), a validated educational framework developed to provide objective assessment of basic laparoscopic technical skills in urology \citep{tjiamProgramLaparoscopicUrologic2012,tjiamProgramLaparoscopicUrological2013}. The PLUS programme was constructed by adapting tasks from the American Fundamentals of Laparoscopic Surgery (FLS) curriculum and incorporating additional urology-specific exercises to create a comprehensive assessment tool relevant to urological practice.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{datasets/PLUS.png}
+    \caption[The five training tasks of the Program for Laparoscopic Urologic Skills (PLUS)]{\textbf{The five training tasks of the Program for Laparoscopic Urologic Skills (PLUS).} (A) Peg transfer assesses basic manipulation and hand-eye coordination. (B) Pattern cutting (circle cutting) evaluates precision and tissue handling. (C) Intracorporeal knot tying tests complex bimanual coordination and suturing skills. (D) Clip-and-cut simulates renal vessel handling. (E) Needle guidance was developed for prostate surgery needle placement. Figure is credited to and belongs to \citet{tjiamProgramLaparoscopicUrologic2012}.}
+    \label{fig:datasets:plus_tasks}
+\end{figure}
+
+\begin{table}[b!]
+\centering
+\caption{\textbf{Training Tasks in the PLUS Programme.} The PLUS programme comprises five core training exercises (Figure~\ref{fig:datasets:plus_tasks}), each designed to evaluate distinct technical competencies relevant to laparoscopic urological surgery.}
+\label{tab:plus_tasks}
+\begin{tabular}{|l|p{7.5cm}|c|}
+\hline
+\textbf{Task} & \textbf{Description} & \textbf{Adapted From} \\
+\hline
+Peg Transfer & Fundamental manipulation and bimanual dexterity & FLS \\
+\hline
+Pattern Cutting & Precision cutting along a marked circular path & FLS \\
+\hline
+Intracorporeal Knot Tying & Suturing and knot construction using laparoscopic instruments & FLS \\
+\hline
+Clip-and-Cut & Application of surgical clips and cutting, simulating renal vessel handling & Urology-specific \\
+\hline
+Needle Guidance & Precise needle placement through designated targets, developed to simulate needle positioning during prostate brachytherapy and nerve-sparing radical prostatectomy & Urology-specific \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{E-BLUS Task Selection}
+\label{ch:datasets:eblus:task-selection}
+
+The current E-BLUS certification has evolved from the original PLUS validation studies. Notably, the original PLUS programme included a fifth task --- the clip-and-cut --- which simulated urological vessel ligation procedures in laparoscopic nephrectomies. This task has been removed from the contemporary E-BLUS examination. Similarly, the needle guidance task, while included in PLUS, has become less clinically relevant in the United Kingdom context due to the widespread adoption of robotic-assisted urology, and especially for prostatectomy procedures. Robotic platforms provide enhanced precision for needle manipulation and suturing, reducing the emphasis on manual laparoscopic needle guidance skills in contemporary urological training. Thus, the boot camps at which LASK and LAVA were collected no longer include this task during their training module.
+
+Among the five PLUS tasks, three represent fundamental laparoscopic competencies with broad applicability across surgical specialities: peg transfer for basic manipulation, pattern cutting for precision and tissue handling, and intracorporeal knot tying for suturing proficiency. These three tasks form the core of general laparoscopic skills training and are widely used in assessment frameworks beyond urology, including general surgery, gynaecology, and paediatric surgery training programmes -- naturally, as PLUS and E-BLUS are both derived from FLS.
+
+\subsection{Rationale for E-BLUS Selection}
+\label{ch:datasets:eblus:rationale}
+
+The E-BLUS curriculum was selected for this dataset development for several strategic reasons. First, the standardised task structure and validated assessment criteria provide objective, reproducible performance metrics suitable for ground-truth labelling in machine learning applications. Second, E-BLUS certification is a valuable component of urological surgical training across Europe, ensuring clinical relevance and integration with existing training pathways. Third, and most importantly from a pragmatic data collection perspective, the annual urology simulation boot camps organised by our clinical collaborators represent the largest sustained opportunity for national data collection. These events attract $\sim$ 80 trainees with even more faculty (i.e. consultant/expert-level urologists) per year, at the ST3 level (i.e. third year into surgical training, having now begun specialty-specific training. Usually they would exhibit novice skill levels due to lack of skin-to-skin procedures, if not none). This helps provide diverse skill-level representation essential for developing robust automated assessment algorithms. The recurring nature of these boot camps enabled iterative refinement of our data collection infrastructure (Section~\ref{ch:datasets:methodology:equipment:kinematics}) and longitudinal dataset expansion across multiple years.
+
+We have also collected at the minimally invasive surgery course at the Annual Scientific Meeting of BAPES (the British Association of Paediatric Endoscopic Surgeons) in 2024. All of the data from our paediatric cohort (see Section \ref{ch:datasets:participants:demographics}) were collected at this event. This further diversifies the dataset by including surgeons specialising in paediatric laparoscopic surgery, who may exhibit different skill profiles and training needs compared to adult urology trainees.
+
+\subsection{Global Performance Assessment}
+\label{ch:datasets:eblus:global-assessment}
+
+In addition to task-specific metrics (completion time, errors, accuracy), the E-BLUS examination incorporates global performance assessment criteria that evaluate fundamental surgical competencies across all exercises \citep{europeanassociationofurology_eblus_2016}. These three domains are assessed on a 5-point Likert scale (1 = poor, 3 = competent, 5 = expert), with a minimum score of 3 required for passing in each domain (Table~\ref{tab:eblus-global-assessment}).
+
+\begin{table}[b!]
+\centering
+\caption[E-BLUS Global Performance Assessment Criteria]{\textbf{E-BLUS Global Performance Assessment Criteria.} Three fundamental surgical competencies are evaluated on a 5-point scale across all E-BLUS exercises, with descriptors provided for anchor points 1, 3, and 5. A minimum score of 3 is required for passing in each domain. The table is taken from the \citet{europeanassociationofurology_eblus_2016}.}
+\label{tab:eblus-global-assessment}
+\small
+\begin{tabular}{|p{3.2cm}|p{3.6cm}|p{3.6cm}|p{3.6cm}|}
+\hline
+\textbf{Metric} & \textbf{Score 1 (Poor)} & \textbf{Score 3 (Competent)} & \textbf{Score 5 (Expert)} \\
+\hline
+\textbf{Depth Perception} & Constantly overshooting target, hits backstops, wide swings, slow to correct & Some overshooting or missing plane, but corrects quickly & Accurately directs instruments in correct plane to target \\
+\hline
+\textbf{Bimanual Dexterity} & Use of one hand, ignoring non-dominant hand, poor coordination between hands & Use of both hands, but does not optimise interaction between hands to facilitate conduct of exercise & Expertly uses both hands in a complementary manner to provide optimal working exposure \\
+\hline
+\textbf{Efficiency} & Uncertain, much wasted effort, many tentative motions, constantly changing focus of exercise or persisting a task without progress & Slow but planned and reasonably organised & Confident, efficient and safe conduct of operation maintaining focus on component of procedure until better done by another approach \\
+\hline
+\end{tabular}
+\end{table}
+\normalsize
+
+These global metrics provide holistic assessment of surgical competency beyond task-specific technical execution, evaluating the candidate's spatial awareness, instrument coordination, and procedural efficiency. For machine learning applications, these subjective ratings can be correlated with objective kinematic features (e.g. path length, motion smoothness, idle time) extracted from electromagnetic tracking data to develop automated global assessment algorithms.
+
+\section{Laparoscopic Training Tasks}
+\label{ch:datasets:tasks}
+
+% TRIPOD+AI Item 6c: Details of any treatments/tasks and how they were handled
+% TRIPOD+AI Item 8a: Clearly define the outcomes being predicted and time horizon
+
+The following section provides detailed descriptions of each training task included in our data collection, their assessment criteria, and their role in surgical skills development, based on the E-BLUS guide by \citet{europeanassociationofurology_eblus_2016} and details of the former PLUS examination by \citet{tjiamProgramLaparoscopicUrologic2012,tjiamProgramLaparoscopicUrological2013}.
+
+\subsection{Peg-Transfer Exercise}
+\label{ch:datasets:tasks:peg-transfer}
+
+% Assesses: Basic manipulation and hand-eye coordination
+
+The peg transfer task is a fundamental laparoscopic training exercise widely used for skill development and assessment, including in the E-BLUS and FLS examinations \citep{maciel_development_2008,matsumoto_laparoscopic_2022,europeanassociationofurology_eblus_2016}. This task assesses basic manipulation skills, hand-eye coordination, bimanual dexterity, depth perception, economy of movement, and precision \citep{castillo-segura_objective_2021}.
+
+\paragraph{Equipment and Setup.} The exercise is performed using a standardised laparoscopic box trainer containing a pegboard with 12 pegs arranged in two rows of six. Six foam or rubber blocks (typically 1 cm\textsuperscript{3}) are initially placed on the six left-side pegs. The trainee uses two fenestrated (Short Fenestrated Grasper, 5 mm; Surgical Innovations, UK) or curved laparoscopic graspers (Short Curved Grasper, 5 mm; Surgical Innovations, UK) inserted through standardised 5 mm ports positioned at ergonomic working angles. Note that during the 8\textsuperscript{th} Annual Urology Boot Camp, participants used one fenestrated grasper and one curved grasper; however, for all subsequent data collection events, two curved graspers were consistently used. The entire task is performed under monocular camera visualisation from a 0° laparoscope, simulating the visual constraints of minimally invasive surgery \citep{europeanassociationofurology_eblus_2016}.
+
+\paragraph{Task Procedure.} The exercise requires the surgeon to transfer all six blocks from the left pegs to the corresponding right pegs through a specific sequence that enforces bimanual coordination. For each block, the trainee must: (1) grasp the block with the left instrument from a left peg, (2) transfer the block mid-air to the right instrument, (3) place the block on the corresponding right peg using the right instrument. This sequence is repeated for all six blocks, followed by the reverse process where blocks are transferred from right to left pegs using the opposite hand sequence. The task is complete when all six blocks have been returned to their original left-side positions.
+
+\paragraph{Assessment Criteria.} The start time begins when the trainee first touches a block, and the end time is recorded when the last block is placed on the final peg. The E-BLUS certification defines the maximum allowable time for task completion as 126 seconds (2 minutes and 6 seconds). Dropping a block results in a fail for the exercise, although the trainee is encouraged to continue and complete the task.
+
+\paragraph{Clinical Relevance.} The peg transfer task directly simulates fundamental skills required in laparoscopic procedures such as grasping and manipulating anatomical structures, passing instruments or suture needles between hands, and precise placement of objects under indirect vision. Mastery of these basic manipulation skills forms the foundation for more complex laparoscopic techniques. The task's standardised nature and demonstrated construct validity (ability to discriminate expertise levels) make it an ideal benchmark for collecting ground-truth data to support the development of automated skill assessment algorithms.
+
+\subsection{Pattern Cutting (Circle-Cutting) Exercise}
+\label{ch:datasets:tasks:circle-cutting}
+
+% Assesses: Precision and tissue handling
+
+The pattern cutting task, commonly referred to as circle cutting, evaluates precision, tissue handling, depth perception, economy of motion, and cutting technique. This exercise simulates the precise dissection of tissue planes during surgical procedures, where controlled cutting along anatomical boundaries is essential to avoid inadvertent injury to adjacent structures.
+
+\paragraph{Equipment and Setup.} The task utilises two black outlined circles pre-marked on a piece of surgical gauze (10 cm $\times$ 10 cm) stretched taut over a flat support board within the box trainer. The gauze is secured at its corners to maintain consistent tension, preventing buckling or movement during cutting. The trainee uses a curved laparoscopic grasper (5 mm; Surgical Innovations, UK) in the left hand for tissue stabilisation and curved laparoscopic scissors (5 mm; Surgical Innovations, UK) in the right hand for cutting. Notably, some participants opted to swap the scissors to their left hand to achieve better cutting angles when navigating certain portions of the circular path, demonstrating adaptive instrument handling strategies.
+
+\paragraph{Task Procedure.} The exercise requires the surgeon to cut precisely between the inner and outer circle without cutting any of the black (where either circle has been marked). The procedure involves: (1) grasping the gauze edge to provide counter-traction and stabilisation, (2) positioning the scissors at a starting point between marked circle, (3) making controlled serial cuts along a circular path while maintaining appropriate tissue tension, (4) coordinating both instruments to rotate the gauze and advance the scissors smoothly around the entire circumference, and (5) completing the circle to fully detach the central disc from the outer one. Throughout the task, the surgeon must maintain depth perception to cut through only the gauze layer without damaging the underlying support material. 
+
+\paragraph{Assessment Criteria.} The time first starts at the first cut. The maximum time limit for task completion is set at 151 seconds (2 minutes and 31 seconds). The exercise is failed if the trainee cuts beyond either the outer or inner black line of the marked circle, indicating a lack of precision.
+
+\paragraph{Clinical Relevance.} The pattern cutting task directly corresponds to surgical procedures requiring precise dissection along tissue planes, such as peritoneal incision during laparoscopic cholecystectomy, circumferential tissue excision, and careful separation of vascular structures from surrounding tissues. The task trains depth perception under monocular vision, coordinated bimanual manipulation, and the fine motor control necessary for safe tissue handling. Performance on this task has been shown to correlate with operative performance in actual laparoscopic procedures \citep{tjiamProgramLaparoscopicUrologic2012}.
+
+The circle-cutting exercise was incorporated into our LASK dataset from the 10\textsuperscript{th} Urology Boot Camp onwards, expanding the range of captured fundamental skills beyond basic manipulation (from the peg transfer task) to include precision cutting tasks representative of tissue dissection during surgical procedures.
+
+\subsection{Intracorporeal Knot-Tying Exercise}
+\label{ch:datasets:tasks:knot-tying}
+
+% Assesses: Complex bimanual coordination
+
+Intracorporeal knot tying represents one of the most technically demanding fundamental laparoscopic skills, requiring advanced bimanual coordination, spatial awareness, fine motor control, and procedural knowledge. This task involves constructing a surgical knot to simulate suturing, entirely within the box trainer using a laparoscopic grasper and a needle driver.
+
+\paragraph{Equipment and Setup.} The exercise utilises a Penrose drain or rubber tube (approximately 1 cm diameter, 5 cm length) secured horizontally on a foam pad within the box trainer to simulate a tubular anatomical structure requiring closure. Two small black marks on the left and right edges of the drain indicate the designated suturing points. The trainee is provided with a curved needle (typically 1/2 circle, 20--26 mm length) pre-threaded with a suture (usually cut by the expert trainer to allow sufficient length). The trainee uses a curved laparoscopic grasper (5 mm; Surgical Innovations, UK) in the left hand for tissue manipulation and stabilisation, and a laparoscopic needle driver (5 mm; Surgical Innovations, UK) in the right hand for needle manipulation, suture passing, and knot construction.
+
+\paragraph{Task Procedure.} It is important to note that not all surgeons use the same technique for tying the suturing knot. However, the guidance given as part of the training program outlines a standardised approach:
+
+\begin{enumerate}
+    \item \textbf{Needle loading}: Grasp the needle at its mid-body (approximately 2/3 distance from tip) with the dominant hand needle driver at an optimal angle for penetration
+    \item \textbf{Suture pass}: Drive the needle through the first marked point on the drain, rotating the wrist to follow the needle's curvature through the tissue
+    \item \textbf{Needle release and regrasping}: Release the needle after passage, regrasping it on the exit side to pull it completely through
+    \item \textbf{Knot construction}: Create a surgical knot by throwing suture over one instrument (twice for double throw and once for each of the two single throws), which then grasps and pulls the other end of the suture through
+    \item \textbf{Knot tightening and securing}: Tighten each throw to approximate the drain edges without excessive tension that would tear tissue, locking the knot securely
+\end{enumerate}
+
+\paragraph{Assessment Criteria.} The time starts when the trainee first picks up the needle and holds it above the corner of the block. This includes the time taken to position the needle before insertion. The time ends when the suture is cut. However, since we only had kinematic sensors for two tools at a time, we took this as when the final knot is clearly visually secured. Maximum time limit for the task is set at 360 seconds (6 minutes). An improperly constructed knot results in a fail for the exercise, including: (a) stitching beyond 1 mm of any of the black dots, (b) a gap in the slit after tying the knot, or (c) a slipping knot (i.e. not tight enough). The task must be performed using one double throw followed by two single throws to ensure knot security.
+
+\paragraph{Clinical Relevance.} Intracorporeal suturing and knot tying are essential skills for advanced laparoscopic procedures including bowel anastomosis, vascular repair, tissue defect closure, and urological reconstructions. The ability to construct secure knots entirely within the abdominal cavity without relying on pre-tied loops or extracorporeal techniques represents a critical skill threshold separating basic from advanced laparoscopic competency. Performance on this task also strongly correlates with overall laparoscopic proficiency and is considered an essential skill for surgical independence \citep{tjiamProgramLaparoscopicUrologic2012}. The complexity of coordinating needle manipulation, suture management, and knot construction under indirect vision makes this task particularly valuable for training machine learning models to assess advanced technical skills.
+
+Intracorporeal knot tying was similarly added to the LASK dataset collection from the 10\textsuperscript{th} Urology Boot Camp onwards, providing kinematic ground truth for this complex bimanual skill that represents a significant challenge for automated skill assessment algorithms, especially due to the very thin and often-obstructed needle.
+
+% \subsection{Tasks Not Included in Current Dataset}
+% \label{ch:datasets:tasks:not-included}
+
+% % Tasks from E-BLUS/PLUS not collected
+
+% While the E-BLUS curriculum includes additional training tasks beyond peg transfer, pattern cutting, and knot tying, two tasks from the original PLUS programme were not included in the current LASK dataset: clip-and-cut and needle guidance.
+
+% \paragraph{Clip-and-Cut.} This task simulates renal vessel handling by requiring participants to apply surgical clips to a tubular structure (typically a rubber tube or silicone vessel) and then cut between the clips using laparoscopic scissors. The exercise assesses clip placement accuracy, instrument exchange proficiency, and the coordination required to safely divide vascular structures after securing haemostasis. While clinically relevant to urological procedures such as nephrectomy, this task was not prioritised for initial data collection due to equipment constraints (requiring clip appliers and consumable clips) and the focus on capturing the three core transferable skills (manipulation, cutting, suturing) applicable across surgical specialities.
+
+% \paragraph{Needle Guidance.} The needle guidance task was originally developed to simulate precise needle placement during prostate brachytherapy (radioactive seed implantation) and nerve-sparing radical prostatectomy procedures. Participants must guide a needle through designated targets marked on a foam block positioned at specific depths and angles, evaluating three-dimensional spatial awareness and depth perception. However, this task has diminished clinical relevance in the contemporary United Kingdom context due to the widespread adoption of robotic-assisted surgical platforms for prostatectomy. Robotic systems such as the da Vinci platform provide enhanced visualisation, tremor filtration, and motion scaling that fundamentally change the mechanics of needle manipulation compared to manual laparoscopic techniques. Consequently, manual laparoscopic needle guidance skills are less frequently required in current urological practice, reducing the priority for including this task in datasets intended to support training systems for modern surgical education.
+
+% Future iterations of the LASK dataset may incorporate these additional tasks to provide more comprehensive coverage of the E-BLUS curriculum, particularly if data collection opportunities arise in contexts where these skills remain clinically relevant.
+
+% \subsection{Other Training Exercises}
+% \label{ch:datasets:tasks:other}
+
+% Important to talk about other laparoscopic training tasks used in the literature, including what skills they assess, which are/aren't assessed by the above tasks. Contextualise our task selection within the broader landscape of surgical skills training.
+
+\section{Study Design}
+\label{ch:datasets:methodology}
+
+% TRIPOD+AI Item 5a: Describe the sources of data and rationale
+% TRIPOD+AI Item 6a: Study setting including number and location of centres
+
+This section describes the experimental design, data collection infrastructure, and methodological approach employed to create a comprehensive multimodal surgical training dataset.
+
+\subsection{Data Collection Setting}
+\label{ch:datasets:methodology:setting}
+
+% TRIPOD+AI Item 6a: Key elements of study setting
+% TRIPOD+AI Item 5b: Dates of participant data collection
+
+% Description of the surgical training facility, location, and timeline of data collection activities. Include the number of centres involved and their characteristics.
+
+The LASK dataset was collected throughout four distinct surgical training events in the United Kingdom between 2023 and 2025, using a standard laparoscopic box trainer setup. Data collection took place at the following events:
+
+\begin{itemize}
+    \item 8\textsuperscript{th} Urology Simulation Boot Camp, Leeds, UK (October 2023)\footnote{This was before I began the PhD and hence the only collection event at which I was absent, and collected solely by my supervisor Dr Jones.}
+    \item 9\textsuperscript{th} Urology Simulation Boot Camp, Leeds, UK (October 2024)
+    \item British Association of Paediatric Endoscopic Surgeons (BAPES) Annual Congress (November 2024)\footnote{This represents the entire cohort of paediatric surgeons in the dataset.}
+    \item 10\textsuperscript{th} Urology Simulation Boot Camp, Leeds, UK (October 2025)
+\end{itemize}
+
+These events provided access to surgeons across a wide spectrum of experience levels, from early trainees to consultant-level experts, encompassing both adult urology (114 participants) and paediatric surgery (30 participants) specialities. The LAVA dataset was only collected at the 10\textsuperscript{th} Urology Boot Camp in 2025, with 13 trainees participating. The multi-event collection strategy enabled the dataset to capture natural variability in surgical training conditions while maintaining consistency in task protocol and measurement infrastructure. The setup intentionally reflected lighting variability and imaging conditions typical of lower-cost training environments, enhancing the dataset's relevance for resource-constrained deployment scenarios.
+
+\subsection{Collection Equipment \& Physical Setup}
+\label{ch:datasets:methodology:equipment}
+
+% TRIPOD+AI Item 9b: Define all predictors and how they were measured
+
+% Describing the physical setup used to collect the datasets, including camera specifications, electromagnetic tracking system configuration, and recording infrastructure.
+
+The data collection infrastructure comprised three primary modalities: high-definition video, electromagnetic kinematic tracking, and expert verbal feedback.
+
+\begin{figure}[t!]
+    \centering
+    \subfloat[\textbf{8\textsuperscript{th} Urology Boot Camp}\label{fig:datasets:lask_8urol}]{%
+        \includegraphics[height=3cm]{datasets/LASK-8UROL.jpeg}%
+    }
+    \hfill
+    \subfloat[\textbf{9\textsuperscript{th} Urology Boot Camp}\label{fig:datasets:lask_9urol}]{%
+        \includegraphics[height=3cm]{datasets/LASK-9UROL.jpeg}%
+    }
+    \hfill
+    \subfloat[\textbf{10\textsuperscript{th} Urology Boot Camp}\label{fig:datasets:lask_10urol_wide}]{%
+        \includegraphics[height=3cm]{datasets/LASK-10UROL-Wide-angle.jpeg}%
+    }
+
+    \caption{\textbf{Evolution of LASK data collection infrastructure across three training events.} The setup progressively improved from (a) the initial deployment at the 8\textsuperscript{th} Urology Simulation Boot Camp to (b) the 9\textsuperscript{th} Boot Camp with enhanced calibration procedures and jaw angle sensors, to (c) the 10\textsuperscript{th} Boot Camp with expanded task coverage including circle cutting and knot tying exercises. The 10\textsuperscript{th} Boot Camp image demonstrates the complete recording setup including the box trainer, camera system, and participant positioning.}
+    \label{fig:datasets:lask_evolution}
+\end{figure}
+
+\subsubsection{(a) Video Recording System}
+\label{ch:datasets:methodology:equipment:video}
+
+% Technical specifications of the video recording equipment, camera placement, resolution, frame rate, and synchronisation methods.
+
+High-definition video was captured using a camera at 1,280$\times$720 pixels resolution and 30FPS (frames per second) using a USB webcam. We did use an actual laparoscopic camera at the first and second boot camp, though had issues with overheating at the latter and was subsequently replaced. The camera was positioned to provide a consistent field of view of the peg transfer board. However, at the final boot camp we changed this so that the camera could be moved if needed (as surgeons often do in procedures). The imaging setup intentionally reflected lighting variability and moderate image quality typical of lower-cost training environments, rather than controlled laboratory conditions, to enhance ecological validity for resource-constrained deployment scenarios.
+
+\subsubsection{(b) 7 Degrees-of-Freedom Electromagnetic Tracking}
+\label{ch:datasets:methodology:equipment:kinematics}
+
+% Primary contribution: Kinematic motion data
+
+% The primary contribution is the kinematic data. Detailed description of the electromagnetic tracking system, including sensor placement, sampling rate, calibration procedures, and data accuracy specifications.
+
+The LASK dataset's primary technical contribution lies in its comprehensive kinematic ground truth. By inducing an electromagnetic field (using the NDI Aurora electromagnetic tracking system) in the cube around the workspace, we can use small sensors attached to the laparoscopic instruments and camera to precisely track their 3D position and orientation in real-time. While electromagnetic tracking can introduce measurement noise and occasional interference from nearby metal objects, these effects were minimised through careful experimental design and quality control procedures (e.g. removing any metal objects from disrupting the electromagnetic field).
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\linewidth]{datasets/LASK-Dataset.png}
+\caption{\textbf{Overview of the LASK data collection setup and sample annotated video frame.} The figure illustrates the physical configuration of the laparoscopic box trainer, electromagnetic sensor placement, and an example frame showing bounding box annotations for tool shafts and tool tips alongside the corresponding 7-DoF kinematic ground truth data.}
+\label{fig:datasets:setup_and_samples}
+\end{figure}
+
+Four electromagnetic sensors were deployed: one attached to each laparoscopic tool shaft, one affixed to the camera and one reference point kept at the same world location throughout. These sensors were positioned near the handles of the instruments and were thus calibrated to the instrument tool tips using a pivot calibration. Pivot calibration was performed by rotating the tool around its shaft and measuring the distance between the centre of the shaft and tool tip. This calibration procedure determined the exact ground truth tool tip position for each tool, ensuring that measurements accurately reflected tool tip position rather than sensor location.  This results in the 3D position of the tool tips (cartesian co-ordinates: $[x, y, z]$) as well as their orientation (quaternion representation: $[q_w, q_x, q_y, q_z]$) being recorded at a frequency of 30 Hz, synchronised with the video recordings throughout each trial.
+
+We also recorded the jaw angle of the laparoscopic graspers, derived from voltage levels using magnetic sensor markers on the grasper handles. As the handle opens and closes, the magnet attached to the top handle which moves, gets closer to the sensor on the bottom stationary handle, increasing the voltage level and reducing the jaw angle. Similarly, as the top handle is moved upwards and away from the bottom handle, the voltage level reduces as the magnet is further from the sensor. This voltage level is then mapped to the jaw angle using a calibration procedure.
+
+Figure~\ref{fig:datasets:lask_evolution} shows the evolution of the LASK data collection setup across three successive training events. Figure~\ref{fig:datasets:setup_and_samples} provides an overview of the complete setup and a sample annotated image frame with corresponding kinematic data. From the 8\textsuperscript{th} to the 9\textsuperscript{th} Urology Boot Camp, we improved tracker calibration procedures and incorporated the additional jaw angle sensors to capture tool opening (collection at the BAPES MIS course was around this time and also benefited from these improvements). From the 9\textsuperscript{th} to the 10\textsuperscript{th} Boot Camps, we expanded the range of captured training tasks beyond peg transfer to include circle cutting and knot tying.
+
+\subsubsection{(c) Audio-Visual Recording for Training Sessions}
+\label{ch:datasets:methodology:equipment:feedback}
+
+% LAVA dataset: Complete training sessions with audio and video
+
+The LAVA dataset employs a different recording strategy focused on capturing complete training sessions rather than individual tasks. Audio recordings capture the natural dialogue between trainees and experienced consultant urologists throughout the entire training process, from initial simple exercises to progressively more complex tasks. This pedagogical interaction includes real-time feedback, technical guidance, error correction, and encouragement. These are all elements essential for understanding the human teaching process in surgical training.
+
+Figure~\ref{fig:datasets:lava_proposal} illustrates the minimal modifications required to transform a standard training setup into a data collection environment. The left panel shows a typical laparoscopic training configuration, while the right panel shows the same setup with our recording equipment. We designed the system to minimise disruptions to the training process, requiring only the addition of a microphone and capture card without altering the trainee's interaction with the equipment or the trainer's teaching approach. Thus we had to use a higher quality microphone rather than wireless microphones attached to each of the trainee and trainer.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{datasets/LAVA-Proposal.png}
+    \caption{\textbf{LAVA data collection proposal showing standard versus instrumented training setup.} The left panel shows a typical laparoscopic training configuration with trainee, trainer, and box trainer equipment. The right panel shows the same setup augmented with our minimal recording infrastructure: a directional microphone for audio capture and a video capture card for streaming the laparoscopic camera feed. This design ensures that data collection does not interfere with the natural training process or alter the trainer-trainee interaction.}
+    \label{fig:datasets:lava_proposal}
+\end{figure}
+
+The recording infrastructure (Figure~\ref{fig:datasets:lava_setup}) uses a studio-grade microphone (RØDE PodMic) positioned to capture clear audio of both the trainee and trainer without interfering with the training process. Video from the laparoscopic camera is captured via a video capture card that streams the footage directly to a computer, which synchronously records both audio and video streams. This setup ensures temporal alignment between visual performance and verbal instruction.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{datasets/LAVA.jpeg}
+    \caption{\textbf{LAVA data collection setup during a training session.} The microphone (visible at top) captures audio dialogue between the trainee and trainer. The video capture card streams laparoscopic camera footage to the computer (visible in background), which synchronously records both audio and video. This non-invasive setup enables capture of complete training sessions without disrupting the natural training environment.}
+    \label{fig:datasets:lava_setup}
+\end{figure}
+
+\section{Dataset Acquisition}
+\label{ch:datasets:participants}
+
+% TRIPOD+AI Item 6b: Eligibility criteria for participants
+% TRIPOD+AI Item 10: Sample size justification
+% TRIPOD+AI Item 20b: Participant characteristics and demographics
+
+This section describes the procedures for data acquisition and annotation.
+
+\subsection{Participant Recruitment \& Eligibility}
+\label{ch:datasets:participants:recruitment}
+
+% TRIPOD+AI Item 6b: Eligibility criteria
+
+% Description of recruitment strategy, inclusion and exclusion criteria, and participant selection rationale. Define categories of surgical experience (novice, intermediate, expert).
+
+Participants were recruited from attendees at the four surgical training events described in Section~\ref{ch:datasets:methodology:setting}. Eligibility criteria required participants to be qualified surgeons or surgical trainees actively engaged in surgical training. Participants were required to confirm the absence of pacemakers or metallic implants that could interfere with the electromagnetic tracking system.
+
+Skill level categorisation was determined by self-reported lifetime laparoscopic case volume, based on skin-to-skin procedures, i.e. from initial incision to final closure. Participants were stratified into three skill levels:
+\begin{itemize}
+    \item \textbf{Low Skill} (novice): Fewer than 20 lifetime laparoscopic cases
+    \item \textbf{Medium Skill} (intermediate): 20 to 100 lifetime laparoscopic cases
+    \item \textbf{High Skill} (expert): Greater than 100 lifetime laparoscopic cases, typically consultant-level surgeons
+\end{itemize}
+
+% \subsection{Sample Size \& Justification}
+% \label{ch:datasets:participants:sample-size}
+
+% TRIPOD+AI Item 10: Explain how study size was determined
+
+% Justification for the number of participants and recordings, considering statistical power, variability in surgical performance, and resource constraints.
+
+\subsection{Participant Demographics \& Characteristics}
+\label{ch:datasets:participants:demographics}
+
+% TRIPOD+AI Item 20b: Report characteristics including demographics
+
+% Detailed breakdown of participant characteristics including age, gender, surgical experience level, training background, and prior exposure to laparoscopic procedures. Present demographic data in tabular format.
+
+For LASK, the 144 participants represented diverse experience levels and subspecialty backgrounds. Based on self-reported lifetime laparoscopic case volume, participants were stratified into three skill levels: 56 low-skill ($<20$ cases), 42 medium-skill (20--100 cases), and 46 high-skill ($>200$ cases) surgeons. Demographic data reveal a median of 50 lifetime laparoscopic cases (interquartile range: 10--200). The cohort included 114 adult urological surgeons and 30 paediatric surgeons. Handedness distribution, assessed using the Edinburgh Handedness Inventory \citep{oldfield_assessment_1971}, showed 145 right-handed (93.0\%), 5 left-handed (3.2\%), and 6 mixed-handed (3.8\%) individuals. The Edinburgh Handedness Inventory assesses hand preference across multiple everyday tasks including writing, drawing, throwing, scissors use, toothbrush handling, knife use (without fork), spoon use, and broom sweeping, providing a quantitative laterality quotient ranging from completely left-handed to completely right-handed.
+
+Notably, 18 of the 46 expert trainers reported having transitioned from laparoscopic to robotic surgery, indicated by $>100$ lifetime laparoscopic procedures but zero cases within the past 12 months. This subset provides valuable data for investigating skill retention and transfer between surgical modalities. Mean lifetime case volume was 157 $\pm$ 238 (range: 0--1000), with mean recent (past 12 months) volume of 24 $\pm$ 33 cases (range: 0--150).
+
+\subsection{Data Acquisition Protocol}
+\label{ch:datasets:participants:protocol}
+
+% TRIPOD+AI Item 20a: Flow of participants through the study
+
+% Step-by-step description of the data collection session protocol. Include information on participant briefing, task familiarisation, recording procedure, and debriefing. Provide a flow diagram showing participant progression through the study.
+
+All participants were provided with a written information sheet explaining the study objectives, data collection procedures, and intended use of recorded data. The data collection session followed a standardised protocol:
+
+\begin{enumerate}
+    \item \textbf{Informed Consent}: Participants were given a verbal explanation of the data collection procedure and could review the information sheet for more detail, followed by written consent
+    \item \textbf{Safety Screening}: Confirmation of absence of pacemakers or metallic implants that could interfere with electromagnetic tracking
+    \item \textbf{Demographic Survey}: Participants completed questionnaires recording handedness, using the Edinburgh Handedness Inventory by \citet{oldfield_assessment_1971}, lifetime laparoscopic case volume, and recent (past 12 months) case volume
+    \item \textbf{Task Execution}: Participant performed the task
+    \item \textbf{De-Anonymisation}: After two-weeks, we deleted the participants names and emails from our records to ensure anonymity. For audio recordings, we used an AI-based speech-to-text system to transcribe the audio and then manually reviewed the transcripts to remove any identifying information, finally deleting the original audio files.
+\end{enumerate}
+
+% \section{Outcome Definition \& Assessment}
+% \label{ch:datasets:outcomes}
+
+% % TRIPOD+AI Item 8a: Clearly define the outcome and how/when assessed
+% % TRIPOD+AI Item 8b: Qualifications and demographics of outcome assessors
+% % TRIPOD+AI Item 8c: Actions to blind assessment
+
+% This section defines the outcome measures used to evaluate surgical performance and describes the assessment methodology.
+
+% \subsection{Performance Metrics}
+% \label{ch:datasets:outcomes:metrics}
+
+% % TRIPOD+AI Item 8a: Define outcomes being predicted
+
+% Description of quantitative and qualitative performance metrics, including task completion time, error counts, economy of motion, path length, and smoothness of movements. Explain the clinical relevance of each metric.
+
+% \subsection{Expert Assessment Procedure}
+% \label{ch:datasets:outcomes:assessment}
+
+% % TRIPOD+AI Item 8b: Qualifications of outcome assessors
+% % TRIPOD+AI Item 8c: Blinding procedures
+
+% Description of the expert rating procedure, assessor qualifications and demographics, blinding methods used to ensure objective evaluation, and inter-rater reliability measures.
+
+% \section{Data Preparation \& Quality Control}
+% \label{ch:datasets:preparation}
+
+% % TRIPOD+AI Item 7: Data pre-processing and quality checking
+% % TRIPOD+AI Item 11: How missing data were handled
+% % TRIPOD+AI Item 20a: Number of participants with and without outcome
+
+% This section describes the data processing pipeline, quality control measures, and handling of missing or corrupted data.
+
+% \subsection{Data Pre-processing}
+% \label{ch:datasets:preparation:preprocessing}
+
+% % TRIPOD+AI Item 7: Pre-processing and quality checking
+% % Surgical dataset guide: Data organisation - folder structure, naming conventions, metadata
+
+% Description of data cleaning procedures, synchronisation of multimodal data streams, filtering, normalisation, and feature extraction methods applied to raw data.
+
+\subsubsection{(a) Data Organisation \& File Structure}
+\label{ch:datasets:preparation:preprocessing:organisation}
+
+% Description of the dataset's folder structure and file organisation system. Explain the directory hierarchy for storing video files, kinematic tracking data (7-DoF), audio recordings, and annotations. Specify file naming conventions that encode participant ID, task type, attempt number, and other relevant metadata. Describe file formats used (e.g. MP4 for video, CSV/JSON for kinematic data, WAV/MP3 for audio, JSON/XML for annotations). Include a table or listing showing the directory structure and explain any metadata files (CSV spreadsheets, README files) that accompany the dataset.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\linewidth]{datasets/LASK-Schematic-Diagram.png}
+\caption{\textbf{Schematic representation of LASK dataset structure.} The diagram illustrates (a) the hierarchical folder organisation for multimodal data files and (b) the JSON annotation file structure for bounding box labels in COCO format. This organisation facilitates efficient access to synchronised video, kinematic, audio, and annotation data.}
+\label{fig:datasets:schematic}
+\end{figure}
+
+Both datasets follow hierarchical organisation structure designed to facilitate efficient access to multimodal data and associated metadata. We have the current schematic representation of the LASK dataset structure in Figure~\ref{fig:datasets:schematic} and detailed directory potential structures in Figures~\ref{fig:datasets:lask-structure} and \ref{fig:datasets:lava-structure}, once completely curated. In summary, the dataset contains:
+
+\begin{itemize}
+    \item \textbf{Video}: MP4 containers with H.264 encoding in $1280 \times 720$ resolution at 30FPS, but also image files
+    \item \textbf{Kinematics}: CSV files with columns for timestamp, left/right tool position $(x, y, z)$, orientation quaternions $(q_w, q_x, q_y, q_z)$, jaw angles, and camera pose
+    \item \textbf{Annotations}: JSON files in COCO format \citep{lin_microsoft_2014} with normalised bounding box coordinates $(x_{\text{center}}, y_{\text{center}}, width, height)$ and class labels (tool shaft, tool tip)
+    \item \textbf{Audio}: CSV format, with time-aligned transcripts of expert verbal feedback
+    \item \textbf{Metadata}: CSV spreadsheets containing handedness scores and procedural volume
+\end{itemize}
+
+A comprehensive README file will accompany the dataset, providing detailed descriptions of data collection procedures, file format specifications, recommended usage guidelines, and citation information. Helper code for loading, visualising, and processing the multimodal data will be provided in an associated GitHub repository.
+
+\begin{figure}[b!]
+\centering
+\fbox{%
+\begin{minipage}{0.65\textwidth}
+\small\ttfamily
+\noindent LASK/\\
+\hspace*{1em}videos/ \# Raw video recordings\\
+\hspace*{2em}participant\_001.mp4\\
+\hspace*{2em}participant\_002.mp4\\
+\hspace*{2em}...\\
+\hspace*{1em}images/ \# Raw images extracted from videos\\
+\hspace*{2em}participant\_001/ \# Folder per participant\\
+\hspace*{3em}frame\_0001.jpg\\
+\hspace*{3em}frame\_0002.jpg\\
+\hspace*{3em}...\\
+\hspace*{2em}participant\_002/ \# Folder per participant\\
+\hspace*{3em}frame\_0001.jpg\\
+\hspace*{3em}frame\_0002.jpg\\
+\hspace*{3em}...\\
+\hspace*{2em}...\\
+\hspace*{1em}kinematics/ \# 7-DoF tracking data\\
+\hspace*{2em}participant\_001.csv\\
+\hspace*{2em}participant\_002.csv\\
+\hspace*{2em}...\\
+\hspace*{1em}annotations/ \# Bounding box annotations\\
+\hspace*{2em}train/ \# Sparse training annotations\\
+\hspace*{3em}participant\_001\_frame\_0100.json\\
+\hspace*{3em}participant\_001\_frame\_0200.json\\
+\hspace*{3em}...\\
+\hspace*{2em}validation/ \# Dense validation sequence\\
+\hspace*{3em}participant\_024\_frame\_0001.json\\
+\hspace*{3em}...\\
+\hspace*{1em}metadata/ \# Participant demographics\\
+\hspace*{2em}participants.csv \# Demographics, skill levels\\
+\hspace*{2em}handedness.csv \# Edinburgh Inventory results\\
+\hspace*{1em}README.md \# Dataset documentation
+\end{minipage}%
+}
+\caption{\textbf{LASK dataset directory structure.} The hierarchical organisation separates video recordings, 7-DoF kinematic tracking data, bounding box annotations (with sparse training and dense validation subsets), and participant metadata into dedicated directories.}
+\label{fig:datasets:lask-structure}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\fbox{%
+\begin{minipage}{0.65\textwidth}
+\small\ttfamily
+\noindent LAVA/\\
+\hspace*{1em}videos/ \# Raw video recordings\\
+\hspace*{2em}participant\_001.mp4\\
+\hspace*{2em}participant\_002.mp4\\
+\hspace*{2em}...\\
+\hspace*{1em}images/ \# Raw images\\
+\hspace*{2em}participant\_001/ \# Folder per participant\\
+\hspace*{3em}frame\_0001.bmp\\
+\hspace*{3em}frame\_0002.bmp\\
+\hspace*{3em}...\\
+\hspace*{2em}participant\_002/ \# Folder per participant\\
+\hspace*{3em}frame\_0001.bmp\\
+\hspace*{3em}frame\_0002.bmp\\
+\hspace*{3em}...\\
+\hspace*{2em}...\\
+\hspace*{1em}audio/ \# Expert verbal feedback\\
+\hspace*{2em}participant\_001.csv\\
+\hspace*{2em}participant\_002.csv\\
+\hspace*{2em}...\\
+\hspace*{1em}README.md \# Dataset documentation
+\end{minipage}%
+}
+\caption{\textbf{LAVA dataset directory structure.} The simpler organisation reflects LAVA's focus on audio-visual training session recordings, containing synchronised video and audio transcripts of expert verbal feedback. The LAVA dataset did not contain the same demographics or handedness data. However, they were all ST3 level urology trainees, trained by consultant urologists.}
+\label{fig:datasets:lava-structure}
+\end{figure}
+
+% \paragraph{File Naming Conventions:} Participant identifiers follow zero-padded three-digit numbering (001--114). Frame numbers in annotation files indicate temporal position within the source video, enabling precise temporal alignment across modalities.
+
+% \subsubsection{Multimodal Data Synchronisation}
+% \label{ch:datasets:preparation:preprocessing:synchronisation}
+
+% Detailed explanation of how the three data modalities (video, 7-DoF kinematic tracking, verbal feedback audio) are temporally aligned and synchronised. Describe timestamp mechanisms, sampling rates for each modality, and any interpolation or resampling performed to ensure temporal correspondence across streams.
+
+% \subsection{Technical Validation}
+% \label{ch:datasets:preparation:validation}
+
+% % TRIPOD+AI Item 7: Quality checking procedures
+% % Surgical dataset guide: Technical Validation - inter-rater reliability, baseline experiments, quality metrics
+
+% This subsection demonstrates that the dataset is of high quality and suitable for research through systematic validation procedures.
+
+\subsubsection{(b) Quality Control Procedures}
+\label{ch:datasets:preparation:validation:quality}
+
+% Procedures for identifying and handling corrupted recordings, outliers, and data quality issues. Description of validation steps to ensure data integrity
+
+All recorded trials underwent systematic quality control to identify and address data integrity issues. Common quality issues encountered included:
+
+\begin{itemize}
+    \item \textbf{Over-lighting}: The first trial from the 8\textsuperscript{th} Urology Boot Camp exhibited excessive lighting, creating visual artifacts and reduced contrast. Lighting was adjusted for all subsequent trials.
+    \item \textbf{Frame cut-offs}: Occasional partial or complete frame cut-offs occurred due to camera positioning or field-of-view limitations
+    \item \textbf{Camera overheating artifacts}: Extended recording sessions occasionally produced thermal artifacts in video frames, though this was fixed after the 9\textsuperscript{th} Boot Camp by switching to a different camera
+    \item \textbf{Electromagnetic interference}: Minor jitter and occasional tracking dropouts from magnetic interference near metal objects
+\end{itemize}
+
+Frames exhibiting severe quality issues were identified through manual inspection and excluded from the annotated training set. Of the initial 1,045 sparsely annotated frames, 181 were removed due to quality concerns, yielding 864 clean annotations. The dense 2,680-frame validation sequence was selected from a trial with consistently high video quality throughout. Nevertheless, these issues are important to consider for real-world applications where data quality may vary, and may be useful to train robust algorithms. Figure~\ref{fig:datasets:quality_issues} illustrates examples of common data quality issues identified during quality control.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[width=\linewidth]{datasets/test1_issues}
+\caption{\textbf{Examples of data quality issues identified during quality control.} The figure illustrates common challenges encountered: (\textit{left}) minor frame cut-off with partial tool occlusion, (\textit{middle}) severe frame cut-off reducing field of view, (\textit{right}) camera overheating artifacts introducing visual distortions. Quality control procedures systematically identified and excluded severely degraded frames from the annotated training set.}
+\label{fig:datasets:quality_issues}
+\end{figure}
+
+% \subsubsection{Inter-Annotator Reliability}
+% \label{ch:datasets:preparation:validation:reliability}
+
+% % Surgical dataset guide: Quantify agreement between annotators (Cohen's κ, ICC)
+
+% Quantitative assessment of inter-annotator agreement for skill scoring and any other subjective annotations. Report inter-rater reliability metrics such as Cohen's kappa (κ), Intraclass Correlation Coefficient (ICC), or percentage agreement. Describe the annotation variability analysis process, including how many annotators assessed overlapping subsets of data and how disagreements were resolved. This analysis highlights the complexity of subjective skill assessment tasks and establishes confidence in annotation quality.
+
+% \subsubsection{Baseline Experiments}
+% \label{ch:datasets:preparation:validation:baseline}
+
+% % Surgical dataset guide: Provide reference results using state-of-the-art algorithms
+
+% Baseline performance results using established algorithms to benchmark the dataset and demonstrate its utility. This includes:
+% \begin{itemize}
+%     \item Description of baseline models applied (e.g. CNN/LSTM for skill assessment, object detection models for tool tracking)
+%     \item Performance metrics reported (e.g. accuracy, F1-score, precision, recall, AUC)
+%     \item Comparison across different task types and skill levels
+%     \item Train/validation/test split methodology
+% \end{itemize}
+
+% These baseline results help users understand dataset difficulty, serve as reference points for future work, and validate that the dataset contains meaningful signal for the intended research applications.
+
+% \subsection{Missing Data Handling}
+% \label{ch:datasets:preparation:missing}
+
+% % TRIPOD+AI Item 11: How missing data were handled
+
+% Explanation of how missing or incomplete data were addressed, including reasons for data omission and impact on the final dataset composition.
+
+\subsection{Annotations \& Ground Truth Labels}
+\label{ch:datasets:annotations}
+
+% TRIPOD+AI Item 9c: Qualifications of predictor assessors
+
+% Illustrates examples from the dataset and annotations created from the dataset. Description of annotation methodology, annotator qualifications, and inter-annotator agreement measures.
+
+% \subsubsection{(c) Bounding Box Annotations}
+
+The dataset provides multi-level ground truth annotations spanning video, kinematics, and skill assessment. The complete LASK dataset contains 469,904 frames ($\sim$ 3 hours total duration) with time-aligned 7-DoF kinematic ground truth for both tool shafts and tool tips across all 144 trials.
+A total of 3,725 frames contain COCO-style bounding box annotations \citep{lin_microsoft_2014} for surgical instrument detection. These are currently all for the peg transfer task from the first 8\textsuperscript{th} Boot Camp. Annotations distinguish between the \textbf{entire tool} (the entire laparoscopic grasper) and the \textbf{tool tip} (the grasping jaws at the instrument's distal end).
+Annotations were performed manually using a modified keypoint annotation tool \citep{herrera_luiscarlosgphkeypoint-annotation-tool_2024}. Each bounding box is represented by normalised coordinates ($x_{\text{center}}, y_{\text{center}}$, width, height) relative to frame dimensions, enabling resolution-independent use.
+The annotation strategy comprised two components: sparse training annotations, where every 100\textsuperscript{th} frame from 23 trials was annotated, yielding 1,045 annotated frames; and a dense validation sequence, consisting of one complete trial with all 2,680 frames fully annotated. Following quality control to remove defective frames (over-lighting, cut-offs, camera artifacts), 864 clean training annotation files remained. The dense validation sequence ensures robust evaluation of temporal tracking algorithms without data leakage between training and testing sets.
+
+% \section{Dataset Characteristics \& Statistics}
+% \label{ch:datasets:statistics}
+
+% % TRIPOD+AI Item 20a: Number of participants and outcome events
+% % TRIPOD+AI Item 21: Specify number of participants in each analysis
+
+% Comprehensive statistical overview of the final dataset, including total number of participants, recordings per task, distribution of skill levels, and data volume metrics.
+
+% \subsection{Dataset Composition}
+% \label{ch:datasets:statistics:composition}
+
+% % TRIPOD+AI Item 21: Number of participants and outcome events
+
+% % Detailed breakdown of dataset size, including number of video recordings, duration of kinematic tracking data, audio recordings, and distribution across training tasks and skill levels. Present summary statistics in tabular format.
+
+% The final LASK dataset comprises:
+
+% \begin{itemize}
+%     \item \textbf{Participants}: 114 unique surgeons (84 adult urology, 30 paediatric surgery)
+%     \item \textbf{Trials}: 114 peg transfer task executions (one per participant)
+%     \item \textbf{Video data}: Approximately 3 hours of footage (324,101 frames at 1280×720 resolution, 30FPS, H.264 encoding)
+%     \item \textbf{Kinematic data}: 324,101 time-synchronised 7-DoF measurements for both instruments and camera
+%     \item \textbf{Bounding box annotations}: 3,725 frames with COCO-format annotations (864 sparse training + 2,680 dense validation + 181 additional)
+%     \item \textbf{Skill distribution}:
+%     \begin{itemize}
+%         \item Low skill: 38 participants (<20 lifetime cases)
+%         \item Medium skill: 41 participants (20--100 lifetime cases)
+%         \item High skill: 35 participants (>200 lifetime cases)
+%     \end{itemize}
+% \end{itemize}
+
+% The dataset's balanced skill distribution and substantial annotated frame count make it suitable for developing and benchmarking computer vision algorithms for surgical tool detection, tracking, pose estimation, and skill assessment across diverse proficiency levels.
+
+\subsection{Class Distribution \& Balance}
+\label{ch:datasets:distribution}
+
+% TRIPOD+AI Item 13: Class imbalance and methods used
+
+% TODO: Expand on expert/novice details for each boot camp too
+
+\begin{table}[t!]
+    \centering
+    \caption{\textbf{Class Distribution Across LASK and LAVA Datasets.} The LASK dataset comprises 144 participants completing one task each, showing task-level imbalance. The LAVA dataset follows 13 trainees longitudinally across their training progression: 9 trainees completed all three tasks in complete sessions, while 4 additional trainees had partial sessions capturing only the suturing task with expert verbal feedback.}
+    \label{tab:class-distribution}
+    \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    \textbf{Dataset} & \textbf{Peg Transfer} & \textbf{Circle Cutting} & \textbf{Suturing/Knot Tying} & \textbf{Total} \\
+    \hline
+    \multicolumn{5}{|c|}{\textbf{(A) LASK Dataset - Participants}} \\
+    \hline
+    Urologists & 84 & 21 & 9 & 114 \\
+    \hline
+    Paediatric Surgeons & 30 & 0 & 0 & 30 \\
+    \hline
+    Total Surgeons & 114 & 21 & 9 & 144\textsuperscript{*} \\
+    \hline
+    \multicolumn{5}{|c|}{\textbf{(B) LAVA Dataset - Training Sessions}} \\
+    \hline
+    Complete Sessions & 9 & 9 & 9 & 9 \\
+    \hline
+    Partial Sessions & 0 & 0 & 4 & 4 \\
+    \hline
+    Total Sessions & 9 & 9 & 13 & 13 \\
+    \hline
+    \end{tabular}
+
+    \vspace{0.5em}
+    \small
+    \textsuperscript{*}All 144 participants are unique individuals; no participant performed the same task in LASK (114 performed only peg transfer, 21 performed only circle cutting, 9 performed only knot tying). There are some overlap in participants between LASK and LAVA datasets, as some trainee urologists from LASK also took part in LAVA longitudinal training.
+\end{table}
+\normalsize
+
+\subsubsection{(a) LASK Dataset}
+
+The LASK dataset comprises 144 trials across three fundamental laparoscopic training tasks, capturing 469,904 frames ($\sim$ 3 hours total duration) with time-aligned 7-DoF kinematic ground truth. The 144 participants span three skill levels: 56 low-skill ($<20$ lifetime cases), 42 medium-skill (20--100 cases), and 46 high-skill ($>200$ cases) surgeons.
+
+The LASK dataset exhibits task-level imbalance, with substantially more peg transfer trials (114 participants) compared to circle cutting (21 participants) and intracorporeal knot tying (9 participants) (Table~\ref{tab:class-distribution}). This disparity reflects the staged evolution of our data collection infrastructure: peg transfer was captured from the 8\textsuperscript{th} Urology Boot Camp onwards, while the more technically demanding tasks were incorporated only from the 10\textsuperscript{th} Boot Camp after we had refined our kinematic tracking procedures and validated the robustness of our electromagnetic sensor calibration protocols. Importantly, these tasks took much longer to perform and required more setup time, limiting the number of participants who could complete them within the constraints of the training event schedule. We also noticed that the expert level trainers who we recruited from outside the laparoscopic training module itself seemed to rush a lot more -- which we were concerned could bias the ``expert`` data.
+
+However, this task-level imbalance does not substantially compromise the dataset's utility for several reasons. First, the absolute volume of data for each task remains considerable: 21 participants performing circle cutting and 9 participants performing knot tying provide thousands of kinematic trajectories and video frames (of which not all will we annotate regardless) suitable for algorithm development. Second, each task assesses distinct fundamental competencies --- peg transfer evaluates basic manipulation and coordination, circle cutting assesses precision and tissue handling, and knot tying tests advanced bimanual dexterity and suturing proficiency. These tasks are sufficiently orthogonal that models trained on one task do not directly transfer to others without domain adaptation. Consequently, researchers can develop task-specific models independently, treating each task as a separate domain rather than requiring balanced multi-task learning across all three simultaneously.
+
+% Third, the substantial peg transfer subset (114 trials) provides particular value for investigating foundational surgical skills under diverse conditions. The larger sample size for peg transfer enhances statistical power for detecting subtle proficiency-dependent motion patterns and enables more robust train-validation-test splits without severe data partitioning constraints. This is especially important for developing baseline algorithms that establish benchmarks for surgical skill assessment before extending to more complex tasks. Critically, the extensive kinematic data captured during peg transfer exercises provides a rich foundation for training generalizable computer vision models for tool detection, tracking, and 3D pose estimation. While the circle cutting (21 participants) and knot tying (9 participants) subsets contain fewer participants, the absolute data volume remains sufficient for task-specific model development, and the comprehensive peg transfer data can serve as a pretraining corpus for transfer learning approaches that adapt to more complex surgical tasks.
+
+\subsubsection{(b) LAVA Dataset}
+
+For the LAVA dataset, different considerations apply. Unlike LASK, LAVA follows individual trainees longitudinally across their training progression, capturing their skill development over complete training sessions (8 trainees) or partial sessions (5 trainees). While the dataset captures substantial temporal coverage ($\sim$ 8 hours of complete and partial training sessions), participant diversity is more limited. Table~\ref{tab:lava-trial-durations} presents the duration of each training task across the 13 recorded training sessions, showing the time invested in peg transfer, circle cutting, and suturing exercises. The nine complete sessions captured all three fundamental tasks, with trial durations ranging from 4.78 to 13.53 minutes for peg transfer, 6.58 to 18.98 minutes for circle cutting, and 10.05 to 44.34 minutes for suturing. The four partial sessions (Trials 5, 8, 9, and 12) recorded only the suturing task, which represents the most technically demanding exercise requiring extended practice time for novice trainees.
+
+\input{tables/datasets/lava-trial-durations}
+
+All recordings feature ST3-level urology trainees being instructed by consultant urologists within a single training programme context. This constrained participant pool raises potential concerns regarding selection bias and generalisability. The expert trainers represent a specific instructional style and pedagogical approach characteristic of UK urological training culture, which may not generalise to other surgical specialities, training systems, or geographic regions with different educational traditions. Nevertheless, we aimed to get as many unique trainers to capture the variance between various backgrounds, experience levels, and teaching styles.
+
+Furthermore, the reliance on expert-level trainers introduces the possibility of expert-specific biases in verbal feedback patterns, terminology preferences, and teaching emphasis. Different consultants may prioritise distinct aspects of performance (e.g. speed versus precision, economy of motion versus thoroughness) or employ varied communication styles (directive commands versus Socratic questioning). While this variability reflects authentic training environments, it complicates the development of automated feedback generation systems that aim to replicate consistent expert guidance. Models trained on LAVA data may inadvertently learn idiosyncratic features of individual trainers rather than generalisable principles of effective surgical instruction.
+
+% \section{Ethical Considerations}
+% \label{ch:datasets:ethics}
+
+% % TRIPOD+AI Item 17: Ethical approval and informed consent
+
+% This section addresses the ethical framework governing data collection and participant involvement.
+
+% \subsection{Institutional Approval}
+% \label{ch:datasets:ethics:approval}
+
+% % TRIPOD+AI Item 17: Name of ethics committee and approval details
+
+% Name the institutional research board or ethics committee that approved the study, including approval reference numbers and dates.
+
+% \subsection{Informed Consent \& Participant Rights}
+% \label{ch:datasets:ethics:consent}
+
+% % TRIPOD+AI Item 17: Informed consent procedures
+
+% Description of the informed consent process, participant information provided, withdrawal rights, and data protection measures. Include details of any ethics committee waiver if applicable.
+
+% \subsection{Data Privacy \& Anonymisation}
+% \label{ch:datasets:ethics:privacy}
+
+% Procedures implemented to protect participant identity and ensure data confidentiality, including video face blurring, audio anonymisation, and secure data storage protocols.
+
+% \section{Data Availability \& Accessibility}
+% \label{ch:datasets:availability}
+
+% % TRIPOD+AI Item 18e: Data sharing details
+% % TRIPOD+AI Item 3b: Intended users and purpose in care pathway
+
+% This section describes the usefulness of the datasets and the potential research which can be carried out.
+
+% \subsection{Data Access \& Repository Details}
+% \label{ch:datasets:availability:access}
+
+% % TRIPOD+AI Item 18e: Details of data availability
+% % Surgical dataset guide: Provide DOIs, persistent URLs, licensing, data-transfer agreements
+
+% Description of how to access the dataset and where it is hosted.
+
+% \subsubsection{Repository Location \& Persistent Identifiers}
+% \label{ch:datasets:availability:access:repository}
+
+% Specify the repository where the dataset is deposited (e.g. Zenodo, institutional repository, OSF) and provide Digital Object Identifiers (DOIs) or persistent URLs. Describe the dataset version control system if applicable.
+
+% \subsubsection{Access Procedures \& Licensing}
+% \label{ch:datasets:availability:access:procedures}
+
+% Outline the step-by-step process for researchers to request and obtain access to the dataset. Describe any Data Transfer Agreements (DTAs) or End User License Agreements (EULAs) required to protect patient confidentiality. Specify licensing terms (e.g. Creative Commons licenses, academic-use-only restrictions) and any limitations on commercial use or redistribution.
+
+% \subsubsection{FAIR Principles Compliance}
+% \label{ch:datasets:availability:access:fair}
+
+% % Surgical dataset guide: Articulate adherence to FAIR principles
+
+% Explicit statement of how this dataset adheres to FAIR (Findable, Accessible, Interoperable, Reusable) data principles:
+% \begin{itemize}
+%     \item \textbf{Findable}: DOI assignment, comprehensive metadata, searchable keywords in repository
+%     \item \textbf{Accessible}: Clear access procedures, persistent repository hosting, authentication protocols
+%     \item \textbf{Interoperable}: Standard file formats (MP4, CSV, JSON), documented data schema, compatibility with common analysis tools
+%     \item \textbf{Reusable}: Comprehensive documentation, clear licensing, detailed provenance information, quality assurance descriptions
+% \end{itemize}
+
+% \subsection{Usage Guidelines \& Recommendations}
+% \label{ch:datasets:availability:usage}
+
+% % Surgical dataset guide: Recommended splits, guidance on utilisation, limitations
+
+% Practical guidance for researchers using this dataset.
+
+% \subsubsection{Recommended Data Splits}
+% \label{ch:datasets:availability:usage:splits}
+
+% Recommended train/validation/test split strategies to ensure fair comparisons across studies. Specify whether splits should be made at the participant level (to avoid data leakage) or recording level. Provide rationale for the recommended split ratios and any stratification considerations (e.g. balancing skill levels across splits).
+
+\subsection{Potential Applications}
+\label{ch:datasets:applications}
+
+% Discussion of potential research applications enabled by this dataset, including:
+% \begin{itemize}
+%     \item Tool detection and tracking in laparoscopic video
+%     \item Motion analysis using 7-DoF kinematic data
+%     \item Automated skill assessment model development
+%     \item Multimodal learning approaches combining video, kinematics, and audio
+%     \item Surgical workflow recognition
+%     \item Expert feedback analysis and natural language processing
+%     \item Model optimisation and deployment for resource-constrained environments
+% \end{itemize}
+%
+% Consider implications for low-resource settings and discuss how the dataset can support development of efficient models suitable for LMIC deployment.
+
+The dataset's unique combination of synchronised multimodal data enables a diverse range of research applications across computer vision, machine learning, and surgical data science:
+
+\begin{itemize}
+    \item \textbf{Tool Detection and Tracking}: The dataset provides 3,725 manually annotated bounding boxes distinguishing tool shafts from tool tips, enabling benchmarking of multi-class object detection algorithms. The temporal continuity of video data supports development and evaluation of multi-object tracking methods that maintain instrument identity across occlusions, tool exchanges, and rapid movements. In Chapter \ref{ch:detection} we investigate whether anchor-based detection methods outperform anchor-free alternatives in this domain, how anchor-box optimisation impacts performance, and how model complexity affects both accuracy and inference time.
+
+    \item \textbf{3D Pose Estimation}: The comprehensive 7-DoF kinematic ground truth (position, orientation, jaw angle) paired with 2D video enables supervised learning for monocular 3D pose estimation. Researchers can develop models to predict full tool pose from image observations alone, facilitating 3D spatial reconstruction of tool movements. This capability is particularly valuable for applications requiring precise understanding of instrument manipulation without expensive tracking hardware.
+
+    \item \textbf{Automated Skill Assessment}: The explicit skill stratification (low/medium/high) combined with continuous kinematic trajectories enables investigation of motion-based features that correlate with surgical proficiency. Researchers can extract metrics such as path length, smoothness, bimanual coordination, economy of motion, and depth perception efficiency. The dataset supports development of objective skill classification models as alternatives to subjective rating scales like OSATS (Objective Structured Assessment of Technical Skills).
+
+    \item \textbf{Multimodal Learning}: The synchronisation of video, 7-DoF kinematics, and expert verbal feedback enables exploration of multimodal fusion architectures. Researchers can investigate how visual, kinematic, and linguistic modalities complement each other for tasks such as real-time skill prediction, automated feedback generation, or detection of critical events. Natural language processing of expert commentary can reveal correlations between specific verbal cues and performance patterns.
+
+    \item \textbf{Handedness and Laterality Research}: The Edinburgh Handedness Inventory scores paired with bimanual kinematic data enable investigation of how surgeon handedness affects instrument manipulation patterns, learning curves, and bilateral coordination. This may inform personalised training approaches that account for individual laterality profiles.
+
+    % \item \textbf{Resource-Constrained Deployment}: The dataset's moderate resolution (1280×720), variable lighting conditions, and lower-cost imaging equipment make it particularly relevant for developing models deployable in LMICs. Researchers can benchmark model compression techniques (quantisation, pruning, knowledge distillation) and investigate accuracy-efficiency trade-offs for edge deployment on resource-limited hardware. The dataset's characteristics closely reflect real-world training conditions in resource-constrained environments, enhancing ecological validity for LMIC-focused research.
+\end{itemize}
+
+\subsection{Limitations}
+\label{ch:datasets:caveats}
+
+% Important considerations and limitations users should be aware of when working with this dataset, including:
+% \begin{itemize}
+%     \item Class imbalance issues (if any)
+%     \item Limited diversity in procedures (focus on training tasks rather than full surgeries)
+%     \item Geographical and demographic limitations in participant recruitment
+%     \item Potential domain shift when applying models to different surgical procedures or equipment
+%     \item Recommended preprocessing steps for different research applications
+% \end{itemize}
+
+Researchers utilising the datasets should be aware of several important considerations that may affect generalisability and interpretation of results:
+
+\begin{itemize}
+    \item \textbf{Task and Procedural Scope}: The dataset focuses exclusively on the three specific laparoscopic training tasks, albeit them fundamental training exercises. While this provides controlled conditions ideal for benchmarking, models may not directly generalise to complex in-vivo surgical procedures with greater anatomical variability, tissue deformation, bleeding, and smoke artifacts. The in-vitro training context differs markedly from in-vivo endoscopic environments in terms of scene complexity, occlusion patterns, and visual characteristics.
+
+    \item \textbf{Equipment Standardisation}: All trials were performed using the same set of tools (Surgical Innovations, UK). This standardisation enhances internal consistency but may introduce domain shift when applying trained models to different instrument designs, manufacturers, or training platforms. Tool appearance, aspect ratios, and kinematics may vary substantially across equipment types. We did attempt to mitigate tihis by focusing the tool tip where the shaft ends, rather than the absolute ends of the tools.
+
+    \item \textbf{Geographical and Demographic Constraints}: Data collection was limited to four UK-based training events with predominantly urological participants. The cohort may not represent the full diversity of global surgical training populations, particularly in terms of training curricula, prior exposure to laparoscopic techniques, or sociodemographic characteristics. Generalisability to surgeons trained in different educational systems or LMICs warrants careful validation.
+
+    \item \textbf{Skill Categorisation Method}: Skill levels are based on self-reported lifetime laparoscopic case volume or training level rather than objective performance metrics or standardised assessments (e.g. OSATS scores). While procedural volume correlates with proficiency, individual learning curves vary, and self-reporting may introduce bias. Additional annotations with objective skill ratings would enhance the dataset's utility for skill assessment research in terms of comparison to established benchmarks. However, this is not absolutely necessary for providing feedback to trainees if validated appropriately.
+
+    \item \textbf{Annotation Coverage}: Bounding box annotations cover 3,725 frames ($sim$1\% of total dataset), with sparse sampling (every 100\textsuperscript{th} frame) across training trials and dense annotation for one validation sequence. Temporal gaps between annotated frames may limit evaluation of certain tracking algorithms that rely on frame-to-frame continuity. We do intend to expand the granularity of annotations, including using segmentation masks for more precise tool tip delineation.
+
+    \item \textbf{Mutually Exclusive Data Modalities}: A significant technical constraint prevented simultaneous capture of 7-DoF kinematic data and audio recordings within the same trials. The electromagnetic tracking system's field generator and sensor equipment introduce metallic components that interfere with the electromagnetic field calibration when positioned near the tracking volume. Furthermore, the physical placement of audio recording equipment (microphone stands, capture devices) obstructs the lateral viewing angles that trainers typically use to observe and guide trainees during box trainer exercises. This spatial constraint forced a methodological trade-off: LASK trials prioritise kinematic ground truth without audio, while LAVA trials capture audio-visual training interactions without kinematic tracking. Consequently, researchers cannot directly correlate specific verbal feedback with precise tool trajectories within individual trials, limiting investigation of how specific trainer instructions immediately affect trainee motion patterns. However, when publically released, we intend to combine the datasets in such a way to combine the common modalities (video) and its annotations.
+\end{itemize}
+
+% \section{Discussion}
+% \label{ch:datasets:discussion}
+
+% TRIPOD+AI Item 25: Overall interpretation of results
+% TRIPOD+AI Item 26: Limitations
+% TRIPOD+AI Item 27c: Next steps for future research
+
+% This section provides critical reflection on the dataset development process, its contributions, limitations, and future directions.
+
+% \subsection{Key Contributions \& Novelty}
+% \label{ch:datasets:discussion:contributions}
+
+% % TRIPOD+AI Item 25: Overall interpretation
+
+% % Summary of the dataset's unique contributions to the field, particularly the integration of 7-DoF kinematic tracking with video and audio modalities, and its relevance for resource-constrained environments.
+
+% The LASK dataset addresses critical gaps in publicly available surgical training data and makes several distinctive contributions to the surgical data science community:
+
+% \paragraph{Comprehensive Multimodal Ground Truth:} LASK is the first publicly available laparoscopic training dataset to provide synchronised 7-DoF kinematic tracking (3D position, 3D orientation, jaw angle) for both instruments and camera throughout all 324,101 frames. Unlike existing datasets that provide only 2D bounding boxes or limited kinematic information, LASK enables supervised learning for challenging tasks such as monocular 3D pose estimation and kinematic prediction from visual observations alone. This comprehensive ground truth bridges the gap between 2D image-based methods and full 3D spatial understanding of tool manipulation.
+
+% \paragraph{Training Task Focus with Clinical Relevance:} While most publicly available surgical datasets focus on \textit{in-vivo} procedures, LASK specifically targets fundamental training tasks that are essential for skill acquisition. The peg transfer exercise represents a validated, standardised component of urological and general surgical training curricula (E-BLUS, FLS), making the dataset directly relevant for developing computer-assisted training systems. This focus on \textit{ex-vivo} training tasks fills a significant gap, as existing datasets either lack kinematic ground truth (WMU box-trainer) or are entirely simulated (PETRAW).
+
+% \paragraph{Scale and Skill Diversity:} With 114 participants spanning low (38), medium (41), and high (35) skill levels, LASK provides one of the largest collections of kinematically tracked laparoscopic training data to date. The balanced skill distribution enables robust investigation of proficiency-dependent performance patterns and supports development of automated skill assessment algorithms that can discriminate across the surgical training continuum.
+
+% \paragraph{Resource-Constrained Environment Considerations:} Unlike datasets captured with high-end robotic platforms (JIGSAWS, ROSMA) or controlled laboratory conditions, LASK intentionally reflects imaging variability and moderate equipment costs typical of LMICs and resource-limited training centres. The dataset's characteristics—moderate resolution (1280×720), variable lighting, standard laparoscopic equipment—enhance ecological validity for developing deployable AI systems that can operate in diverse real-world training environments rather than only pristine research settings.
+
+% \paragraph{Rich Metadata for Surgical Education Research:} Beyond kinematic and visual data, LASK provides comprehensive participant metadata including Edinburgh Handedness Inventory scores, lifetime and recent procedural volumes, subspecialty backgrounds, and notes on skill retention in surgeons who transitioned from laparoscopic to robotic surgery. This metadata enables investigation of how individual differences (handedness, experience, training background) affect learning patterns and skill development, supporting personalised training approaches.
+
+% \paragraph{Transparent Dataset Documentation:} By following TRIPOD+AI reporting guidelines and FAIR data principles, LASK sets a standard for transparent surgical dataset documentation. The comprehensive description of data collection procedures, quality control measures, participant characteristics, and known limitations enables researchers to make informed decisions about dataset suitability and assess generalisability of findings to their specific contexts.
+
+% \subsection{Limitations \& Potential Biases}
+% \label{ch:datasets:discussion:limitations}
+
+% % TRIPOD+AI Item 26: Limitations and their effects
+% % TRIPOD+AI Item 14: Approaches to address fairness
+
+% This section discusses the potential limitations of the dataset, including sample size constraints, potential selection biases, geographical limitations, generalisability concerns, and any fairness considerations across sociodemographic groups.
+
+\section{Future Work}
+\label{ch:datasets:future}
+
+% TRIPOD+AI Item 27c: Next steps for applicability and generalisability
+
+Several planned enhancements will substantially expand the scope and utility of the LASK and LAVA datasets for surgical data science research:
+
+\paragraph{(a) Dataset Expansion Through Clinical Partnerships:} To address the geographical and demographic limitations identified in Section~\ref{ch:datasets:caveats}, we have established partnerships with the Association of Laparoscopic Surgeons of Great Britain and Ireland (ALSGBI) to collect data at their future training courses. These collaborations will enable us to diversify the participant pool beyond urology and paediatric surgery to include general surgery, gynaecology, and other laparoscopic surgical specialities. Expanding data collection across multiple surgical disciplines will enhance the dataset's generalisability and enable investigation of whether fundamental laparoscopic skills (manipulation, cutting, suturing) transfer across different surgical contexts. Furthermore, ALSGBI courses attract surgeons from diverse training backgrounds and career stages, providing opportunities to capture broader variation in surgical technique and skill acquisition trajectories than our current cohort permits.
+
+\paragraph{(b) Segmentation Mask Annotations:} We plan to augment the existing bounding box annotations with pixel-level segmentation masks for all surgical instruments across all three training tasks (peg transfer, circle cutting, and intracorporeal knot tying). This will provide precise delineation of tool boundaries, enabling development and benchmarking of instance segmentation algorithms that can distinguish overlapping instruments and identify tool components (shaft, tip, jaws) with pixel-level accuracy. Segmentation masks will be generated for both the entire tool and tool tip across the full video dataset, creating one of the largest annotated surgical tool segmentation datasets for training tasks. This enhancement will support research in fine-grained visual understanding, pose estimation from silhouettes, and occlusion-aware tracking methods.
+
+\paragraph{(c) Virtual Reality Hand Tracking:} We can integrate virtual reality (VR) technology into our data collection infrastructure to capture surgeon hand movements during training exercises, by bringing sugeons into our VR lab. Using VR headsets and hand-tracking systems, we will record 3D hand pose data (finger positions, wrist orientation, grasp patterns) synchronised with instrument kinematics and video. This multimodal expansion will enable investigation of hand-instrument coordination, ergonomic analysis of surgical manipulation techniques, and development of models that predict instrument movements from hand gestures. The VR-based hand tracking data will provide additional context for understanding surgical skill acquisition and may support development of haptic feedback systems or gesture-controlled surgical interfaces. Furthermore, this approach enables self-supervised learning methods that leverage the rich correlations between hand movements, instrument trajectories, and task outcomes.
+
+\paragraph{(d) Electroencephalography (EEG) Integration:} To understand the cognitive and psychological dimensions of surgical skill acquisition, we plan to incorporate electroencephalography (EEG) recordings during training sessions. EEG sensors will capture brain activity patterns associated with surgical task performance, enabling investigation of cognitive load, attentional focus, stress levels, and the formation of muscle memory during procedural skill development. This neurophysiological data will provide insights into the mental processes underlying expert performance, identify markers of cognitive overload that may predict errors, and inform the development of neurofeedback-based training interventions. EEG integration represents a novel direction in surgical education research, bridging surgical data science with cognitive neuroscience to understand the neural basis of surgical expertise.
+
+\paragraph{(e) MICCAI Challenge Organisation:} To accelerate research progress and establish standardised benchmarks for surgical tool detection, tracking, and skill assessment, we plan to organise a challenge at the Medical Image Computing and Computer Assisted Intervention (MICCAI) conference. The challenge will provide curated training and testing splits, define specific tasks (e.g. multi-class tool detection, 3D pose estimation from monocular video, automated skill classification), and establish evaluation metrics and leaderboards. This initiative will foster community engagement, enable fair comparison of competing methods, and drive algorithmic innovation in surgical computer vision. Challenge tasks will be designed to address clinically relevant problems and to encourage development of methods deployable in resource-constrained environments.
+
+\paragraph{(f) Open-Source Data Release:} Following completion of ongoing annotation efforts and quality validation procedures, both LASK and LAVA datasets will be released as open-access resources to the research community. The datasets will be deposited in persistent repositories with Digital Object Identifiers (DOIs), comprehensive documentation, and example code for data loading and visualisation.
+
+\section{Chapter Summary}
+\label{ch:datasets:summary}
+
+Accurate perception of surgical instruments is crucial for automated skill assessment and computer-assisted training in minimally invasive surgery. However, publicly available video-kinematic datasets are scarce, particularly for non-in-vivo tasks.
+This work introduces two novel surgical training datasets. 
+
+\textbf{1. LASK} (\textbf{LA}paroscopic \textbf{S}kill \& \textbf{K}inematics), a multimodal dataset featuring synchronised HD video and 7-DoF (seven-degree-of-freedom) ground-truth kinematics with various surgical tools. It covers various laparoscopic training tasks covering fundamental skills, including peg transfer, circle cutting, and intracorporeal knot tying.
+The dataset comprises 144 trials ($\sim$ 3 hours total) from 56 low-, 42 medium- and 46 high-skill expert surgeons, providing 469,904 frames with time-aligned kinematics for both tool and tool tips; 3,725 frames are annotated with bounding boxes, including a complete 2,680-frame validation sequence.
+LASK distinctively captures surgical instruments throughout with wider fields of view than typical in-vivo data, includes surgeon-specific metadata (handedness \& experience), and reflects typical box-trainer imaging conditions. These features support robust benchmarking of multi-class detection, tracking, pose estimation, and skill classification algorithms.
+
+\textbf{2. LAVA} (\textbf{L}aparoscopic \textbf{A}audio \& \textbf{V}ideo) \textbf{A}ssessment is a multimodal dataset capturing the pedagogical process of laparoscopic skill acquisition. It includes both full-length and partial training session recordings with synchronised HD video and audio capturing expert verbal feedback from consultant urologists. The dataset encompasses 9 complete and 4 partial training sessions (13 training sessions spanning $\sim$ 8 hours total), covering progression from basic to advanced tasks. LAVA provides rich unstructured data for developing models that can generate human-like feedback and support autonomous training systems.
+
+Once publicly released, these datasets aim to improve laparoscopic training by fostering data-driven training tools.
+
+\subsection{Main Contributions}
+\label{ch:datasets:summary:contributions}
+
+This chapter presented the development and characterisation of the LASK and LAVA datasets, novel multimodal resources for laparoscopic surgical skill assessment. The LASK dataset provides precise quantitative motion data for surgical skill analysis:
+
+\begin{itemize}
+    \item \textbf{7-DoF motion tracking}: Continuous position, orientation, rotation and jaw opening angle for both instruments throughout each training task
+    \item \textbf{Multiple training tasks}: Peg transfer, circle cutting, and knot tying exercises representing fundamental laparoscopic skills
+    \item \textbf{Skill stratification}: Explicit classification of surgeon expertise levels with demographic and experience metadata, from a wide range of training backgrounds covering $>$ 150 participants
+    \item \textbf{Realistic training conditions}: Data collected using standard box trainers, representative of resource-constrained training environments
+\end{itemize}
+
+The LAVA dataset captures the pedagogical process of surgical skill acquisition:
+\begin{itemize}
+    \item \textbf{Complete training sessions}: Full recordings from session start to finish, capturing the natural progression from simpler to more complex training tasks
+    \item \textbf{Trainer-trainee interactions}: Synchronised audio capturing expert guidance, real-time feedback, and verbal instructions from experienced consultant urologists
+    \item \textbf{Multimodal recordings}: Paired video and audio streams enable development of models that can generate human-like feedback for autonomous training systems
+    \item \textbf{Longitudinal progression}: Skill development across training sessions
+    \item \textbf{Large-scale data}: Substantial volume of unstructured training data suitable for extracting insights using self-supervised learning techniques
+\end{itemize}
+
+\subsection{Conclusions}
+\label{ch:datasets:summary:conclusions}
+
+% LASK's ground-truth 7-DoF kinematics enable rigorous validation of the vision-based tool detection methods evaluated in Chapter~\ref{ch:detection}, while the skill-stratified annotations facilitate training and benchmarking of the automated skill assessment algorithms presented in Chapter~\ref{ch:skill-assessment}. The LAVA dataset's capture of authentic trainer-trainee interactions provides the naturalistic training data necessary for developing AI systems capable of generating contextual, human-like feedback --- a critical requirement for autonomous surgical training systems deployable in LMIC contexts where expert supervision is scarce.
+The LASK and LAVA datasets presented in this chapter address critical gaps in existing surgical training resources by providing the first publicly available multimodal datasets that combine affordable tracking technology with realistic non-robotic laparoscopic training contexts. These datasets establish the empirical foundation upon which the subsequent chapters of this thesis will build upon. Future work will focus on enhancing annotation granularity through pixel-level segmentation masks, expanding demographic diversity through clinical partnerships, and organising a challenge to accelerate community-wide progress. Following completion of ongoing annotation efforts, both datasets will be released as open-access resources to facilitate broader research collaboration and enable independent validation of the methods presented in subsequent chapters.
+
+\section*{List of Publication}
+\label{ch:datasets:publications}
+
+\begin{itemize}
+    \item Choudhry, OS; Ali, SS; Rajasundaram, R; Biyani, CS; and Jones, DP., 2025. \textbf{7-DoF Laparoscopic Peg Transfer Dataset for Surgical Skill Assessment.} In Medical Image Understanding and Analysis (MIUA'2025). Frontiers Media SA.
+\end{itemize}
+
+\clearpage
+\phantomsection
+\label{ch:datasets:bibliography}
+{\footnotesize
+\bibliographystyle{config/lsharvard}
+\bibliography{references}
+}

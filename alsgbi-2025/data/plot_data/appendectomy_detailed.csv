@@ -1,0 +1,6 @@
+study,complications_gs,complications_ps,total_gs,total_ps,p_value
+West 2025,45,47,2748,4311,0.81
+Snyder 2024,982,1156,46811,46810,<0.001
+Eakes 2023,1273,731,16059,45000,<0.05
+Oh 2021,1205,187,50000,5000,<0.05
+Rolle 2021,124,90,12000,13065,0.045

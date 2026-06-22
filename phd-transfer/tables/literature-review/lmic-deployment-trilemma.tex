@@ -1,0 +1,41 @@
+% LMIC Deployment Trilemma Table
+% The three-way trade-off: Performance vs Cost vs Accessibility (pick two)
+
+\begin{table}[h]
+\centering
+\caption{\textbf{The LMIC Deployment Trilemma: Performance-Cost-Accessibility Trade-offs.} Fundamental contradictions in deploying AI-based surgical skill assessment systems in resource-constrained low- and middle-income countries. High-performance solutions require expensive hardware and stable power infrastructure absent in most LMIC contexts \citep{wilkinson_barriers_2021, velin_systematic_2022}. The trilemma reveals why state-of-the-art HIC solutions fail in LMICs: optimizing any two dimensions necessarily compromises the third \citep{ciecierski_artificial_2022}.}
+\label{tab:lmic-deployment-trilemma}
+\small
+\begin{tabular}{p{2.5cm}p{3.5cm}p{3.5cm}p{3.5cm}}
+\toprule
+\textbf{Deployment Strategy} & \textbf{Performance} & \textbf{Cost} & \textbf{Accessibility} \\
+\midrule
+\multicolumn{4}{l}{\textbf{\textit{High-Income Country (HIC) Standard Approach}}} \\
+\midrule
+\textbf{Desktop GPU (RTX 3070)} & \textbf{Excellent:} 95--98\% accuracy, 200+ FPS real-time inference & \textbf{High:} \$700 GPU + \$1200 workstation = \$1900 total & \textbf{Poor:} 150--250W power draw requires stable grid. Unavailable in 60\% of LMIC training sites \citep{wilkinson_barriers_2021} \\
+\midrule
+\multicolumn{4}{l}{\textbf{\textit{Mid-Range Compromise Solutions}}} \\
+\midrule
+\textbf{Mobile GPU (Laptop)} & \textbf{Good:} 90--95\% accuracy, 100--150 FPS & \textbf{Medium-High:} \$800--1500 gaming laptop & \textbf{Medium:} 80--120W. Portable but still requires charging infrastructure. Battery life 2--4 hours under load \\
+\midrule
+\textbf{Cloud Computing (AWS/Azure)} & \textbf{Excellent:} 95--98\% accuracy, unlimited compute & \textbf{Medium (recurring):} \$0.50--2.00/hour GPU instance. \$100--400/month for continuous use & \textbf{Poor:} Requires reliable internet (10+ Mbps). Unavailable or expensive in remote LMICs. Latency 100--500ms \\
+\midrule
+\multicolumn{4}{l}{\textbf{\textit{LMIC-Optimised Edge Computing Approaches}}} \\
+\midrule
+\textbf{Raspberry Pi 4 + Coral TPU} & \textbf{Acceptable:} 75--85\% accuracy (10--20\% lower than GPU), 30--40 FPS & \textbf{Low:} \$75 (Pi 4) + \$35 (Coral) = \$110 total. 7× cheaper than GPU & \textbf{Excellent:} 5--7W power (USB-C). Runs 10+ hours on \$20 battery bank. 30× less power than GPU \citep{zhao_anchor_2021} \\
+\midrule
+\textbf{Jetson Nano} & \textbf{Good:} 85--90\% accuracy, 50--80 FPS & \textbf{Medium-Low:} \$100--150 & \textbf{Good:} 10--15W power. Runs 5--8 hours on portable battery \\
+\midrule
+\textbf{Quantised Models (INT8) on CPU} & \textbf{Moderate:} 70--80\% accuracy (quantisation loss), 10--20 FPS & \textbf{Very Low:} \$0 (uses existing laptops/PCs) & \textbf{Excellent:} 15--30W. No specialised hardware. Runs on any available computer \citep{skinner_real_2024, protserov_development_2024} \\
+\midrule
+\multicolumn{4}{l}{\textbf{\textit{Novel Deployment Strategies}}} \\
+\midrule
+\textbf{Progressive Enhancement} & \textbf{Adaptive:} Degrades gracefully. 95\% accuracy when GPU available, 80\% on CPU fallback & \textbf{Low:} Optimizes for available hardware. No additional cost & \textbf{Excellent:} Works with whatever infrastructure exists. Adapts to power/internet availability \\
+\midrule
+\textbf{Federated Learning} & \textbf{Good:} 85--92\% accuracy. Improves with local data without centralised compute & \textbf{Low:} Distributed training on edge devices. No cloud costs & \textbf{Excellent:} Privacy-preserving. No data transmission. Resilient to internet outages \citep{ryder_using_2024} \\
+\midrule
+\textbf{Offline Pre-computation} & \textbf{Variable:} Full accuracy for batch processing. No real-time capability & \textbf{Very Low:} Processes overnight on available hardware & \textbf{Good:} Tolerates intermittent power. Results ready next day \\
+\bottomrule
+\multicolumn{4}{p{14cm}}{\textbf{Key Insight:} The trilemma reveals that ``perfect'' solutions (95\%+ accuracy, real-time, desktop GPU) are inaccessible to 60--80\% of LMIC training sites due to infrastructure constraints. The optimal LMIC strategy accepts 10--20\% accuracy reduction to achieve 7× cost reduction and 30× power efficiency, enabling deployment in contexts where HIC solutions are impossible \citep{wilkinson_barriers_2021, velin_systematic_2022, ciecierski_artificial_2022}.} \\
+\end{tabular}
+\end{table}

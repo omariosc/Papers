@@ -1,0 +1,52 @@
+\begin{table*}[t!]
+    \centering
+    \caption{\textbf{Compilation results of the YOLO models on the NVIDIA Jetson Orin Nano Super Developer Kit (8GB).} All values highlighted \textbf{bold} in the Speed/FPS sections refer to ``real-time'' ($>$30FPS), with those \textbf{\underline{underlined}}, $>$60FPS. The FP64 (64-bit floating-point precision) model refers to the original baseline model, without any TensorRT model optimisation techniques, run using maximum power settings with all CPU and GPU cores on the NVIDIA Jetson, for evaluation on the in-house dataset (thus we see discrepencies in the inference speed on this less powerful hardware). Accuracy results were also obtained using a validation subset, with the highest values in \textbf{bold}. However, since model compilation requires extensive time to calibrate using the validation images (to preserve as much accuracy as possible), only a smaller subset of 100 images was used. Regarding the final size of model weights, the FP16 (16-bit floating-point precision) and FP64 (64-bit floating-point precision) model were similar, with the FP32 (32-bit floating-point precision) generally being twice as large. See \cref{tab:detection:yolo_params} for more information on the parameter sizes of the different YOLO variants.}
+    \label{tab:compilationresults}
+    \resizebox{\textwidth}{!}{%
+    {\footnotesize
+    \begin{tabular}{|c|ccc|ccc|ccc|ccc|}
+    \hline
+    \multirow{2}{*}{\textbf{Model}}
+    & \multicolumn{3}{c|}{\textbf{Speed (ms) $\downarrow$}}
+    & \multicolumn{3}{c|}{\textbf{FPS $\uparrow$}}
+    & \multicolumn{3}{c|}{\textbf{mAP$_{50} \uparrow$}}
+    & \multicolumn{3}{c|}{\textbf{mAP$_{50:95} \uparrow$}} \\
+    \cline{2-13}
+    & FP64 & FP32 & FP16
+    & FP64 & FP32 & FP16
+    & FP64 & FP32 & FP16
+    & FP64 & FP32 & FP16 \\
+    \hline
+    % ------------------ X group ------------------
+    YOLOv11-X & 456.9  & 42.9  & \textbf{20.8} & 2.2  & 23.3  & \textbf{48.1} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & 95.9 & 95.7 & 95.7 \\
+    YOLOv10-X & 592.9  & 41.3  & \textbf{20.0} & 1.7  & 24.2  & \textbf{50.0} & 98.9 & 98.0 & 97.9 & 93.5 & 93.5 & 93.5 \\
+    YOLOv8-X  & 56.9   & 50.8  & \textbf{23.5} & 17.6 & 19.7  & \textbf{42.6} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & \textbf{96.6} & \textbf{96.6} & \textbf{96.4} \\
+    \hline
+    % ------------------ M group ------------------
+
+    YOLOv12-M & 181.0 & 110.3 & 60.3
+    & 5.5 & 9.1 & 16.6
+    & \textbf{99.5} & \textbf{99.5} & \textbf{99.5}
+    & 84.1 & 84.1 & 84.0 \\
+    YOLOv11-M & 207.2 & \textbf{18.3} & \textbf{\underline{9.0}} & 4.8 & \textbf{54.6} & \textbf{\underline{111.1}} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & 96.1 & 96.1 & 96.0 \\
+    YOLOv10-M & 345.8 & \textbf{17.6} & \textbf{\underline{9.0}} & 2.9 & \textbf{56.8} & \textbf{\underline{111.1}} & 98.2 & 98.2 & 98.2 & 89.5 & 89.5 & 89.5 \\
+    YOLOv8-M  & 36.1  & \textbf{18.3} & \textbf{\underline{9.3}} & 27.7 & \textbf{54.6} & \textbf{\underline{107.5}} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & 89.7 & 89.7 & 89.5 \\
+    \hline
+    YOLOv12-S & 73.3 & 46.5 & \textbf{25.1}
+    & 13.6 & 21.5 & \textbf{39.8}
+    & \textbf{99.5} & \textbf{99.5} & \textbf{99.5}
+    & 85.0 & 85.0 & 85.0 \\
+    \hline
+    % ------------------ N group ------------------
+    YOLOv12-N & 39.1 & \textbf{\underline{17.7}} & \textbf{\underline{11.1}}
+    & 25.6 & \textbf{56.5} & \textbf{\underline{90.1}}
+    & 99.4 & 99.4 & 99.4
+    & 84.7 & 84.7 & 84.7 \\
+    YOLOv11-N & 97.0 & \textbf{\underline{5.1}} & \textbf{\underline{3.2}} & 10.3 & \textbf{\underline{196.1}} & \textbf{\underline{312.5}} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & 94.5 & 94.4 & 94.2 \\
+    YOLOv10-N & 109.2 & \textbf{\underline{5.4}} & \textbf{\underline{3.2}} & 9.2  & \textbf{\underline{185.2}} & \textbf{\underline{312.5}} & 99.1 & 99.1 & 99.1 & 93.5 & 93.5 & 93.4 \\
+    YOLOv8-N  & \textbf{26.6} & \textbf{\underline{4.9}} & \textbf{\underline{3.1}} & \textbf{37.6} & \textbf{\underline{204.1}} & \textbf{\underline{322.6}} & \textbf{99.5} & \textbf{99.5} & \textbf{99.5} & 94.9 & 94.9 & 94.8 \\
+    \hline
+    \end{tabular}
+    }}
+\end{table*}
+\normalsize

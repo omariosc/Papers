@@ -1,0 +1,61 @@
+# Markdown files
+*.md
+
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Bibliography auxiliary files
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Build tool auxiliary files
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Generated PDF (comment out if you want to track the PDF)
+main.pdf
+
+# macOS
+.DS_Store
+._*
+
+# Backup files
+*~
+*.backup
+*.bak
+
+# Editor files
+*.swp
+*.swo
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Docker
+*.sh
+Makefile
+
+# Other
+Surgical dataset paper guide.pdf
+settings.json

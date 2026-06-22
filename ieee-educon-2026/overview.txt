@@ -1,0 +1,9 @@
+What Happens When You Remove All Barriers to AI Education?
+
+Most universities deliver AI education through expensive, technically-focused programmes that exclude non-technical students, creating significant equity gaps. This paper examines a free, five-session workshop series at the University of Leeds designed to make AI education accessible to non-specialists across all disciplines.
+
+The workshop series attracted 343 participants from over 16 disciplines including law, medicine, humanities, and engineering. Delivered through five progressive sessions—Introduction to AI, Building a Machine Learning Pipeline, Neural Networks, Ethics of AI, and an AI-Themed Hackathon—the series combined theoretical foundations with hands-on practice using accessible tools. Participants engaged through interactive activities, team projects, and interdisciplinary discussions.
+
+Results showed 93.8% satisfaction ratings, with participants particularly valuing non-specialist explanations, interactive elements, and ethical discussions. Students from underrepresented groups in AI education expressed strong motivation for continued learning in advanced topics. Post-workshop consultations and collaborative projects demonstrated sustained engagement beyond the formal series.
+
+This model, made openly available on GitHub, provides a replicable framework for institutions addressing equity and inclusion challenges in AI education. It demonstrates that free, workshop-based approaches focusing on both technical concepts and ethical considerations can effectively broaden AI literacy across disciplines, challenging the paradigm that AI education must remain within technical departments or fee-bearing programmes.

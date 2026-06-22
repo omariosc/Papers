@@ -1,0 +1,277 @@
+% ------------------------------------------------------------------------------
+% Appendix: TRIPOD+AI Reporting Checklist
+% ------------------------------------------------------------------------------
+
+\chapter{TRIPOD+AI Reporting Checklist for Dataset Chapter}
+\label{app:tripod-checklist}
+
+This appendix provides a comprehensive mapping of the TRIPOD+AI (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis with Artificial Intelligence) reporting guideline items to Chapter~\ref{ch:datasets} (Novel 7-DoF Laparoscopic Training Datasets).
+
+\section{Introduction to TRIPOD+AI}
+\label{app:tripod-checklist:intro}
+
+TRIPOD+AI provides standardised reporting guidance for studies involving prediction models that use regression or machine learning methods. The guideline comprises 27 main items (with 14 sub-items, totalling 41 checklist items) covering all aspects of prediction model research from study design to dissemination.
+
+\textbf{Applicability designations}:
+\begin{itemize}
+    \item \textbf{D} = Items relevant only to the development of a prediction model
+    \item \textbf{E} = Items relating solely to the evaluation of a prediction model
+    \item \textbf{D;E} = Items applicable to both development and evaluation of a prediction model
+\end{itemize}
+
+\textbf{Dataset chapter context}: While Chapter~\ref{ch:datasets} describes dataset development rather than prediction model building, adherence to TRIPOD+AI ensures comprehensive documentation of data collection procedures, participant characteristics, and methodological decisions. This transparency enables other researchers to evaluate the dataset's suitability for their research questions and promotes reproducibility.
+
+\section{TRIPOD+AI Checklist Mapping}
+\label{app:tripod-checklist:mapping}
+
+Table~\ref{tab:tripod-dataset} presents all 41 TRIPOD+AI items with their applicability designation (D/E/D;E), indicating where each item is addressed within Chapter~\ref{ch:datasets}. Items marked \textbf{N/A for dataset chapter} pertain specifically to prediction model development, validation, or deployment activities that occur in subsequent chapters of this thesis.
+
+\begin{table}[htbp]
+\centering
+\caption{TRIPOD+AI checklist mapping for the dataset chapter (Chapter~\ref{ch:datasets})}
+\label{tab:tripod-dataset}
+\footnotesize
+\begin{tabular}{|p{0.8cm}|p{0.8cm}|p{5cm}|p{6.5cm}|}
+\hline
+\textbf{Item} & \textbf{D/E} & \textbf{Checklist Item} & \textbf{Location in Chapter~\ref{ch:datasets}} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{TITLE}} \\
+\hline
+1 & D;E & Identify the study as developing or evaluating prediction model, target population, and outcome & Chapter~\ref{ch:datasets} title \\
+\hline
+\multicolumn{4}{|l|}{\textbf{ABSTRACT}} \\
+\hline
+2 & D;E & See TRIPOD+AI for Abstracts checklist & Chapter~\ref{ch:datasets} introduction \\
+\hline
+\multicolumn{4}{|l|}{\textbf{INTRODUCTION}} \\
+\hline
+3a & D;E & Explain healthcare context and rationale, including references to existing models & Section~\ref{ch:datasets:introduction} \\
+\hline
+3b & D;E & Describe target population and intended purpose in care pathway, including intended users & Section~\ref{ch:datasets:introduction}; Section~\ref{ch:datasets:tasks} \\
+\hline
+3c & D;E & Describe any known health inequalities between sociodemographic groups & Section~\ref{ch:datasets:introduction} (LMIC context) \\
+\hline
+4 & D;E & Specify study objectives (development or validation or both) & Section~\ref{ch:datasets:introduction:objectives} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{METHODS: Data}} \\
+\hline
+5a & D;E & Describe data sources, rationale, and representativeness & Section~\ref{ch:datasets:methodology:setting} \\
+\hline
+5b & D;E & Specify dates of participant data collection (start, end, follow-up) & Section~\ref{ch:datasets:methodology:setting} \\
+\hline
+6a & D;E & Specify study setting including number and location of centres & Section~\ref{ch:datasets:methodology:setting} \\
+\hline
+6b & D;E & Describe eligibility criteria for participants & Section~\ref{ch:datasets:participants:recruitment} \\
+\hline
+6c & D;E & Give details of treatments received and how handled & Section~\ref{ch:datasets:tasks} (training tasks) \\
+\hline
+7 & D;E & Describe data pre-processing and quality checking & Section~\ref{ch:datasets:preparation:preprocessing} \& \ref{ch:datasets:preparation:quality} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{METHODS: Outcome}} \\
+\hline
+8a & D;E & Clearly define outcome, time horizon, how/when assessed, rationale & Section~\ref{ch:datasets:outcomes:metrics} \\
+\hline
+8b & D;E & If subjective interpretation: assessor qualifications and demographics & Section~\ref{ch:datasets:outcomes:assessment} \\
+\hline
+8c & D;E & Report actions to blind outcome assessment & Section~\ref{ch:datasets:outcomes:assessment} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{METHODS: Predictors}} \\
+\hline
+9a & D & Describe choice of initial predictors and pre-selection & \textbf{N/A for dataset}; Ch.~\ref{ch:detection}, \ref{ch:tracking}, \ref{ch:skill-assessment} \\
+\hline
+9b & D;E & Clearly define all predictors, how/when measured & Section~\ref{ch:datasets:methodology:equipment} (7-DoF, video, audio) \\
+\hline
+9c & D;E & If subjective interpretation: predictor assessor qualifications and demographics & Section~\ref{ch:datasets:preparation:annotations} \\
+\hline
+10 & D;E & Explain study size, justify sufficiency, include sample size calculation & Section~\ref{ch:datasets:participants:sample-size} \\
+\hline
+11 & D;E & Describe missing data handling and reasons for omitting data & Section~\ref{ch:datasets:preparation:missing} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{METHODS: Analytical methods}} \\
+\hline
+12a & D & Describe how data were used in analysis, partitioning & \textbf{N/A for dataset}; Ch.~\ref{ch:detection}, \ref{ch:tracking}, \ref{ch:skill-assessment} \\
+\hline
+12b & D & Describe how predictors handled (functional form, rescaling, etc.) & \textbf{N/A for dataset}; Model chapters \\
+\hline
+12c & D & Specify model type, rationale, building steps, hyperparameter tuning, internal validation & \textbf{N/A for dataset}; Model chapters \\
+\hline
+12d & D;E & Describe heterogeneity handling across clusters & Section~\ref{ch:datasets:discussion:limitations}; Model chapters \\
+\hline
+12e & D;E & Specify measures/plots for model performance (discrimination, calibration, utility) & \textbf{N/A for dataset}; Model chapters \\
+\hline
+12f & E & Describe model updating from evaluation & \textbf{N/A for dataset}; Model evaluation chapters \\
+\hline
+12g & E & Describe how model predictions calculated (formula, code, API) & \textbf{N/A for dataset}; Model chapters \\
+\hline
+13 & D;E & If class imbalance methods used: state why, how, recalibration & Section~\ref{ch:datasets:statistics:balance}; Model chapters \\
+\hline
+14 & D;E & Describe approaches to address model fairness and rationale & Section~\ref{ch:datasets:discussion:limitations}; Model chapters \\
+\hline
+15 & D & Specify model output (probabilities, classification), thresholds & \textbf{N/A for dataset}; Model chapters \\
+\hline
+16 & D;E & Identify differences between development and evaluation data & \textbf{N/A for dataset}; Model evaluation chapters \\
+\hline
+\multicolumn{4}{|l|}{\textbf{METHODS: Ethical approval}} \\
+\hline
+17 & D;E & Name ethics committee/IRB, describe informed consent or waiver & Section~\ref{ch:datasets:ethics:approval} \& \ref{ch:datasets:ethics:consent} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{OPEN SCIENCE}} \\
+\hline
+18a & D;E & Give funding source and funder role & Section~\ref{ch:datasets:introduction} (can also reference thesis acknowledgements) \\
+\hline
+18b & D;E & Declare conflicts of interest and financial disclosures & Section~\ref{ch:datasets:introduction} (can also reference thesis declaration) \\
+\hline
+18c & D;E & Indicate where protocol accessed or state not prepared & Section~\ref{ch:datasets:participants:protocol} \\
+\hline
+18d & D;E & Provide registration information or state not registered & Section~\ref{ch:datasets:availability:access} (if applicable) \\
+\hline
+18e & D;E & Provide details of data availability & Section~\ref{ch:datasets:availability:access} \\
+\hline
+18f & D;E & Provide details of analytical code availability & \textbf{Partial for dataset}; Model chapters (full code) \\
+\hline
+\multicolumn{4}{|l|}{\textbf{PATIENT \& PUBLIC INVOLVEMENT}} \\
+\hline
+19 & D;E & Provide details of patient/public involvement or state no involvement & Section~\ref{ch:datasets:ethics:consent} (if applicable) \\
+\hline
+\multicolumn{4}{|l|}{\textbf{RESULTS: Participants}} \\
+\hline
+20a & D;E & Describe flow of participants, numbers with/without outcome, follow-up & Section~\ref{ch:datasets:participants:protocol}; Figure in results \\
+\hline
+20b & D;E & Report characteristics overall and by data source: demographics, sample size, events, missing data & Section~\ref{ch:datasets:participants:demographics} \& \ref{ch:datasets:statistics:composition} \\
+\hline
+20c & E & For evaluation: compare distribution with development data & \textbf{N/A for dataset}; Model evaluation chapters \\
+\hline
+21 & D;E & Specify number of participants and events in each analysis & Section~\ref{ch:datasets:statistics:composition} \\
+\hline
+\multicolumn{4}{|l|}{\textbf{RESULTS: Model}} \\
+\hline
+22 & D & Provide full model details (formula, code, API) to enable predictions & \textbf{N/A for dataset}; Model chapters \\
+\hline
+23a & D;E & Report model performance with confidence intervals, including subgroups & \textbf{N/A for dataset}; Model chapters \\
+\hline
+23b & D;E & Report heterogeneity in model performance across clusters & \textbf{N/A for dataset}; Model chapters \\
+\hline
+24 & E & Report model updating results & \textbf{N/A for dataset}; Model evaluation chapters \\
+\hline
+\multicolumn{4}{|l|}{\textbf{DISCUSSION}} \\
+\hline
+25 & D;E & Overall interpretation including fairness & Section~\ref{ch:datasets:discussion:contributions} \\
+\hline
+26 & D;E & Discuss limitations and effects on biases, uncertainty, generalisability & Section~\ref{ch:datasets:discussion:limitations} \\
+\hline
+27a & D & Describe handling of poor quality/unavailable input data when implementing & \textbf{N/A for dataset chapter} (model implementation) \\
+\hline
+27b & D & Specify user interaction requirements and expertise level & \textbf{N/A for dataset chapter} (model implementation) \\
+\hline
+27c & D;E & Discuss next steps for future research re: applicability and generalisability & Section~\ref{ch:datasets:discussion:future} \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\noindent\textbf{Note}: When submitting individual chapters or papers for publication, the official TRIPOD+AI checklist includes a ``Reported on page'' column where specific page numbers should be indicated. For this thesis, section references are provided instead to facilitate navigation across the document. Page numbers can be added when preparing manuscripts for journal submission.
+
+\section{Explanation of N/A Items}
+\label{app:tripod-checklist:na-explanation}
+
+Thirteen TRIPOD+AI items are marked as \textbf{N/A for dataset chapter} in Table~\ref{tab:tripod-dataset} because they pertain specifically to prediction model development, validation, or deployment rather than dataset creation. These items include:
+
+\begin{itemize}
+    \item \textbf{Items 9a, 12a--12c, 15} (Development-only, \textit{D}): These concern model-building decisions such as:
+    \begin{itemize}
+        \item Choice and pre-selection of predictors before model building
+        \item How data are used in analysis (partitioning, development vs evaluation)
+        \item How predictors are handled in analyses (functional form, rescaling, transformation)
+        \item Model type, rationale, building steps, hyperparameter tuning, and internal validation
+        \item Model output specification (probabilities, classification, thresholds)
+    \end{itemize}
+    These activities occur during model development (subsequent chapters), not during dataset collection.
+
+    \item \textbf{Items 12f, 12g, 20c, 24} (Evaluation-only, \textit{E}): These concern model evaluation and updating:
+    \begin{itemize}
+        \item Model updating (recalibration) arising from evaluation
+        \item How model predictions are calculated (formula, code, API)
+        \item Comparison of evaluation data distribution with development data
+        \item Results from model updating
+    \end{itemize}
+    These are relevant only when evaluating or updating prediction models on separate datasets.
+
+    \item \textbf{Item 12d} (Both, \textit{D;E}): Partially applicable -- while the dataset chapter discusses potential heterogeneity considerations, full quantification of heterogeneity in model parameters and performance occurs during model development and evaluation.
+
+    \item \textbf{Item 16} (Both, \textit{D;E}): Differences between development and evaluation datasets are only relevant when models are being evaluated on separate datasets.
+
+    \item \textbf{Items 27a--27b} (Development-only, \textit{D}): These concern practical implementation and usability of deployed models:
+    \begin{itemize}
+        \item How to handle poor quality or unavailable input data when implementing the model
+        \item User interaction requirements and expertise level needed to use the model
+    \end{itemize}
+    These considerations are addressed when models are deployed in clinical or training environments.
+\end{itemize}
+
+\textbf{Important note}: While these 13 items are not applicable to the dataset chapter, they will be fully addressed in subsequent thesis chapters focusing on model development (Chapters~\ref{ch:detection}, \ref{ch:tracking}, and \ref{ch:skill-assessment}), evaluation, and deployment (Chapter~\ref{ch:deployment}).
+
+\section{Benefits of TRIPOD+AI Adherence}
+\label{app:tripod-checklist:benefits}
+
+Adherence to TRIPOD+AI reporting standards in this thesis provides several key benefits:
+
+\begin{itemize}
+    \item \textbf{For researchers}: Enables independent evaluation of dataset suitability, facilitates reproduction of methods, and supports extension of this work
+    \item \textbf{For systematic reviewers}: Provides comprehensive information needed for quality assessment and meta-analysis
+    \item \textbf{For healthcare professionals}: Clarifies the target population, clinical context, and intended use of developed models
+    \item \textbf{For policy makers and regulators}: Supports evidence-based decisions regarding model implementation in clinical practice
+    \item \textbf{For LMIC stakeholders}: Enables assessment of generalisability to resource-constrained environments and supports development of equitable AI systems
+    \item \textbf{For patients and public}: Increases transparency and trust in surgical AI research, promoting health equity considerations
+\end{itemize}
+
+By following TRIPOD+AI guidelines, this thesis contributes to reducing research waste, improving accountability, and advancing the field of AI-driven surgical skill assessment in a transparent and reproducible manner.
+
+\section{Summary of Dataset Chapter Compliance}
+\label{app:tripod-checklist:summary}
+
+Chapter~\ref{ch:datasets} demonstrates comprehensive adherence to TRIPOD+AI reporting guidelines for dataset development:
+
+\begin{itemize}
+    \item \textbf{Total TRIPOD+AI items}: 41 (27 main items + 14 sub-items)
+
+    \item \textbf{Items fully addressed in Chapter~\ref{ch:datasets}}: 28 of 41 (68\%)
+
+    \item \textbf{Items marked N/A for dataset chapter}: 13 of 41 (32\%)
+    \begin{itemize}
+        \item These pertain to model development, evaluation, or deployment
+        \item Will be addressed in subsequent thesis chapters
+    \end{itemize}
+
+    \item \textbf{Key compliance strengths}:
+    \begin{itemize}
+        \item \textbf{Complete data transparency}: Comprehensive documentation of data sources, collection procedures, and quality control measures
+        \item \textbf{Participant characterisation}: Detailed reporting of eligibility criteria, demographics, sample size justification, and participant flow
+        \item \textbf{Outcome definition}: Clear specification of performance metrics, assessment procedures, and assessor qualifications
+        \item \textbf{Ethical rigour}: Full documentation of ethics approval, informed consent, and data privacy measures
+        \item \textbf{Open science}: Explicit commitment to data availability and reproducibility
+        \item \textbf{Health equity}: Consideration of health inequalities, LMIC context, and fairness in dataset development
+        \item \textbf{Missing data transparency}: Clear reporting of how missing or corrupted data were handled
+    \end{itemize}
+
+    \item \textbf{Impact of adherence}:
+    \begin{itemize}
+        \item Enables independent evaluation of dataset quality and suitability
+        \item Facilitates reproducibility and extension of this work
+        \item Supports systematic reviews and meta-analyses
+        \item Promotes transparency and trust in surgical AI research
+        \item Advances responsible AI development for resource-constrained environments
+    \end{itemize}
+\end{itemize}
+
+By adhering to TRIPOD+AI standards in the dataset chapter, this thesis ensures that the foundational data for all subsequent model development is transparently reported, independently evaluable, and maximally useful for advancing AI-driven surgical skill assessment.
+
+\section{Additional Resources}
+\label{app:tripod-checklist:resources}
+
+The complete TRIPOD+AI statement and explanation document is available at:
+
+\begin{itemize}
+    \item Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. \textit{BMJ} 2024;385:e078378. doi: 10.1136/bmj-2023-078378
+\end{itemize}
+
+\noindent\textbf{Citation for this appendix}: When referencing this TRIPOD+AI compliance in publications, cite both the original TRIPOD+AI statement \citep{collins2024reporting} and indicate that a complete mapping is provided in this thesis appendix.

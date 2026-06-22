@@ -1,0 +1,236 @@
+% ------------------------------------------------------------------------------
+% Main Document
+% PhD Transfer Report
+% Omar Shaur Choudhry
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+% TODO: Address following points from MSc feedback
+% More could have been said on what would be involved in skill assessment and how tracking the instrument fits into this. For example, is it about how the instrument interacts with objects in the environment or are there measures that can judge the level of skill from the motion of the instrument alone? 
+% Given the discussion in 3.2 about 3D versus 2D measurements, it would be good to acknowledge the tradeoffs here in relation to skill assessment, along the lines of Section 4.5. Why is real-time performance important? Could the assessment be performed off-line? 
+% Expand the abstract to more clearly connect the problem to the proposed solution. An objective is stated but this is not linked to the problem space (how will tool tracking address the shortage of surgeons?) and seems to be different from the contributions.
+% Requirements are mentioned in the paper but not explicitly stated or described.
+% Add some more literature to mention other limitations, context for boot Camps, and automating evaluation processes
+
+% Conditional document class based on version
+% This must come before any package loading
+\newif\ifprintver
+% \printvertrue  % Uncomment for print version
+\printverfalse   % Digital version (default)
+
+\ifprintver
+  \documentclass[11pt,openright]{report}  % Print: chapters on right pages
+\else
+  \documentclass[11pt,openany]{report}    % Digital: chapters on any page
+\fi
+
+% ------------------------------------------------------------------------------
+% Platform Toggle (Overleaf vs Local/Docker)
+% ------------------------------------------------------------------------------
+% \newcommand{\overleaf}{}  % <- OVERLEAF
+\newcommand{\dockerlocal}{}  % <- LOCAL
+
+% ------------------------------------------------------------------------------
+% Version Toggle (Print vs Digital)
+% ------------------------------------------------------------------------------
+% Note: The main toggle is \printvertrue/\printverfalse at the top of this file
+% These commands are kept for backward compatibility with existing code
+\ifprintver
+  \newcommand{\printversion}{}  % Print version active
+\else
+  \newcommand{\digitalversion}{}  % Digital version active
+\fi
+
+% ------------------------------------------------------------------------------
+% Language and Font Configuration
+% ------------------------------------------------------------------------------
+\usepackage{polyglossia}
+\usepackage{fontspec}
+
+% Automatic font selection based on platform
+\ifdefined\overleaf
+  % Overleaf: Use Arial (available on Overleaf systems)
+  \setmainfont{Arial}
+\else
+  % Local/Docker: Use TeX Gyre Heros (Helvetica/Arial clone, included in TeXLive)
+  \setmainfont{TeX Gyre Heros}
+\fi
+
+\setotherlanguages{arabic}
+\newfontfamily\arabicfont{Amiri}
+\frenchspacing
+
+% ------------------------------------------------------------------------------
+% Style Packages (separated into multiple files)
+% ------------------------------------------------------------------------------
+\usepackage{config/packages}
+\usepackage{config/pagesetup}
+\usepackage{config/headers}
+\usepackage{config/referencing}
+\usepackage{config/codelistings}
+\usepackage{config/theorems}
+\usepackage{config/titlepage}
+
+% ------------------------------------------------------------------------------
+% Configuration Files
+% ------------------------------------------------------------------------------
+\input{config/macros}
+\input{config/colors}
+\input{config/commands}
+\input{config/hypersetup}
+\input{config/images}
+\input{config/infoboxes}
+
+% ------------------------------------------------------------------------------
+% Version-dependent Chapter Break Command
+% ------------------------------------------------------------------------------
+% Print version: Chapters start on right page (odd page) with blank left if needed
+% Digital version: Chapters just start on a new page (no float clearing, no blank pages)
+% Note: pagesetup.sty provides a default \chapterbreak, we override it here
+\ifdefined\printversion
+  \renewcommand{\chapterbreak}{\cleardoublepage}
+\else
+  \renewcommand{\chapterbreak}{\newpage}
+\fi
+
+% Custom chapter include command that uses \chapterbreak instead of \clearpage
+% This preserves the .aux file creation needed for per-chapter bibliographies
+\makeatletter
+\newcommand{\chapterinclude}[1]{%
+  \chapterbreak
+  \if@filesw
+    \immediate\write\@mainaux{\string\@input{#1.aux}}%
+  \fi
+  \@tempswatrue
+  \if@partsw
+    \@tempswafalse
+    \edef\reserved@b{#1}%
+    \@for\reserved@a:=\@partlist\do
+      {\ifx\reserved@a\reserved@b\@tempswatrue\fi}%
+  \fi
+  \if@tempswa
+    \let\@auxout\@partaux
+    \if@filesw
+      \immediate\openout\@partaux #1.aux
+      \immediate\write\@partaux{\relax}%
+    \fi
+    \@input@{#1.tex}%
+    \chapterbreak
+    \@writeckpt{#1}%
+    \if@filesw
+      \immediate\closeout\@partaux
+    \fi
+  \else
+    \deadcycles\z@
+    \@nameuse{cp@#1}%
+  \fi
+  \let\@auxout\@mainaux
+}
+\makeatother
+
+% ------------------------------------------------------------------------------
+% Document Body
+% ------------------------------------------------------------------------------
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% Title Page
+% ------------------------------------------------------------------------------
+\input{chapters/front/titlepage}
+
+% Blank page after title page (print version only)
+\ifdefined\printversion
+  \clearpage
+  \thispagestyle{empty}
+  \mbox{}
+\fi
+
+% ------------------------------------------------------------------------------
+% Front Matter
+% ------------------------------------------------------------------------------
+\pagenumbering{roman}
+\chapterbreak
+\input{chapters/front/declaration}
+\chapterbreak
+\input{chapters/front/awards}
+% \chapterbreak
+% \input{chapters/front/acknowledgements}
+\chapterbreak
+\input{chapters/front/abstract}
+
+% Table of Contents
+\chapterbreak
+\begingroup
+% \setlength{\cftbeforechapskip}{0pt}
+% \setlength{\cftafterchapskip}{0pt}
+  \renewcommand{\contentsname}{Table of Contents}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Table of Contents}
+  \tableofcontents
+\endgroup
+
+% List of Tables
+\chapterbreak
+\renewcommand{\listtablename}{List of Tables}
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+% List of Figures
+\chapterbreak
+\renewcommand{\listfigurename}{List of Figures}
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+% List of Equations
+\chapterbreak
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Equations}
+\listofmyequations
+
+% Nomenclature
+\chapterbreak
+\input{chapters/front/nomenclature}
+
+% ------------------------------------------------------------------------------
+% Main Content
+% ------------------------------------------------------------------------------
+\chapterbreak
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Chapters (using \include for per-chapter bibliographies)
+\include{chapters/introduction}
+\include{chapters/literature-review}
+\include{chapters/datasets}
+\include{chapters/detection}
+
+% ------------------------------------------------------------------------------
+% References
+% ------------------------------------------------------------------------------
+% \chapterbreak
+% \phantomsection
+% \renewcommand{\bibname}{Bibliography}
+% \addcontentsline{toc}{chapter}{Bibliography}
+% {\footnotesize
+% \bibliographystyle{config/lsharvard}
+% \bibliography{references}
+% }
+
+% ------------------------------------------------------------------------------
+% Appendices
+% ------------------------------------------------------------------------------
+\appendix
+% \chapterinclude{chapters/appendix/tripod-checklist}
+\chapterinclude{chapters/plan}
+\chapterinclude{chapters/appendix/grad}
+\chapterinclude{chapters/appendix/ethical-approval}
+\chapterinclude{chapters/appendix/data-management}
+\chapterinclude{chapters/appendix/risk-assessment}
+\chapterinclude{chapters/appendix/training}
+\chapterinclude{chapters/appendix/research-outputs}
+\chapterinclude{chapters/appendix/viva-questions}
+
+\end{document}

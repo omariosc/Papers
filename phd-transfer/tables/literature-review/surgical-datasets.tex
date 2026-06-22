@@ -1,0 +1,171 @@
+% Surgical Video Datasets for Tool Detection and Tracking
+
+\begin{sidewaystable}[p]
+\centering
+\caption{\textbf{Surgical Video Datasets for Tool Detection and Tracking.} Comprehensive comparison of major publicly available datasets used for surgical instrument detection, segmentation, and tracking research.}
+\label{tab:surgical-datasets}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1cm}p{1.5cm}p{1.5cm}p{1.5cm}p{1.5cm}p{3cm}p{2.5cm}p{1.5cm}p{2cm}}
+\toprule
+\textbf{Dataset} & \textbf{Year} & \textbf{Videos} & \textbf{Frames} & \textbf{Annotated} & \textbf{Classes} & \textbf{Annotation Type} & \textbf{Surgery Type} & \textbf{Resolution} & \textbf{Public Access} \\
+\midrule
+
+Cholec80 & 2016 & 80 & 370K & 370K & 7 tools + 7 phases & Frame-wise tool presence (binary per tool) & Laparoscopic cholecystectomy (real) & 1920×1080 or similar & Yes (EndoVis) \\
+
+m2cai16-tool & 2016 & 15 train + 5 test & ~350K & ~350K & 7 tools (same as Cholec80) & Frame-wise tool presence & Laparoscopic cholecystectomy & Similar to Cholec80 & Yes (subset of Cholec80) \\
+
+EndoVis 2015 & 2015 & 4 sequences & 160 & 160 & 1 instrument (needle driver) & Pixel-wise segmentation (shaft, tip, background) & Laparoscopic (ex-vivo \& in-vivo) & 720×576 & Yes (grand-challenge) \\
+
+EndoVis 2017 & 2017 & 8 train + 10 test & ~2700 & ~2700 & 7 da Vinci instruments & Instance segmentation (parts: shaft, wrist, jaws) & Robotic laparoscopic (porcine) & 720×576 & Yes (grand-challenge) \\
+
+EndoVis 2018 & 2018 & 16 train & ~2384 & ~2384 & 11 classes (7 instruments + 2 arms + anatomy) & Pixel-wise semantic segmentation & Robotic nephrectomy (porcine) & 1280×1024 & Yes (grand-challenge) \\
+
+ROBUST-MIS 2019 & 2019 & 30 (multi-center) & ~10K & ~10K (sparse: 1 per clip) & 10 instrument classes & Instance segmentation masks (with class and instance ID) & Laparoscopic colorectal (real OR) & 1920×1080 & Yes (Synapse) \\
+
+CATARACTS & 2017 & 50 train + 25 test & ~324K & ~324K & 21 cataract instruments & Frame-wise tool presence (+ some bounding boxes) & Cataract surgery (microscope) & 1920×1080 & Yes (grand-challenge) \\
+
+SurgToolLoc & 2022 & 24,695 clips & ~44M & ~741K (1 Hz) & 14 robotic instruments & Train: tool presence (weak); Test: bounding boxes (1 Hz) & da Vinci dry-lab training & 1280×720 & Partial (challenge) \\
+
+CholecInstanceSeg & Recent & 85 & 41,933 & 41,933 & 7 tools & Instance-level segmentation & Laparoscopic cholecystectomy & 1920×1080 & Yes \\
+
+HeiChole (HeiCo) & 2020 & 30 train + 10 test & ~10K & ~10K & 7--10 instrument classes & Instance segmentation masks & Mixed laparoscopic \& robotic (real) & Mixed (1080p, 720p) & Yes (Synapse) \\
+
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+\normalsize
+
+% \begin{table}[htbp]
+% \centering
+% \caption{\textbf{Surgical Dataset Benchmark Performance.} Reported detection and segmentation performance of state-of-the-art models on major surgical datasets.}
+% \label{tab:surgical-datasets-benchmarks}
+% \footnotesize
+% \begin{tabular}{p{2.5cm}p{2cm}p{3cm}p{4cm}p{2.5cm}}
+% \toprule
+% \textbf{Dataset} & \textbf{Task} & \textbf{Baseline Performance} & \textbf{SOTA Performance} & \textbf{Key Models} \\
+% \midrule
+
+% Cholec80 & Tool detection & Twinanda 2016: ~65\% mAP & YOLOv5s: 95\% F1; YOLOv8m: 89.3\% mAP; Faster R-CNN: 90\% F1 & YOLOv5/v8, Faster R-CNN, Trans-SVNet \\
+
+% m2cai16-tool & Tool presence & M2CAI 2016 baseline: ~65\% mAP & Winner 2016: 85\% F1; YOLOv8l: 92.1\% F1 & YOLOv8, Twinanda 2017 \\
+
+% EndoVis 2015 & Instrument segmentation & 2015 baseline: ~80\% Dice & U-Net and variants: ~85--90\% Dice & U-Net (introduced here), Attention U-Net \\
+
+% EndoVis 2017 & Instance segmentation & Al Hajj 2018: 55.62\% IoU & ISINet 2019: ~84\% IoU; Mask R-CNN: ~80\% mAP & ISINet, Mask R-CNN, Shvets 2018 \\
+
+% EndoVis 2018 & Scene segmentation & Top methods: ~55\% mIOU (all classes) & Instrument class-wise: ~85\% IoU & Various challenge participants \\
+
+% ROBUST-MIS 2019 & Multi-instance detection & Mask R-CNN baseline: 32\% mAP (COCO) & Winner 2019: 44\% mAP, 71\% AP@0.5 & Ross et al. 2021 challenge results \\
+
+% CATARACTS & Tool presence & CNN-LSTM: ~88\% F1 (multi-label) & Top results: ~90\% F1 & Al Hajj 2019 (MediaStem), CNN-LSTM winners \\
+
+% SurgToolLoc & Detection + tracking & 2022: ~40\% mAP (COCO) with weak labels & Self-supervised: ~55\% mAP & Zia et al. 2023 challenge results \\
+
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \begin{table}[htbp]
+% \centering
+% \caption{\textbf{Surgical Dataset Limitations and Challenges.} Key limitations, biases, and challenges for each major dataset, particularly relevant for LMIC deployment.}
+% \label{tab:surgical-datasets-limitations}
+% \footnotesize
+% \begin{tabular}{p{2.5cm}p{3.5cm}p{4cm}p{3cm}}
+% \toprule
+% \textbf{Dataset} & \textbf{Key Limitations} & \textbf{LMIC Relevance Issues} & \textbf{Domain Gap Concerns} \\
+% \midrule
+
+% Cholec80 & No bounding boxes/segmentation in original; single institution; only cholecystectomy & France (HIC) single center; high-quality modern laparoscopes; may not generalize to LMIC equipment/techniques & Significant (93\% → 27\% cross-procedure reported) \\
+
+% m2cai16-tool & Small test set (5 videos); subset of Cholec80 & Same as Cholec80 (single HIC institution) & Same as Cholec80 \\
+
+% EndoVis 2015 & Very small (160 frames); single instrument type; mostly ex-vivo & Not representative of clinical practice; European lab setup & Limited applicability \\
+
+% EndoVis 2017 & Porcine (not human); robotic only (da Vinci); low resolution & Robotic surgery extremely rare in LMICs (\$1--2M system); porcine anatomy differs from human & High for LMIC laparoscopic settings \\
+
+% EndoVis 2018 & Porcine; complex multi-class; class imbalance (some tools rare) & Same as EndoVis 2017 (robotic, non-human) & High for LMIC settings \\
+
+% ROBUST-MIS 2019 & Sparse annotation (1 frame per clip); very challenging (smoke, occlusions); multi-center variability & Germany multi-center (HIC); HD 1080p may exceed LMIC camera quality & Moderate to high (designed for generalisation testing) \\
+
+% CATARACTS & Ophthalmology (microscope, not laparoscopic); different visuals (red reflex) & Eye surgery domain; not applicable to laparoscopic training & Very high (different surgical domain) \\
+
+% SurgToolLoc & Weak labels (clip-level presence, no per-frame location); dry-lab simulation (not in-vivo); proprietary (Intuitive) & da Vinci system (\$1--2M); US lab; training scenarios differ from real surgery & Moderate (simulation vs real surgery) \\
+
+% CholecInstanceSeg & Single procedure (cholecystectomy); likely single institution & Likely HIC setting with modern equipment & Unknown (needs evaluation) \\
+
+% HeiChole & Mixed domains (requires normalisation); combination of different datasets & Multi-source may have varied quality; still European/HIC data & Designed for domain adaptation research \\
+
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \begin{table}[htbp]
+% \centering
+% \caption{\textbf{LMIC Dataset Gaps and Recommendations.} Critical gaps in existing surgical datasets from LMIC perspective and recommendations for future data collection.}
+% \label{tab:surgical-datasets-lmic-gaps}
+% \footnotesize
+% \begin{tabular}{p{3cm}p{5cm}p{4cm}}
+% \toprule
+% \textbf{Gap Category} & \textbf{Specific Issues} & \textbf{Recommendations} \\
+% \midrule
+
+% Geographic Diversity & ZERO public datasets from LMICs; all from Europe (Germany, France), US, or high-income Asia & Establish LMIC surgical video collection networks (Africa, South Asia, Latin America); partner with local institutions \\
+
+% Equipment Diversity & All datasets use modern HD/full HD laparoscopes (720p--1080p); older or lower-quality equipment not represented & Include videos from older/budget laparoscopes common in LMICs; test model robustness to varying image quality \\
+
+% Surgical Context & Heavily biased toward cholecystectomy (Cholec80, m2cai16, CholecInstanceSeg); robotic (EndoVis); limited procedural diversity & Expand to procedures common in LMICs (C-sections, hernia repairs, appendectomies); include training/simulation contexts \\
+
+% Annotation Granularity & Many datasets have only presence labels (Cholec80) or sparse annotations (ROBUST-MIS: 1 frame per clip) & Develop efficient semi-supervised or weakly-supervised methods to reduce annotation burden; leverage LMIC medical students for annotation \\
+
+% Kinematic Data & Limited synchronised video-kinematic datasets (JIGSAWS, ROSMA, RARP-45, Long-Term Skill Acquisition, CRCD, UCL dVRK, PatCut, MISAW, PETRAW) but ALL robotic/da Vinci-based, ex-vivo, or VR simulation; ZERO laparoscopic box trainer datasets with affordable tracking (IMU/webcam) relevant to LMIC training contexts & Collect synchronised video-kinematic data during laparoscopic training on box trainers using affordable sensors (IMU \$100--500, webcams \$20--100); critical for validating vision-based assessment for LMICs \\
+
+% Training-Specific Data & Most datasets are in-vivo OR videos; limited data from box trainers, simulators, or training exercises & Collect videos from FLS tasks, box trainers, low-cost simulators common in LMICs; bridge sim-to-real gap \\
+
+% Skill Labels & Few datasets include skill ratings (JIGSAWS has skill but limited surgical tasks); no large-scale video dataset with OSATS/GOALS ratings & Annotate existing or new videos with expert skill assessments (OSATS, GOALS); enable end-to-end skill prediction research \\
+
+% Domain Shift & Catastrophic generalisation failure documented (93\% → 27\% cross-site); no systematic cross-LMIC validation & Create multi-site LMIC validation sets; test models across different LMIC institutions; develop domain adaptation methods \\
+
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+
+
+% COMMENTED OUT - Too detailed for literature review
+% \paragraph{(a) Training Task Datasets: Current Landscape and Limitations}
+
+% This creates a critical gap: no publicly available dataset currently combines affordable tracking technology with realistic non-robotic laparoscopic training tasks. Electromagnetic (EM) tracking sensors, costing \$100--500 per unit compared to \$15,000+ for optical tracking systems, represent a viable solution for resource-constrained environments. The few studies that have explored EM tracking in surgical training contexts have not released public datasets, and none have provided continuous 7-DoF data (position, orientation, and jaw angle) for standard FLS-based exercises. The absence of such datasets has prevented the development of vision-based tool tracking algorithms with accurate ground truth for non-robotic settings, and has limited research into affordable, objective skill assessment systems suitable for LMIC deployment.
+
+% Table~\ref{tab:surgical-datasets} provides an overview of major publicly available surgical video datasets spanning from 2015 to present. Cholec80 (2016), containing 80 cholecystectomy videos with 370K frames, has become the de facto benchmark with detection performance ranging from 65\% to 95\% mAP.
+
+% COMMENTED OUT - Too detailed dataset enumeration
+% Table~\ref{tab:surgical-datasets} provides a comprehensive overview of major publicly available surgical video datasets used for tool detection, segmentation, and tracking research. The datasets span from 2015 to present, covering different surgical contexts (laparoscopic cholecystectomy, robotic surgery, cataract surgery), annotation types (tool presence labels, bounding boxes, instance segmentation masks), and scales (from 160 frames in EndoVis 2015 to 44 million frames in SurgToolLoc 2022). Cholec80 (2016), containing 80 cholecystectomy videos with 370K frames annotated for tool presence and surgical phases, has become the de facto benchmark for surgical video understanding, with reported detection performance ranging from baseline 65\% mAP to state-of-the-art 95\% F1 using YOLOv5.
+
+% Critical gaps remain for LMIC deployment: geographic diversity (all datasets from HICs with zero LMIC representation), equipment diversity (modern HD laparoscopes only), procedural diversity (cholecystectomy-focused, robotic surgery requiring \$1--2M systems), domain shift (93\% within-dataset to 27\% cross-procedure generalisation failure), and kinematic data absence (no synchronised video-kinematic tracking despite established discriminative value).
+
+% COMMENTED OUT - Verbose gap descriptions
+% However, critical gaps remain for LMIC deployment. Geographic and equipment diversity is absent: all publicly available datasets originate from high-income countries (France, Germany, US) using modern HD/full-HD laparoscopes (720p--1080p), with zero representation of LMIC surgical contexts, older equipment common in resource-limited settings, or the image quality variations that LMIC-deployed models would encounter. Procedural diversity is limited: Cholec80, m2cai16, and CholecInstanceSeg all focus on cholecystectomy, while EndoVis datasets predominantly feature robotic surgery (requiring \$1--2M da Vinci systems unavailable in most LMICs) or porcine models (differing anatomically from human patients). Domain shift is catastrophic: studies report generalisation failures from 93\% mAP within-dataset to 69\% multi-site to 27\% cross-procedure, fundamentally questioning the applicability of models trained on HIC data to LMIC contexts without extensive local validation and fine-tuning. Kinematic data is absent: no publicly available dataset provides synchronised video and kinematic tracking (electromagnetic, optical, or IMU) during surgical training tasks, despite kinematic metrics (path length, smoothness, bimanual coordination) being established skill discriminators.
+
+% COMMENTED OUT - Tables tab:surgical-datasets-benchmarks, tab:surgical-datasets-limitations, and tab:surgical-datasets-lmic-gaps do not exist
+
+% \paragraph{(b) Training Datasets vs Procedural Datasets: A Critical Distinction}
+
+% A fundamental distinction exists between datasets designed for surgical training research versus those capturing full surgical procedures. This distinction has profound implications for developing AI-driven skill assessment systems, particularly for LMIC deployment contexts.
+
+% \paragraph{(i) Distribution Mismatch.} Procedural datasets such as Cholec80 \citep{twinanda_endonet_2016}, which records 80 laparoscopic cholecystectomy videos, consist exclusively of procedures performed by experienced surgeons in clinical settings. These datasets assume surgical proficiency and annotate workflow phases (e.g. ``Calot triangle dissection'', ``gallbladder separation'') rather than skill levels. Consequently, such datasets contain \emph{no novice performances} --- a critical limitation for training AI models to recognize early-stage learner characteristics. Models trained only on expert surgical videos lack exposure to the characteristic errors, inefficiencies, and motion patterns exhibited by trainees \citep{maier-hein_surgical_2022}. As Wagner et al. note in their systematic review of AI-based technical skill assessment, only 4 out of 50 studies performed external validation, with most demonstrating poor generalisation when tested beyond their training distribution\footnote{\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10520175/}}.
+
+% Training-focused datasets deliberately include performers across the expertise spectrum. JIGSAWS classifies its eight participants as novices (engineers or residents with minimal robotic experience), intermediates, and experts (surgeons with 100+ hours robotic surgery experience), enabling supervised learning of skill discrimination. However, even JIGSAWS's ``novices'' represent a narrow skill range compared to the diversity encountered in realistic training programmes, where absolute beginners may struggle with basic hand-eye coordination tasks that JIGSAWS participants navigated with relative ease.
+
+% \paragraph{(ii) Annotation and Task Complexity Mismatch.} Procedural datasets annotate surgical workflow --- identifying \emph{what} happened during surgery --- rather than \emph{how well} it was performed. Cholec80 provides frame-wise tool presence and phase labels but no skill ratings or error annotations. Training datasets, conversely, emphasize performance quality: OSATS scores in JIGSAWS, performance scores (time + penalties) in ROSMA, and simulator-derived Objective Performance Indicators (OPIs) in SimSurgSkill all enable supervised learning of skill assessment models.
+
+% Furthermore, full surgical procedures (30--180 minutes, multiple phases, variable patient anatomy, unexpected complications) present vastly different analytical challenges compared to isolated training tasks (1--5 minutes, static background, objective completion criteria). Training tasks are specifically designed to isolate fundamental psychomotor skills --- hand-eye coordination in peg-transfer, precision in circle-cutting, bimanual dexterity in knot-tying --- under controlled conditions ideal for computer vision analysis. Procedural datasets introduce confounding factors (patient anatomy variability, teamwork dynamics, surgical decision-making) irrelevant to early-stage technical skill development.
+
+% \paragraph{(iii) Implications for LMIC Training Systems.} This distinction is particularly salient for resource-constrained environments. Novice surgeons in LMICs train on box trainers with simplified tasks to develop fundamental laparoscopic competencies before progressing to supervised OR experience. An AI assessment system trained on expert procedural videos would fail to recognize and provide meaningful feedback on the basic skill deficiencies encountered during box-trainer practice. Moreover, the computational requirements for analyzing full surgical procedures (gigabytes of video data per case) exceed the capabilities of edge devices suitable for LMIC deployment, whereas isolated training tasks (minutes of footage, focused instrument tracking) align with mobile and embedded system constraints.
+
+% \paragraph{(i) Distribution Mismatch.} Procedural datasets (e.g. Cholec80) contain exclusively expert performances with workflow phase annotations, lacking novice performances critical for training AI models to recognize trainee characteristics \citep{twinanda_endonet_2016,maier-hein_surgical_2022}. Training-focused datasets (e.g. JIGSAWS) deliberately include performers across the expertise spectrum, enabling supervised learning of skill discrimination.
+
+
+% \paragraph{(ii) Annotation and Task Complexity Mismatch.} Procedural datasets annotate \emph{what} happened (workflow) rather than \emph{how well} it was performed (skill quality). Training datasets provide performance quality annotations (OSATS scores, time penalties, OPIs) enabling supervised skill assessment model training. Full surgical procedures (30--180 minutes, multiple phases) present different analytical challenges than isolated training tasks (1--5 minutes, controlled conditions) designed to isolate fundamental psychomotor skills.
+
+% \paragraph{(iii) Implications for LMIC Training Systems.} Novice surgeons in LMICs train on box trainers with simplified tasks before progressing to supervised OR experience. AI systems trained on expert procedural videos fail to provide meaningful feedback on box-trainer skill deficiencies. Moreover, full procedure analysis requires computational resources exceeding edge device capabilities, whereas isolated training tasks align with mobile and embedded system constraints suitable for LMIC deployment.

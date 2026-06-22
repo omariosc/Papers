@@ -1,0 +1,113 @@
+% AI-Based Surgical Skill Assessment Architectures Comparison Table
+% Created 2025-10-31
+% Comprehensive comparison of deep learning and machine learning methods
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{p{3.2cm}p{2.8cm}p{2.5cm}p{3cm}p{2.2cm}p{2cm}p{2.5cm}}
+\caption{\textbf{AI-Based Surgical Skill Assessment Methods and Architectures.} Comprehensive comparison of machine learning and deep learning approaches for automated surgical skill assessment, showing architecture types, input modalities, datasets, performance metrics, and computational requirements. Methods are organised chronologically to demonstrate evolution from classical ML (2009-2018) to deep learning (2018-2023) to foundation models (2024-2025). Performance improvements from 74-80\% (traditional ML) to 89-99\% (deep learning) demonstrate the field's maturation.}
+\label{tab:ai-skill-assessment-architectures}\\
+\toprule
+\textbf{Method} & \textbf{Architecture} & \textbf{Input Modality} & \textbf{Dataset/Task} & \textbf{Skill Levels} & \textbf{Performance} & \textbf{Year/Ref} \\
+\midrule
+\endfirsthead
+
+\multicolumn{7}{c}{\textit{\small (Table \ref{tab:ai-skill-assessment-architectures} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Method} & \textbf{Architecture} & \textbf{Input Modality} & \textbf{Dataset/Task} & \textbf{Skill Levels} & \textbf{Performance} & \textbf{Year/Ref} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{7}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{7}{p{22cm}}{\textbf{Key Observations:} (1) Deep learning methods (2018-2025) achieve 89-99\% accuracy compared to 74-85\% for traditional ML (2009-2018). (2) Transformers represent current state-of-the-art with 94.4\% gesture recognition on JIGSAWS. (3) Temporal modeling is critical—TCNs, LSTMs, and Transformers consistently outperform frame-wise CNNs. (4) Multimodal fusion (video+kinematics) outperforms single-modality by 5-15\%. (5) Video-only methods achieve 87-96\% accuracy, eliminating \$10k-50k sensor costs. (6) Lightweight models (MobileNetV2: 14MB, YOLOv9n: 8MB) enable edge deployment at 30-80 FPS. (7) Real surgical procedures show 75-88\% accuracy versus \textgreater95\% on simulation, highlighting generalisation gap.} \\
+\endlastfoot
+
+\multicolumn{7}{l}{\textbf{\textit{Classical Machine Learning (2009-2018)}}} \\
+\midrule
+\textbf{Random Forest} & Random Forest & EM tracker (hands) & Epidural placement (sim) & 3-level & R\textsuperscript{2} $\sim$0.5 (GRS) & 2009 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{SVM} & Support Vector Machine & Motion capture kinematics & Wet-lab suturing/dissection & 3-class (N/I/E) & 57-69\% (3-class), 73\% binary & 2021 \citep{castillo_objective_2021} \\
+\midrule
+\textbf{CNN-LSTM} & CNN + LSTM & RGB video & Private surgical videos & Binary (N/E) & $\sim$91\% & 2019 \citep{levin_automated_2019} \\
+\midrule
+\textbf{1D CNN} & 1D Convolutional NN & Kinematics (JIGSAWS) & Needle-passing & 3-level & 95.4\% & 2017 \citep{ahmidi_dataset_2017} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Deep Learning - Recurrent Architectures (2017-2021)}}} \\
+\midrule
+\textbf{LSTM} & Long Short-Term Memory & Robot kinematics & JIGSAWS Suturing & 3-class (N/I/E) & 89\% (LOSO CV) & 2017 \citep{ahmidi_dataset_2017} \\
+\midrule
+\textbf{Bi-LSTM} & Bidirectional LSTM & Kinematics & Laparoscopic skills & Binary & 96.88\% (8s windows) & 2020 \citep{kelly_bilstm_2020} \\
+\midrule
+\textbf{GRU} & Gated Recurrent Unit & Kinematic sequences & Surgical gestures & Multi-class & 84\% F1 & 2020 \citep{pedrett_technical_2023} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Deep Learning - 3D CNN Architectures (2019-2023)}}} \\
+\midrule
+\textbf{3D CNN} & 3D Convolutional NN & RGB video clips & JIGSAWS (bench tasks) & 3-class & 95-100\% (5-fold CV) & 2019 \citep{funke_video_2019} \\
+\midrule
+\textbf{3D CNN (I3D)} & Inflated 3D CNN & Full surgical video & Laparoscopic colorectal & 3-level (score groups) & 75\% (3-class), 94\% sens / 96\% spec (lowest performers) & 2021 \citep{kitaguchi_3dcnn_2021} \\
+\midrule
+\textbf{3D ResNet-18 + LSTM} & 3D ResNet + LSTM & Video & Peg transfer (FLS) & 3-level & 85.84\% acc, 85\% F1 & 2025 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{ResNet + LSTM} & ResNet + LSTM & Video & Hemorrhage control & Binary & 85.0\% & 2022 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{3DCNN (Weakly Supervised)} & 3D CNN weak supervision & Video & LSPD (simulated laparoscopic) & 3-level (N/T/E) & F1: 0.91, AUC: 0.92 & 2025 \citep{pedrett_technical_2023} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Deep Learning - Temporal Convolutional Networks (2020-2023)}}} \\
+\midrule
+\textbf{TCN} & Temporal CNN & Force data (glove) & Microsurgery & 3-level & 97.45\% & 2023 \citep{gkorgkolis_tcn_2023} \\
+\midrule
+\textbf{CLDNN} & CNN + LSTM + DNN & Force data (glove) & Microsurgery & 3-level & 96.16\% & 2023 \citep{gkorgkolis_tcn_2023} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Transformer-Based Architectures (2022-2025)}}} \\
+\midrule
+\textbf{Transformer} & Transformer & Kinematics (JIGSAWS) & Gesture recognition \& prediction & Multi-class & 94.4\% (recognition), 84.82\% (prediction) & 2022 \citep{ahmidi_dataset_2017} \\
+\midrule
+\textbf{Multimodal Transformer} & Transformer (video+kin fusion) & Video + kinematics & JIGSAWS gesture prediction & Multi-class & 89.5\% (1.1-1.3ms for 1s window) & 2024 \citep{weerasinghe_multimodal_2024} \\
+\midrule
+\textbf{C3DTrans} & C3D + Transformer & Video & Laparoscopic knot tying & Multi-level & 95.2\% (knot tying), 88.0\% (peg transfer) & 2022 \citep{zhang_c3dtrans_2022} \\
+\midrule
+\textbf{ASTCFormer} & R(2+1)D + TCN + ASFormer & Video & Cholec80 (7 phases) & Phase recognition & SOTA F1-score & 2022 \citep{kadkhodamohammadi_astcformer_2022} \\
+\midrule
+\textbf{TSTNet-PRA} & Swin Transformer + LSTM + PRA & Video & Cholec80 (phase recognition) & 7 phases & 92.8\% accuracy & 2023 \citep{pan_tstnet_2022} \\
+\midrule
+\textbf{Spatio-Temporal Causal Transformer} & Dual pyramid spatial+temporal & Video & Cholec80 / CATARACTS & 7 / 19 phases & 91.4\% (Cholec80), 84.2\% (CATARACTS), 24.5M params & 2022 \citep{gao_spatiotemporal_2022} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Multimodal and Advanced Fusion (2022-2023)}}} \\
+\midrule
+\textbf{Multimodal CNN} & CNN multimodal & Video + kinematics + EMG & Knot tying (simulator) & OSATS domains (continuous) & r = 0.89 (overall score), 54-76\% accuracy after rounding & 2022 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{GAT Graph} & Graph Attention Network & Video (sub-skill clips) + kinematics & VR robotic suturing (multi-institution) & 3-class joint skill & +6-20\% vs no-graph, AUC improved by 19\% for sub-skills & 2024 \citep{cui_gat_2024} \\
+\midrule
+\textbf{ReCAP} & Recursive Cross Attention & Kinematics & JIGSAWS (OSATS prediction) & OSATS domains & SCC 0.83-0.88, 77\% agreement with senior surgeon (p=0.006) & 2023 \citep{recap_surgical_2024} \\
+\midrule
+\textbf{Ensemble CNN} & ResNet + others ensemble & Video + eye tracking & Peg transfer (FLS) & 3-level & 82.5\% & 2022 \citep{kuo_ensemble_2022} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Lightweight / Edge-Optimised Architectures (2022-2025)}}} \\
+\midrule
+\textbf{MobileNetV2} & MobileNetV2 & Video & Surgical tool detection & Binary/Multi-class & 94-98\% accuracy, 30-60 FPS on Edge TPU, 3.5M params, 14MB & 2023 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{YOLOv9n} & YOLOv9-nano & Video & Tool detection (m2cai16) & Object detection & 98.4\% mAP50, 0.3ms inference, 8MB model & 2024 \citep{yolov9n_surgical_2025} \\
+\midrule
+\textbf{CNN + LSTM (Porcine)} & ResNet + LSTM & Video & Porcine RAS & Binary (expert/novice) & 81.3\% & 2025 \citep{hashemi_porcine_2025} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Phase Recognition \& Action Triplet Methods (2022-2023)}}} \\
+\midrule
+\textbf{Rendezvous (Action Triplets)} & CAGAM + MHMA Transformer & Video & CholecT50 (100 triplet classes) & Action triplets & \textgreater9\% mAP improvement over SOTA & 2022 \citep{nwoye_rendezvous_2022} \\
+\midrule
+\textbf{Mask R-CNN} & ResNet-based instance seg & Video & Neurosurgery videos & Instrument detection & 97.3\% (in vivo), 99.8\% (in vitro), real-time & 2023 \citep{pedrett_technical_2023} \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Clinical Procedure Performance (2021-2025)}}} \\
+\midrule
+\textbf{Deep CNN (Lymph Node)} & Deep CNN & Video & Lymph node clearance quality & Quality assessment & 83.3\% accuracy & 2024 \citep{pedrett_technical_2023} \\
+\midrule
+\textbf{Laparoscopic Surgery CNN} & Automated CNN & Video & Laparoscopic surgery & Binary (good/poor) & 87±0.2\% & 2021 \citep{lavanchy_automation_2021} \\
+\midrule
+\textbf{Spatial-Temporal Attention} & Attention network & Video & Expert vs novice classification & Binary & AUC 0.88 (with explicit attention supervision) & 2024 \citep{wan_spatiotemporal_2024} \\
+
+\end{longtable}
+\normalsize
+\end{landscape}

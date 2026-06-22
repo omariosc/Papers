@@ -1,0 +1,52 @@
+\begin{table}[t!]
+    \centering
+    \caption{\textbf{A systematic benchmark of the quantitative laparoscopic tool detection results}. Models were evaluated on the held-out test set of the in-house dataset, reporting (a) model size in millions of parameters, (b) inference speed in milliseconds per frame, (c) total training time in hours, and (d) time per epoch in hours. The highlighted most accurate model (based on mAP$_{50:95}$) is shown in yellow, and the fastest model (based on FPS) is shown in pink. Overall, we notice the superior performance of the YOLO models, slightly worse performance of the transformer-based architectures, and poorer performance of the EfficientDet and SIMO models. Inference speed correlates positively with model size -- larger models having larger (and slower) inference speeds.}
+    \label{tab:detection:modelresults}
+    \small
+    {\footnotesize
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+    \hline
+    \textbf{Model} & \textbf{Size}$^a \downarrow$ & \textbf{mAP$_{50} \uparrow$} & \textbf{mAP$_{50:95} \uparrow$} & \textbf{Speed$^b \downarrow$} & \textbf{FPS $\uparrow$} & \textbf{Epochs $\downarrow$} & \textbf{TT}$^c \downarrow$ & \textbf{T/E}$^d \downarrow$ \\
+    \hline
+    \multicolumn{9}{|c|}{\textbf{Anchor-Based}} \\
+    \hline
+    YOLOv11-X & 56.9 & 99.5 & 95.9 & 18.8 & 53 & 33 & 4.3 & 0.13 \\
+    YOLOv11-L & 25.3 & 99.5 & 96.4 & 9.9  & 101 & 49 & 0.9 & 0.02 \\
+    YOLOv11-M & 20.1 & 99.5 & 96.1 & 7.6  & 132 & 33 & 0.5 & 0.02 \\
+    YOLOv11-S & 9.4  & 99.5 & 94.6 & 3.3  & 303 & 23 & \textbf{0.2} & \textbf{0.01} \\
+    \rowcolor{aicolor}YOLOv11-N & \textbf{2.6} & 99.5 & 94.5 & \textbf{1.7} & \textbf{588} & 30 & \textbf{0.2} & \textbf{0.01} \\
+    YOLOv10-X & 31.7 & 98.9 & 93.5 & 19.3 & 52 & 19 & 7.8 & 0.41 \\
+    YOLOv10-L & 25.8 & 98.9 & 89.4 & 13.0 & 77 & 15 & 3.5 & 0.23 \\
+    YOLOv10-M & 16.5 & 98.2 & 90.5 & 8.0  & 125 & \textbf{14} & 1.6 & 0.11 \\
+    YOLOv10-B & 20.5 & 98.7 & 92.2 & 10.3 & 97 & \textbf{14} & 2.2 & 0.16 \\
+    YOLOv10-S & 8.1  & 99.3 & 92.7 & 3.9  & 256 & 16 & 1.8 & 0.11 \\
+    YOLOv10-N & 2.7  & 99.1 & 93.5 & 2.2  & 465 & 19 & 1.9 & 0.10 \\
+    RetinaNet & 36.4 & \textbf{99.9} & 88.3 & 5.2  & 192 & 124 & 27.9 & 0.23 \\
+    EfficientDet & 6.6 & 81.5 & 58.7 & 3.5 & 286 & 162 & 3.1 & 0.02 \\
+    \hline
+    \multicolumn{9}{|c|}{\textbf{Anchor-Free}} \\
+    \hline
+    YOLOv12-M & 20.1 & 99.5 & 84.1 & 6.4  & 156 & 30 & 0.5 & 0.02 \\
+    YOLOv12-S & 9.2 & 99.5 & 85.0 & 4.2  & 238 & 30 & 1.5 & 0.05 \\
+    YOLOv12-N & \textbf{2.6}  & 99.4 & 84.7 & 2.1  & 476 & 78 & 1.2 & 0.02 \\
+    \rowcolor{litclubcolor}YOLOv8-X & 68.2 & 99.5 & \textbf{96.6} & 21.7 & 46 & 84 & 18.6 & 0.22 \\
+    YOLOv8-L & 43.6 & 99.5 & 95.2 & 12.8 & 78 & 36 & 1.6 & 0.05 \\
+    YOLOv8-M & 25.9 & 99.5 & 94.5 & 8.0  & 125 & 29 & 1.7 & 0.06 \\
+    YOLOv8-S & 11.1 & 99.5 & 96.0 & 3.4  & 294 & 66 & 1.0 & 0.02 \\
+    YOLOv8-N & 3.0  & 99.5 & 95.0 & 1.8  & 556 & 41 & 0.8 & 0.02 \\
+    DETR & 41.5 & 90.5 & 75.3 & 10.5 & 95 & 200 & 13.9 & 0.07 \\
+    DTX & 42.0 & 94.2 & 85.8 & 10.6 & 94 & 150 & 10.5 & 0.07 \\
+    RT-DETR-M & 42.0 & 95.8 & 87.2 & 10.8 & 93 & 115 & 8.2 & 0.07 \\
+    RT-DETR-S & 31.0 & 94.5 & 85.8 & 6.8 & 147 & 110 & 5.4 & 0.05 \\
+    RT-DETR-N & 20.0 & 92.8 & 83.1 & 4.2 & 238 & 105 & 3.5 & 0.03 \\
+    RF-DETR-M & 33.7 & 96.2 & 88.1 & 4.5 & 221 & 48 & 2.9 & 0.06 \\
+    RF-DETR-S & 32.1 & 94.8 & 84.6 & 3.5 & 284 & 53 & 3.1 & 0.06 \\
+    RF-DETR-N & 30.5 & 93.5 & 82.3 & 2.3 & 431 & 50 & 2.8 & 0.06 \\
+    DINOv3 & 121.0 & 93.5 & 80.1 & 34.5 & 29 & 80 & 22.2 & 0.28 \\
+    \hline
+    \end{tabular}
+    }
+    \newline
+    \scriptsize{$^a$ Parameters in millions. $^b$ Inference speed in milliseconds (ms). $^c$ Training time (in hours). $^d$ Time per epoch (in hours).}
+\end{table}
+\normalsize

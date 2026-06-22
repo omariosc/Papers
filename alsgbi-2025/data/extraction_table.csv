@@ -1,0 +1,16 @@
+Study_ID,First_Author,Year,Country,Design,N_Total,Procedure,PS_N,GS_N,Primary_Outcome,Effect_Size,P_Value,Quality_Score,Key_Finding
+01,West,2025,USA,Retrospective cohort,7059,Appendectomy,4311,2748,Complications,No difference,0.81,7/9,No difference in complications despite different management strategies
+02,Curwen,2024,UK,Systematic review,19993,Cholecystectomy,NR,NR,Complications,Lower with high-volume GS,<0.05,AMSTAR 8/11,High-volume adult surgeons had better outcomes than low-volume pediatric surgeons
+03,Drucker,2020,USA,Survey,248,ECMO cannulation,248,0,Practice patterns,NA,NA,STROBE 18/22,Wide variability in practice patterns among pediatric surgeons
+04,Eakes,2023,USA,Meta-analysis,4799 studies,Appendectomy,NR,NR,Negative appendectomy,RR 1.47 (1.10-1.84),<0.05,AMSTAR 9/11,GS had higher negative appendectomy rates; other outcomes similar
+05,Snyder,2024,USA,Retrospective cohort,93621,Appendectomy,46810,46811,30-day complications,0.7% higher for PS,<0.001,9/9,Minor differences likely due to case complexity
+06,Oh,2021,Korea,Retrospective cohort,3721554,Various,381653,3339901,30-day mortality,Lower for PS in NICU,<0.05,7/9,PS associated with lower mortality in high-risk neonates
+07,Drucker,2020,USA,Survey,248,ECMO,248,0,Practice patterns,NA,NA,STROBE 18/22,No GS comparison available
+08,Rocha,2020,Brazil,Ecological,National,Various,856,39926,U5MR,Inverse correlation,<0.001,NA,Higher PS density associated with lower child mortality
+09,Roldon Golet,2021,Spain,Retrospective cohort,61,Pilonidal sinus,26,35,Recovery time,37.8 vs 107.8 days,<0.001,6/9,PS technique had faster recovery and lower recurrence
+10,Rolle,2021,Germany,Retrospective cohort,25065,Appendectomy,NR,NR,Reintervention,OR 0.44-0.62 for younger ages,<0.05,8/9,PS better for younger children; GS better for adolescents
+11,Utria,2020,USA,Retrospective cohort,2031,Thyroidectomy,1447,584,Complications,No difference,0.38,9/9,Similar outcomes between surgeon types
+12,Bethell,2022,UK,Retrospective cohort,785,Ileoanal pouch,558,227,Pouch failure,No difference,0.55,6/9,Adult colorectal surgeons achieved similar outcomes
+13,Murakami,2023,Japan,Survey,66,Various,66,0,Training requirements,NA,NA,STROBE 16/22,No direct GS comparison
+14,Knotts,2020,USA,Retrospective cohort,173,Various,0,173,Learning curve,Stabilized after 31 cases,<0.05,6/9,General surgeons can achieve proficiency with adequate volume
+15,Snyder,2024,USA,Retrospective cohort,93621,Appendectomy,46810,46811,Complications,0.7% higher for PS,<0.001,9/9,Duplicate of study 05

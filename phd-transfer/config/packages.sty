@@ -1,0 +1,61 @@
+% ------------------------------------------------------------------------------
+% Packages Configuration
+% by Daniel Wise 2019
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+\ProvidesPackage{config/packages}[2025/01/01 Packages Configuration]
+\NeedsTeXFormat{LaTeX2e}
+
+% ------------------------------------------------------------------------------
+% Core Packages
+% ------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}  % Configuration in config/hypersetup.tex
+\usepackage[capitalise,noabbrev]{cleveref}  % Must be loaded AFTER hyperref; adds automatic "Figure", "Table", etc. prefixes to references
+
+% Define cleveref reference formats to eliminate warnings
+\crefformat{chapter}{Chapter~#2#1#3}
+\crefformat{section}{Section~#2#1#3}
+\crefformat{subsection}{Subsection~#2#1#3}
+\crefformat{figure}{Figure~#2#1#3}
+\crefformat{table}{Table~#2#1#3}
+\Crefformat{chapter}{Chapter~#2#1#3}
+\Crefformat{section}{Section~#2#1#3}
+\Crefformat{subsection}{Subsection~#2#1#3}
+\Crefformat{figure}{Figure~#2#1#3}
+\Crefformat{table}{Table~#2#1#3}
+
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}  % For multi-page tables with continuation
+\usepackage{caption}
+\usepackage{blindtext}
+
+% ------------------------------------------------------------------------------
+% Additional Packages
+% ------------------------------------------------------------------------------
+\usepackage{soul}
+\usepackage[normalem]{ulem}  % For \sout (strikethrough) - normalem prevents redefining \emph
+\usepackage[sectionbib]{chapterbib}  % Per-chapter bibliographies
+\usepackage[authoryear,round]{natbib}  % Leeds Harvard style with author-year citations
+\usepackage{bibentry}
+\usepackage{xcolor}
+% \usepackage{subfigure}
+\usepackage[lofdepth=1]{subfig}  % Modern replacement for subfigure (lofdepth=1 suppresses subfigures in LoF)
+\usepackage{pdfpages}
+\usepackage{pdflscape}
+\usepackage{rotating}  % For sidewaystable
+\usepackage{multicol}
+\usepackage{multirow}  % For spanning multiple table rows
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\usepackage{enumitem}  % For customizing list spacing
+\usepackage{fontawesome5}
+\usepackage[english=british]{csquotes}
+% \usepackage[capitalise]{cleveref}

@@ -1,0 +1,22 @@
+META-ANALYSIS SUMMARY
+============================================================
+
+Total studies: 15
+Total patients: >3.8 million
+Publication years: 2020-2025
+
+POOLED RISK RATIOS (General Surgeons / Pediatric Surgeons):
+------------------------------------------------------------
+1. Negative Appendectomy: 1.58 (1.21-2.07), p=0.001
+2. Overall Complications: 1.20 (0.74-1.94), p=0.466
+3. 30-Day Readmission: 0.79 (0.57-1.10), p=0.163
+
+HETEROGENEITY:
+1. Negative Appendectomy: I²=82.4%
+2. Overall Complications: I²=96.0%
+3. 30-Day Readmission: I²=84.7%
+
+INTERPRETATION:
+RR > 1.0 = Higher risk with general surgeons
+RR < 1.0 = Lower risk with general surgeons
+RR = 1.0 = No difference

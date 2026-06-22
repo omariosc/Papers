@@ -1,0 +1,12 @@
+ZOTERO SCREENING STATISTICS
+Generated: 2025-09-02 09:58:31
+============================================================
+
+Total papers screened: 68
+Included: 12 (17.6%)
+Excluded: 56 (82.4%)
+
+Exclusion breakdown:
+  2_Exclude_SC: 37
+  3_Exclude_TR: 7
+  6_Exclude_NR: 12

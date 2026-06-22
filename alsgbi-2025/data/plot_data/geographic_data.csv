@@ -1,0 +1,8 @@
+country,continent,latitude,longitude,study_count,total_patients
+USA,North America,39.8283,-98.5795,8,197001
+UK,Europe,55.3781,-3.436,2,20778
+Germany,Europe,51.1657,10.4515,1,25065
+Spain,Europe,40.4637,-3.7492,1,61
+Korea,Asia,35.9078,127.7669,1,3721554
+Japan,Asia,36.2048,138.2529,1,66
+Brazil,South America,-14.235,-51.9253,1,100000

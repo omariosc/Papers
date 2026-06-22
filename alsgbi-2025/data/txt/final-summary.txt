@@ -1,0 +1,63 @@
+FINAL SCREENING AND PDF COLLECTION SUMMARY
+Generated: 2025-09-02
+============================================================
+
+SCREENING RESULTS:
+==================
+Total papers screened: 149
+- Zotero: 68 papers
+- Google Scholar: 68 papers  
+- Extra: 13 papers
+
+Papers included: 17 (before deduplication)
+Papers after deduplication: 15 unique papers
+
+Inclusion rates by source:
+- Zotero: 12/68 (17.6%)
+- Google Scholar: 2/68 (2.9%) - 1 was duplicate
+- Extra: 3/13 (23.1%)
+
+Overall inclusion rate: 10.2% (15/147 unique papers)
+
+PDF COLLECTION:
+===============
+Total included papers: 15
+PDFs found and copied: 15 (100.0% success rate!)
+
+All PDFs are now in: data/included/
+Named format: [Number]_[FirstAuthor]_[Year]_[ShortTitle].pdf
+
+PAPERS INCLUDED (WITH PDFs):
+=============================
+1. West et al. (2025) - Statewide Analysis of Pediatric Appendicitis Outcomes
+2. Curwen (2024) - Who should perform pediatric laparoscopic cholecystectomies?
+3. L.A. (2023) - Practice Patterns in Operative Management of Pediatric Trauma
+4. Eakes et al. (2023) - Difference in Postoperative Outcomes (Meta-analysis)
+5. Snyder et al. (2023) - Effect of Physician Specialty Training on Appendectomy
+6. Oh et al. (2021) - Analysis of Pediatric Surgery Using National Healthcare Data
+7. Drucker et al. (2020) - Practice patterns in imaging guidance for ECMO
+8. Rocha et al. (2020) - Towards defining the surgical workforce for children
+9. Roldon Golet et al. (2021) - Pilonidal sinus in adolescence
+10. Rolle et al. (2021) - Rates of Complications After Appendectomy
+11. Utria et al. (2020) - Practice Patterns and Outcomes of Pediatric Thyroid Surgery
+12. Bethell et al. (2022) - Temporal trends in ileoanal pouch surgery
+13. Purcell et al. (2023) - Cholecystectomies performed in children
+14. Purcell et al. (2022) - Impact of General Surgeons on Pediatric Surgical Practice
+15. Snyder et al. (2024) - Effect of physician specialty training (NSQIP-P)
+
+NEXT STEPS:
+===========
+1. Full-text screening of all 15 papers
+2. Data extraction using standardized form
+3. Quality assessment (ROBINS-I or Newcastle-Ottawa Scale)
+4. Synthesis (narrative or meta-analysis if appropriate)
+5. Prepare poster for ALSGBI 2025
+
+KEY FILES:
+==========
+- data/ris/all_included.ris - All included papers (15 unique)
+- data/included/*.pdf - All PDFs for included papers
+- data/txt/merge_report.txt - Detailed exclusion breakdown
+- data/txt/pdf_collection_report.txt - PDF collection details
+
+============================================================

@@ -1,0 +1,14 @@
+{
+  "total": 13,
+  "included": 3,
+  "excluded": 10,
+  "inclusion_rate": 23.076923076923077,
+  "exclusion_rate": 76.92307692307693,
+  "tags": {
+    "1_Include_FT": 3,
+    "6_Exclude_NR": 4,
+    "8_Exclude_Date": 6
+  },
+  "pdf_used": 0,
+  "pdf_rate": 0.0
+}

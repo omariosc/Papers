@@ -1,0 +1,4 @@
+outcome,studies,patients,rr,ci_lower,ci_upper,p_value,i_squared,heterogeneity_p
+Negative Appendectomy,4,61059,1.58,1.21,2.07,<0.001,82.4,<0.001
+Overall Complications,5,147846,1.2,0.74,1.94,0.466,96.0,<0.001
+30-Day Readmission,4,134109,0.79,0.57,1.1,0.163,84.7,<0.001

@@ -1,0 +1,93 @@
+% Tracking Technology Comparison for Surgical Motion Analysis
+% \subsection{Kinematic Motion Analysis}
+% \label{ch:literature-review:training-assessment:kinematics}
+
+% Quantitative motion analysis has long been recognised as a means to objectively evaluate surgical skill. The premise is that expert surgeons move their instruments more efficiently and smoothly than novices. By measuring motion kinematics, such as path lengths, velocities, accelerations, and smoothness, metrics that correlate with skill level can be derived. 
+
+% \begin{landscape}
+% \footnotesize
+% \begin{longtable}{p{2.5cm}p{2.5cm}p{1.5cm}p{1.5cm}p{1.2cm}p{2cm}p{2cm}p{1.5cm}}
+% \caption{\textbf{Tracking Technology Comparison for Surgical Motion Analysis.} Comparison of sensor technologies used to capture kinematic data for surgical skill assessment, evaluated for accuracy, cost, and LMIC feasibility.}
+% \label{tab:tracking-technology}\\
+% \toprule
+% \textbf{Technology} & \textbf{Examples} & \textbf{Accuracy} & \textbf{Cost (USD)} & \textbf{Freq (Hz)} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{LMIC Feasibility} \\
+% \midrule
+% \endfirsthead
+%
+% \multicolumn{8}{c}{\textit{\small (Table \ref{tab:tracking-technology} continued from previous page)}}\\[0.5ex]
+% \toprule
+% \textbf{Technology} & \textbf{Examples} & \textbf{Accuracy} & \textbf{Cost (USD)} & \textbf{Freq (Hz)} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{LMIC Feasibility} \\
+% \midrule
+% \endhead
+%
+% \midrule
+% \multicolumn{8}{r}{\textit{\small (Continued on next page)}}\\
+% \endfoot
+%
+% \bottomrule
+% \endlastfoot
+%
+% \textbf{Electromagnetic (EM)} & NDI Aurora, Polhemus & Sub-mm to 1.5--8.5mm (OR with metal) & \$15--50K & 40--100 & Sub-mm precision in controlled environments, wireless sensors & Metal interference in OR, field generator required, expensive & Low \\
+%
+% \textbf{Optical (Infrared)} & Vicon, OptiTrack, NDI Polaris & 0.1--0.5mm & \$30--150K+ & 100--200+ & Gold standard accuracy, high frequency & Very expensive, requires line-of-sight, camera setup, markers & Very Low \\
+%
+% \textbf{Robotic Kinematics} & da Vinci API, dVRK & $<$1mm & \$1--2M (system) & 50--100 & Perfect kinematic ground truth, no additional hardware & Requires \$1--2M robotic system, not generalizable to laparoscopy & Very Low \\
+%
+% \textbf{Inertial (IMU)} & Accelerometers, gyroscopes, MPU-6050, BNO055 & Angular: 1--5°, Position: drift accumulation & \$100--5K & 50--200 & Low-cost, wireless, portable, no infrastructure & Position drift over time, requires sensor fusion, periodic recalibration & Excellent \\
+%
+% \textbf{Smartphone / Webcam} & Standard cameras + CV algorithms & 5--15mm (calibrated) & \$0--300 & 30--60 & Leverages existing devices, no additional hardware, accessible & Lower accuracy than dedicated sensors, occlusion issues, lighting sensitive & Excellent \\
+%
+% \textbf{Mechanical Encoders} & MIST-VR, haptic devices & Sub-mm (joint angles) & \$5--50K & 100--1000 & Very high precision for angles, direct measurement & Encumbers user, restricts natural motion, device-specific & Low \\
+%
+% \textbf{Vision-based (Markerless)} & Deep learning tool tip detection & 5--20mm & \$0 (software only, needs camera) & 25--60 & No markers needed, uses existing surgical video, scales easily & Lower accuracy than marker-based, occlusion challenges, computational cost & High \\
+%
+% \textbf{Depth Sensors} & Microsoft Kinect, Intel RealSense, structured light & 1--5mm (depth), 5--15mm (3D position) & \$100--500 & 30--60 & Direct 3D without markers, affordable & Limited range (0.5--4m), lower precision than optical, occlusion & Moderate \\
+%
+% \textbf{Force/Torque Sensors} & ATI Nano17, instrumented tools & Force: $<$0.01N, Torque: $<$0.001Nm & \$2--15K per sensor & 1000+ & Captures haptic dimension, very high frequency & Expensive, requires instrumented tools, not widely available & Very Low \\
+%
+% \end{longtable}
+% \end{landscape}
+%
+% \begin{landscape}
+% \footnotesize
+% \begin{longtable}{p{2.5cm}p{2.5cm}p{3cm}p{3.5cm}}
+% \caption{\textbf{Tracking Technology Implementation Considerations.} Additional details on setup requirements, robustness, and representative studies for each tracking modality.}
+% \label{tab:tracking-technology-details}\\
+% \toprule
+% \textbf{Technology} & \textbf{Setup Complexity} & \textbf{Robustness / Environmental Factors} & \textbf{Key Studies \& Applications} \\
+% \midrule
+% \endfirsthead
+%
+% \multicolumn{4}{c}{\textit{\small (Table \ref{tab:tracking-technology-details} continued from previous page)}}\\[0.5ex]
+% \toprule
+% \textbf{Technology} & \textbf{Setup Complexity} & \textbf{Robustness / Environmental Factors} & \textbf{Key Studies \& Applications} \\
+% \midrule
+% \endhead
+%
+% \midrule
+% \multicolumn{4}{r}{\textit{\small (Continued on next page)}}\\
+% \endfoot
+%
+% \bottomrule
+% \endlastfoot
+%
+% \textbf{Electromagnetic} & Moderate (field generator placement, sensor calibration) & Degraded by metal instruments, ferromagnetic materials in OR, electrical interference & ICSAD studies (Datta 2002), epidural placement (Hayter 2009), surgical motion analysis research \\
+%
+% \textbf{Optical (Infrared)} & High (multi-camera calibration, marker placement, workspace volume) & Requires unobstructed line-of-sight, marker occlusion issues, lighting conditions & Gait analysis, rehabilitation research, high-fidelity surgical research (gold standard) \\
+%
+% \textbf{Robotic Kinematics} & Low (built into system) & Very robust (no external factors), perfect ground truth & JIGSAWS dataset, da Vinci surgical skill studies, teleoperation research \\
+%
+% \textbf{Inertial (IMU)} & Low (attach sensors, wireless pairing) & Orientation robust, position drift accumulates requiring periodic reset & Emerging in surgical training, low-cost alternatives to EM/optical \\
+%
+% \textbf{Smartphone / Webcam} & Very Low (mount camera, calibrate intrinsics) & Lighting dependent, occlusion challenges, resolution limited & Touch Surgery RCT (89.7\% vs 63.4\%, p$<$0.001), smartphone cognitive simulators \\
+%
+% \textbf{Mechanical Encoders} & Moderate (device setup, workspace configuration) & Very robust measurement, but physical encumbrance affects natural motion & MIST-VR simulator, early haptic simulators, research prototypes \\
+%
+% \textbf{Vision-based (Markerless)} & Low (camera only, software processing) & Occlusion major challenge, smoke/bleeding degrades, computational requirements & Deep learning tool detection (YOLOv5/v8), EndoVis datasets, modern surgical CV \\
+%
+% \textbf{Depth Sensors} & Low (mount sensor, calibrate depth) & Range limited (0.5--4m), transparent/reflective surfaces problematic, sunlight interference & Rehabilitation, gesture recognition, some surgical simulators \\
+%
+% \textbf{Force/Torque Sensors} & High (instrument modification, calibration, data acquisition) & Requires frequent calibration, sensor drift, temperature sensitive & Minimally invasive surgery research, haptic feedback studies, tissue handling assessment \\
+%
+% \end{longtable}
+% \end{landscape}

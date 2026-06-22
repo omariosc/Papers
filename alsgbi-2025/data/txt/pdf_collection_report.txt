@@ -1,0 +1,8 @@
+PDF COLLECTION REPORT
+============================================================
+
+Total included papers: 15
+PDFs found and copied: 15
+PDFs missing: 0
+Success rate: 100.0%
+

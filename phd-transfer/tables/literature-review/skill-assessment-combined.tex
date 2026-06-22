@@ -1,0 +1,100 @@
+% Combined Skill Assessment Tables: ML + DL + Critical Analysis
+% Feature-based ML, deep learning architectures, and synthesis
+
+\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\caption{\textbf{Machine Learning and Deep Learning for Surgical Skill Assessment: Comprehensive Comparison.} Evaluation of classical ML and deep neural architectures, comparing key advantages and limitations.}
+\label{tab:skill-assessment-ml-dl-combined}\\
+\toprule
+\textbf{Method} & \textbf{Key Advantage} & \textbf{Critical Limitation} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\textit{\small (Table \ref{tab:skill-assessment-ml-dl-combined} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Method} & \textbf{Key Advantage} & \textbf{Critical Limitation} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{3}{l}{\textbf{Feature-Based Classical ML (Kinematic Features)}} \\
+\midrule
+
+\textbf{SVM (RBF)} & CPU-only; instant inference (<1ms); interpretable kernel weights; requires only 50+ samples & Requires engineered features; plateaus at 90\% accuracy \\
+
+\textbf{PCA + Random Forest} & Optimal accuracy-efficiency: 90--96\% accuracy with feature importance (path length 0.35, smoothness 0.28); very fast training (<1 min) and inference (<1ms); small memory footprint (<10MB) & Requires kinematic sensors (\$50--5K); feature engineering expertise needed \\
+
+\textbf{XGBoost} & Robust to missing data; handles non-linear interactions well & Slower training than Random Forest; less interpretable than linear models \\
+
+\midrule
+\multicolumn{3}{l}{\textbf{Deep Learning Architectures (Video/Kinematic)}} \\
+\midrule
+
+\textbf{CNN-LSTM} & Highest accuracy on JIGSAWS (98.4\% suturing, 94.7\% knot-tying); captures both spatial and temporal features & GPU required for training; CPU inference too slow (2--5 FPS); requires 1000+ samples; large memory (~500MB); black box \\
+
+\textbf{ResNet-LSTM} & Residual connections prevent vanishing gradients; proven architecture with good accuracy (92.5\% suturing) & Lower accuracy than CNN-LSTM; still heavy (25.6M parameters, ~400MB) \\
+
+\textbf{TCN (Temporal Convolutional Network)} & Parallelizable training (faster than LSTM); flexible receptive field; decent accuracy (83--89\%) & Lower peak accuracy than CNN-LSTM; requires careful dilation tuning \\
+
+\textbf{Transformer} & Highest knot-tying accuracy (97.5\%); global attention for long-range dependencies & Very slow (15--25 FPS GPU only); high memory (800MB); requires large datasets (1000+); long training (6--10 hours) \\
+
+\textbf{EfficientNet-B0} & Best for LMIC: small (5.3M params, 20MB), fast training (2--3 hr), CPU-deployable (10--15 FPS); good accuracy (85--90\%); requires only 500+ samples & Moderate accuracy (not 98\%); less temporal modeling capability \\
+
+\textbf{DenseNet-121} & Dense connections for feature reuse; competitive on benchmarks (93\% on Cholec80) & Catastrophic generalisation failure: 93\% within-dataset → 69\% multi-site → 27\% cross-procedure (66\% absolute drop) \\
+
+\midrule
+\multicolumn{3}{l}{\textbf{Sub-Skill \& Interpretable Methods}} \\
+\midrule
+
+\textbf{OPI-based (Objective Performance Indicators)} & Actionable feedback (``reduce movements 40\%''); very high interpretability; fast (<1ms inference); requires only 50--100 samples; accuracy 80--95\% & Requires domain expertise to select relevant metrics; may miss subtle patterns that deep learning captures \\
+
+\textbf{Gesture Recognition} & Task decomposition (grasp, transfer, cut); temporal structure understanding; interpretable breakdown of sub-skills; 85--95\% gesture identification accuracy & Requires gesture annotation (labor-intensive); limited to predefined known gestures \\
+
+\textbf{CAM/Attention (Class Activation Maps)} & Visual explainability: highlights critical moments in video; builds trust (70--80\% human alignment); works with pre-trained models; negligible overhead & Post-hoc explanation (not inherently interpretable); alignment with human judgment imperfect \\
+
+\end{longtable}
+
+\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\caption{\textbf{Critical Analysis for Skill Assessment AI Systems.} Synthesis of key limitations and their implications for LMIC deployment.}
+\label{tab:skill-assessment-paradox}\\
+\toprule
+\textbf{Limitation} & \textbf{Evidence \& Quantification} & \textbf{Implications \& Practical Resolution} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\textit{\small (Table \ref{tab:skill-assessment-paradox} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Limitation} & \textbf{Evidence \& Quantification} & \textbf{Implications \& Practical Resolution} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\textbf{Highest Accuracy = Lowest Deployability} & CNN-LSTM: \textbf{98.4\% accuracy} (suturing) BUT 5--8 hr GPU training, 2--5 FPS CPU inference, 1000+ samples, 500MB memory, black box vs EfficientNet-B0: 85--90\% accuracy BUT 2--3 hr training, \textbf{10--15 FPS CPU}, 500 samples, 20MB, deployable. \textbf{8--13\% accuracy sacrifice for 3--5× speed, 25× smaller, CPU-capable} & \textbf{For LMICs:} 98\% at 2--5 FPS unusable (feedback delayed, requires GPU) vs 85--90\% at 10--15 FPS practical (real-time, CPU). \textbf{Resolution:} Prioritize deployability; 85--90\% sufficient for skill discrimination (matches OSATS ICC 0.80) \\
+
+\textbf{Feature ML Matches Deep Learning Efficiency} & PCA+RF: \textbf{90--96\% accuracy} (<1 min training, <1ms inference, 100 samples, <10MB) rivals CNN-LSTM 98\% (5--8 hr GPU, 2--5 FPS CPU, 1000 samples, 500MB). \textbf{Only 2--8\% accuracy difference but 300× faster training, 2000× faster inference, 10× fewer samples, 50× smaller} & \textbf{Fundamental question:} Why use deep learning if feature ML achieves 90--96\%? \textbf{Answer:} DL generalizes across tasks without feature re-engineering; feature ML requires kinematic sensors + domain expertise per new task. \textbf{For LMICs with sensors:} PCA+RF optimal. \textbf{For vision-only:} EfficientNet-B0 necessary \\
+
+\textbf{Catastrophic Domain Shift} & DenseNet-121: 93\% mAP (Cholec80 within-dataset) → 69\% (multi-site, same procedure) → \textbf{27\% (cross-procedure)}. \textbf{66\% absolute performance drop} (72\% relative degradation) & \textbf{Existential challenge:} All public datasets from HICs (France, Germany, US); ZERO LMIC data. Models trained on HIC data fundamentally unreliable for LMICs. \textbf{Critical gap:} Need LMIC validation datasets. \textbf{Stopgap:} Transfer learning + fine-tune on 50--100 local samples (shown to recover 10--20\% lost accuracy) \\
+
+\textbf{Black Box Accuracy vs Interpretable Trust} & CNN-LSTM 98.4\% accuracy but black box (``you scored 72\%''—why? unknown) vs OPI-based 80--95\% with transparency (``path length 1.8× expert [weight 0.35], smoothness 0.6 [weight 0.28]—total score 72\%'') & \textbf{Clinical acceptance barrier:} Surgeons distrust unexplained scores. Studies show interpretable 85\% > black-box 95\% for adoption. \textbf{For LMICs:} Interpretability critical for trust where AI unfamiliar. \textbf{Resolution:} OPI-based for kinematic data; CAM/attention for video; avoid pure black-box deployment \\
+
+\textbf{Data Hunger vs Data Scarcity} & Deep learning requires 1000+ annotated samples (CNN-LSTM, Transformer) but surgical skill datasets tiny: JIGSAWS 39 subjects × 3 tasks = 117 procedures total. LMICs have near-zero annotated local data & \textbf{Chicken-egg problem:} DL needs large datasets but surgical data scarce + expensive to annotate (expert time). \textbf{Solutions:} (1) Transfer learning from large HIC datasets + fine-tune on small LMIC data (50--100 samples); (2) Semi-supervised (leverage unlabeled videos); (3) Feature ML requires only 50--100 samples; (4) Self-supervised pre-training \\
+
+\textbf{Benchmark Performance vs Real-World Failure} & JIGSAWS: 98.4\% accuracy (CNN-LSTM, controlled robotic suturing) BUT real surgical videos: 70--80\% accuracy same architecture. \textbf{18--28\% performance drop} in real-world & \textbf{Lab-to-clinic gap:} Benchmarks (da Vinci kinematics, fixed camera, clean background, 3 tasks) ≠ reality (varied equipment, occlusion, smoke, diverse procedures). \textbf{Implication:} Benchmark results overoptimistic; require real-world validation before clinical deployment \\
+
+\textbf{Temporal Models Underperform on Real Data} & LSTM/TCN/Transformer designed for temporal sequences BUT on surgical videos often underperform frame-based CNN. Example: ResNet-50 (single frame) 85\% vs ResNet-LSTM (temporal) 87\%—only 2\% gain for 3× complexity & \textbf{Surprising finding:} Surgical skill often discriminable from single frames (tool position, posture) without temporal context. \textbf{Hypothesis:} Skill manifests in instantaneous states, not just dynamics. \textbf{Implication:} Simple frame-based models may suffice; temporal complexity not always justified \\
+
+\end{longtable}
+\normalsize

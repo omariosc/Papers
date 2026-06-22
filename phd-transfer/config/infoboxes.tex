@@ -1,0 +1,44 @@
+% ------------------------------------------------------------------------------
+% Information Boxes Configuration
+% ------------------------------------------------------------------------------
+% This file defines custom colored information boxes for different hierarchical levels
+% Usage:
+%   \chapterinfo{text}  - Light yellow box for chapter-level descriptions
+%   \sectioninfo{text}  - Light green box for section-level descriptions
+%   \otherinfo{text}    - Light blue box for general information
+%   \questionbox{text}  - Light red box for questions/prompts
+
+% Chapter-level information box (light yellow)
+\newcommand{\chapterinfo}[1]{%
+  \vspace{6pt}
+  \noindent\colorbox{yellow!20}{\parbox{\dimexpr\textwidth-2\fboxsep}{#1}}
+  \vspace{6pt}
+}
+
+% Section-level information box (light green)
+\newcommand{\sectioninfo}[1]{%
+  \vspace{6pt}
+  \noindent\colorbox{green!20}{\parbox{\dimexpr\textwidth-2\fboxsep}{#1}}
+  \vspace{6pt}
+}
+
+% General information box (light blue)
+\newcommand{\otherinfo}[1]{%
+  \vspace{6pt}
+  \noindent\colorbox{blue!10}{\parbox{\dimexpr\textwidth-2\fboxsep}{#1}}
+  \vspace{6pt}
+}
+
+% Question/prompt box (light red)
+\newcommand{\questionbox}[1]{%
+  \begin{tcolorbox}[colback=red!10, colframe=red!30, arc=3mm, boxrule=0.5pt]
+  \setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=2pt}
+  \setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=2pt}
+  #1
+  \end{tcolorbox}
+}
+
+% Inline reference box (light red rounded)
+\newcommand{\inlinereference}[1]{%
+  \tcbox[on line, colback=red!10, colframe=red!30, arc=2mm, boxrule=0.5pt, boxsep=2pt, left=2pt, right=2pt, top=1pt, bottom=1pt]{#1}%
+}

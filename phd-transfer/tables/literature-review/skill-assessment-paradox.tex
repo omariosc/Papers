@@ -1,0 +1,33 @@
+% Skill Assessment Paradox Table: Black Box Accuracy vs Interpretable Trust
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Accuracy with Black Box vs Interpretable Trust.} Comparison of deep learning and interpretable approaches for surgical skill assessment, highlighting the trade-off between technical accuracy and clinical acceptance in LMIC contexts.}
+\label{tab:skill-assessment-paradox}
+\small
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Characteristic} & \textbf{Deep Learning (Black Box)} & \textbf{OPI-Based (Interpretable)} \\
+\midrule
+\textbf{Accuracy} & High (85-95\% on benchmark datasets) & Moderate (75-85\% with selected features) \\
+\midrule
+\textbf{Explainability} & None (``You scored 72\%''—why? unknown) & Full transparency (``Path length exceeds expert benchmark by 35\%, smoothness below target—reduce excessive movements'') \\
+\midrule
+\textbf{Feedback Quality} & Generic numerical score with no actionable guidance & Specific, actionable feedback identifying exact areas for improvement \\
+\midrule
+\textbf{Clinical Trust} & Low—surgeons distrust unexplained scores & High—interpretable reasoning builds confidence \\
+\midrule
+\textbf{LMIC Acceptance} & Barrier—AI unfamiliar, lack of explanation prevents adoption & Facilitator—transparency enables trust establishment \\
+\midrule
+\textbf{Training Data} & Large datasets required (1000s of samples) & Modest datasets sufficient (100s of samples) \\
+\midrule
+\textbf{Computational Requirements} & High—GPU training, significant inference cost & Low—CPU training and inference on standard hardware \\
+\midrule
+\textbf{Hardware Needs} & Video cameras (accessible) & Motion tracking sensors (electromagnetic/optical systems \$10k-50k) \\
+\midrule
+\textbf{Deployment Feasibility (LMIC)} & Moderate—video accessible but computation expensive & High if sensors available—low computation, interpretable \\
+\midrule
+\textbf{Generalisation} & Poor—models fail on external data (93\% → 27\% cross-domain) & Better—kinematic features more robust across contexts \\
+\bottomrule
+\end{tabular}
+\end{table}

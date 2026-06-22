@@ -1,0 +1,907 @@
+{
+  "1": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 1:\u000bIntroduction to AI\u000bTuesday 28th January 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "About Me",
+      "content": [
+        "Graduated with a BSc in Computer Science with Artificial Intelligence\nCompleted an integrated MSc in Artificial Intelligence for Medical Diagnosis and Care\nCurrently studying a PhD in AI for Healthcare, using AI to train laparoscopic surgeons, specifically in low-and-middle-income countries\nPresident of the AI Society\nPostgraduate Teaching Assistant\nPostgraduate Representative for the School of Computer Science\nFormer School and Course Representative for the School of Computer Science\nEducation Outreach Fellow for the Faculty of Engineering and Physical Sciences"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "Learning Objectives",
+      "content": [
+        "By the end of this lesson, you will learn:\nWhat is AI and how does it work?\nWhat is machine learning?\nHow can we train an AI model?\nWhat are the ethical considerations of AI?\nHow can we use AI to solve everyday challenges?"
+      ]
+    },
+    {
+      "slide_number": 4,
+      "title": "Starter Activity: AI in Everyday Life",
+      "content": []
+    },
+    {
+      "slide_number": 5,
+      "title": "Starter Activity: AI in Everyday Life",
+      "content": [
+        "Pair up in 2s or 3s and complete the following:\nList up to 10 other daily tools that you think use AI.\nFor each one, think about what data would be required and what are their pros and cons?\n\nWill AI replace humans?\nIs it okay to use AI to do your homework for you?"
+      ]
+    },
+    {
+      "slide_number": 6,
+      "title": "How does AI work?",
+      "content": []
+    },
+    {
+      "slide_number": 7,
+      "title": "How does AI work?",
+      "content": [
+        "AI-Upscaling"
+      ]
+    },
+    {
+      "slide_number": 8,
+      "title": "",
+      "content": []
+    },
+    {
+      "slide_number": 9,
+      "title": "Basics of Machine Learning",
+      "content": [
+        "Machine learning: algorithms which learn patterns in data to make predictions\nAI will use large amounts of data (e.g. images, text, audio, etc.).\nHumans will label some of this data with what we want our models to predict.\nAI models try to learn* the underlying patterns of similar data (e.g. the distinct characteristics of digits which let us differentiate between numbers 1, 2, 3, 4, etc.).\nWhen we give AI a new piece of data, it uses the patterns it learnt from the initial data (we call this training data) and guesses which option has the highest probability."
+      ]
+    },
+    {
+      "slide_number": 10,
+      "title": "Basics of Machine Learning",
+      "content": []
+    },
+    {
+      "slide_number": 11,
+      "title": "Hands-on Activity: Training an AI Model",
+      "content": [
+        "https://teachablemachine.withgoogle.com/"
+      ]
+    },
+    {
+      "slide_number": 12,
+      "title": "Hands-on Activity: Training an AI Model",
+      "content": []
+    },
+    {
+      "slide_number": 13,
+      "title": "Hands-on Activity: Training an AI Model",
+      "content": [
+        "“dog1.jpg”, “cat5.jpg”, etc.",
+        "“dog4.jpg”, “cat8.jpg”, etc."
+      ]
+    },
+    {
+      "slide_number": 14,
+      "title": "Ethical Considerations in AI",
+      "content": []
+    },
+    {
+      "slide_number": 15,
+      "title": "Ethical Considerations in AI",
+      "content": []
+    },
+    {
+      "slide_number": 16,
+      "title": "Ethical Considerations in AI",
+      "content": [
+        "AI has many ethical implications. \n1. potential job displacement\n2. bias and discrimination\n3. privacy concerns\n4. black-box nature\n\n5. trust\n6. over-reliance\n7. responsibility\n8. warfare"
+      ]
+    },
+    {
+      "slide_number": 17,
+      "title": "Group Brainstorm – Using AI for Everyday Challenges",
+      "content": [
+        "Get into groups of 4/5/6.\nBrainstorm how AI could solve problems in your own school or community in local challenges (e.g. waste management, education). \nEach group should create a simple proposal or sketch for their AI solution and share it with the class."
+      ]
+    },
+    {
+      "slide_number": 18,
+      "title": "Plenary",
+      "content": [
+        "Could you answer the following now?\nWhat is AI and how does it work?\nWhat is machine learning?\nHow can we train an AI model?\nWhat are the ethical considerations of AI?\nHow can we use AI to solve everyday challenges?",
+        "Key Words:\nArtificial Intelligence\nMachine Learning\nAI Ethics\n\nAI Models\nBlack-box\nTraining & Test Sets/Data"
+      ]
+    },
+    {
+      "slide_number": 19,
+      "title": "Feedback",
+      "content": [
+        "Contact",
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "Feedback Form",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ],
+  "2": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 2:\u000bBuilding an ML Pipeline\u000bTuesday 3rd February 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "Learning Objectives",
+      "content": [
+        "By the end of this lesson, you will learn:\nWhat is data and its different types?\nWhat is data pre-processing and how can we perform it?\nWhat are the different types of machine learning (ML) models?\nHow can we use prompt engineering to help us write code?\nWhat is an ML pipeline, and how can we use it to build AI?"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "Recap of Machine Learning",
+      "content": [
+        "Machine learning: algorithms which learn patterns in data to make predictions"
+      ]
+    },
+    {
+      "slide_number": 4,
+      "title": "Recap of Machine Learning",
+      "content": []
+    },
+    {
+      "slide_number": 5,
+      "title": "Most Important Principle of ML",
+      "content": []
+    },
+    {
+      "slide_number": 6,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 7,
+      "title": "Types of Data",
+      "content": [
+        "x",
+        "y",
+        "y = 2x",
+        "5",
+        "?",
+        "10"
+      ]
+    },
+    {
+      "slide_number": 8,
+      "title": "Types of Data",
+      "content": [
+        "#AEC088\n\n\n \n(174, 192, 136)"
+      ]
+    },
+    {
+      "slide_number": 9,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 10,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 11,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 12,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 13,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 14,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 15,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 16,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 17,
+      "title": "Types of Data",
+      "content": []
+    },
+    {
+      "slide_number": 18,
+      "title": "Data Preprocessing",
+      "content": [
+        "Fixing problems with our data to make it more suitable for our algorithms"
+      ]
+    },
+    {
+      "slide_number": 19,
+      "title": "Missing Data",
+      "content": [
+        "Understand the reason why you have missing data\nRemove values or impute them"
+      ]
+    },
+    {
+      "slide_number": 20,
+      "title": "Noisy Data",
+      "content": [
+        "Smooth out the data to reduce noise"
+      ]
+    },
+    {
+      "slide_number": 21,
+      "title": "Extreme Values",
+      "content": [
+        "Normalisation (transform data to a similar scale – between 0 and 1)\nStandardisation (rescaling so the mean is 0 and variance is 1)"
+      ]
+    },
+    {
+      "slide_number": 22,
+      "title": "Too Large",
+      "content": [
+        "Dimensionality reduction",
+        "10x10x10\n1000 positions",
+        "10x10\n100 positions",
+        "10\n10 positions"
+      ]
+    },
+    {
+      "slide_number": 23,
+      "title": "Categorical Data",
+      "content": []
+    },
+    {
+      "slide_number": 24,
+      "title": "Categorical Data",
+      "content": []
+    },
+    {
+      "slide_number": 25,
+      "title": "Types of ML Models",
+      "content": []
+    },
+    {
+      "slide_number": 26,
+      "title": "Types of ML Models",
+      "content": []
+    },
+    {
+      "slide_number": 27,
+      "title": "Types of ML Models",
+      "content": []
+    },
+    {
+      "slide_number": 28,
+      "title": "Types of ML Models",
+      "content": []
+    },
+    {
+      "slide_number": 29,
+      "title": "Types of ML Models",
+      "content": []
+    },
+    {
+      "slide_number": 30,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 31,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 32,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 33,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 34,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 35,
+      "title": "Supervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 36,
+      "title": "Unsupervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 37,
+      "title": "Unsupervised Learning",
+      "content": []
+    },
+    {
+      "slide_number": 38,
+      "title": "Reinforcement Learning",
+      "content": []
+    },
+    {
+      "slide_number": 39,
+      "title": "Reinforcement Learning",
+      "content": []
+    },
+    {
+      "slide_number": 40,
+      "title": "Prompt Engineering",
+      "content": [
+        "Learning how to code can take time…\nPick a suitable Large Language Model (LLM) (e.g. Gemini is integrated in Google Colab)\nGive detailed step-by-step instructions (e.g. Explain to me like I’m a 5 year old… Use comments throughout to explain your thought-process… Be specific etc.)\nTry to understand the purpose of each line of code, even if you don’t understand the syntax\nNOT A REPLACEMENT FOR NOT LEARNING HOW TO CODE"
+      ]
+    },
+    {
+      "slide_number": 41,
+      "title": "Let’s Build an ML Pipeline",
+      "content": [
+        "Make sure you understand what problem you are trying to solve\nMake your data as good as possible\nConfirm what kind of predictions you are trying to make\nChoose a suitable model to help you make those predictions\nTest on more data and update model"
+      ]
+    },
+    {
+      "slide_number": 42,
+      "title": "Let’s Build an ML Pipeline",
+      "content": []
+    },
+    {
+      "slide_number": 43,
+      "title": "Let’s Build an ML Pipeline",
+      "content": []
+    },
+    {
+      "slide_number": 44,
+      "title": "Let’s Build an ML Pipeline",
+      "content": [
+        "Repository: https://github.com/omariosc/aisoc-workshops \nGoogle Colab: https://colab.research.google.com/\nUpload the notebook.ipynb file from the Workshop 2 folder"
+      ]
+    },
+    {
+      "slide_number": 45,
+      "title": "Feedback",
+      "content": [
+        "Contact",
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "Feedback Form",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ],
+  "3": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 3:\u000bNeural Networks\u000bTuesday 11th February 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "Learning Objectives",
+      "content": [
+        "By the end of this lesson, you will learn:\nWhat is a neural network?\nWhat are weights and bias’?\nWhat is an activation function?\nWhat is forward propagation?\nWhat is backward propagation?\nWhat is gradient descent?\nHow can you build a simple neural network?"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "The Human Brain",
+      "content": []
+    },
+    {
+      "slide_number": 4,
+      "title": "Biological Neurons",
+      "content": [
+        "86 billion neurons\nTrillions of connections (synapses)\nA developing foetus creates 250,000 neurons per minute\nEach neuron is connected to roughly 1000 other neurons"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "title": "Biological Neurons",
+      "content": []
+    },
+    {
+      "slide_number": 6,
+      "title": "Perceptron",
+      "content": [
+        "The most basic neural network"
+      ]
+    },
+    {
+      "slide_number": 7,
+      "title": "Forward Propagation",
+      "content": []
+    },
+    {
+      "slide_number": 8,
+      "title": "Multilayer Perceptron",
+      "content": [
+        "Combining multiple perceptrons together"
+      ]
+    },
+    {
+      "slide_number": 9,
+      "title": "Activation Functions",
+      "content": []
+    },
+    {
+      "slide_number": 10,
+      "title": "Neural Networks",
+      "content": []
+    },
+    {
+      "slide_number": 11,
+      "title": "Multiple Output Neurons",
+      "content": []
+    },
+    {
+      "slide_number": 12,
+      "title": "Backward Propagation",
+      "content": []
+    },
+    {
+      "slide_number": 13,
+      "title": "Backward Propagation",
+      "content": []
+    },
+    {
+      "slide_number": 14,
+      "title": "Gradient Descent",
+      "content": []
+    },
+    {
+      "slide_number": 15,
+      "title": "Visualising Gradient Descent",
+      "content": []
+    },
+    {
+      "slide_number": 16,
+      "title": "Types of Gradient Descent",
+      "content": [
+        "All inputs in training batch",
+        "Every input",
+        "Sample of inputs\nfrom training batch"
+      ]
+    },
+    {
+      "slide_number": 17,
+      "title": "Local vs Global Minimums",
+      "content": []
+    },
+    {
+      "slide_number": 18,
+      "title": "Learning Rate",
+      "content": []
+    },
+    {
+      "slide_number": 19,
+      "title": "Loss Functions",
+      "content": []
+    },
+    {
+      "slide_number": 20,
+      "title": "Building a Neural Network",
+      "content": []
+    },
+    {
+      "slide_number": 21,
+      "title": "Building a Neural Network",
+      "content": [
+        "Repository: https://github.com/omariosc/aisoc-workshops \nGoogle Colab: https://colab.research.google.com/\nUpload the notebook.ipynb file from the Workshop 3 folder"
+      ]
+    },
+    {
+      "slide_number": 22,
+      "title": "Problems?",
+      "content": []
+    },
+    {
+      "slide_number": 23,
+      "title": "Problems?",
+      "content": []
+    },
+    {
+      "slide_number": 24,
+      "title": "Problems?",
+      "content": []
+    },
+    {
+      "slide_number": 25,
+      "title": "Images",
+      "content": [
+        "#AEC088\n\n\n \n(174, 192, 136)"
+      ]
+    },
+    {
+      "slide_number": 26,
+      "title": "Convolutional Neural Networks",
+      "content": []
+    },
+    {
+      "slide_number": 27,
+      "title": "Simulating the Brain?",
+      "content": [
+        "Human brain generates about 23 watts of power (enough to power a lightbulb)\nPower source is renewable energy from food\nPower efficiency is orders of magnitude higher than electronic computers\nCan perform an exaflop (a billion-billion mathematical operations per second)\nMost powerful computer performs 1.7 exaflops \nBut it uses 24.6 megawatts (246 000 000 watts)\nEach human brain is 10 billion times more efficient"
+      ]
+    },
+    {
+      "slide_number": 28,
+      "title": "",
+      "content": []
+    },
+    {
+      "slide_number": 29,
+      "title": "Contact",
+      "content": [
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ],
+  "4": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 4:\u000bEthics of AI\u000bTuesday 18th February 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "Learning Objectives",
+      "content": [
+        "By the end of this lesson, you will be more aware of the following ethical issues:",
+        "Job Displacement\nBias & Discrimination\nPrivacy & Trust\nBlack-box Nature\nOver-Reliance & Autonomy\nAccessibility\nResponsibility\nEnvironmental Impact\nHacking\nMedical Diagnosis\nIntellectual Property\nPolitics\nSurveillance\nMisinformation"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "Ice Breaker",
+      "content": []
+    },
+    {
+      "slide_number": 4,
+      "title": "Ice Breaker (5 mins)",
+      "content": [
+        "What’s one ethical dilemma you’ve heard about in tech recently?"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "title": "Job Displacement",
+      "content": []
+    },
+    {
+      "slide_number": 6,
+      "title": "Job Displacement",
+      "content": []
+    },
+    {
+      "slide_number": 7,
+      "title": "Bias & Discrimination",
+      "content": []
+    },
+    {
+      "slide_number": 8,
+      "title": "Bias & Discrimination",
+      "content": []
+    },
+    {
+      "slide_number": 9,
+      "title": "Bias & Discrimination (5 minutes)",
+      "content": [
+        "“A company uses an AI tool to screen job candidates. Later it’s discovered that certain groups are consistently scored lower by the tool.”\n\nWhere might bias or unfairness have come from?\nHow could the organisation address or prevent it?\nWho should be held accountable for the outcomes?"
+      ]
+    },
+    {
+      "slide_number": 10,
+      "title": "Privacy & Trust",
+      "content": []
+    },
+    {
+      "slide_number": 11,
+      "title": "Black-Box Nature (5 mins)",
+      "content": [
+        "What’s the problem with models of a black-box nature?"
+      ]
+    },
+    {
+      "slide_number": 12,
+      "title": "Over-Reliance",
+      "content": []
+    },
+    {
+      "slide_number": 13,
+      "title": "Over-Reliance & Autonomy",
+      "content": []
+    },
+    {
+      "slide_number": 14,
+      "title": "Your turn. ",
+      "content": [
+        "Your turn."
+      ]
+    },
+    {
+      "slide_number": 15,
+      "title": "Accessibility",
+      "content": []
+    },
+    {
+      "slide_number": 16,
+      "title": "Responsibility",
+      "content": []
+    },
+    {
+      "slide_number": 17,
+      "title": "Responsibility",
+      "content": []
+    },
+    {
+      "slide_number": 18,
+      "title": "Responsibility",
+      "content": []
+    },
+    {
+      "slide_number": 19,
+      "title": "Environmental Impact",
+      "content": []
+    },
+    {
+      "slide_number": 20,
+      "title": "Environmental Impact",
+      "content": []
+    },
+    {
+      "slide_number": 21,
+      "title": "Environmental Impact",
+      "content": []
+    },
+    {
+      "slide_number": 22,
+      "title": "Environmental Impact (5 mins)",
+      "content": [
+        "When do we stop?"
+      ]
+    },
+    {
+      "slide_number": 23,
+      "title": "Hacking",
+      "content": []
+    },
+    {
+      "slide_number": 24,
+      "title": "Medical Diagnosis",
+      "content": []
+    },
+    {
+      "slide_number": 25,
+      "title": "Medical Diagnosis",
+      "content": []
+    },
+    {
+      "slide_number": 26,
+      "title": "Intellectual Property (IP)",
+      "content": []
+    },
+    {
+      "slide_number": 27,
+      "title": "Intellectual Property (IP) (5 mins)",
+      "content": [
+        "What are your thoughts?"
+      ]
+    },
+    {
+      "slide_number": 28,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 29,
+      "title": "Politics",
+      "content": [
+        "~£180B"
+      ]
+    },
+    {
+      "slide_number": 30,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 31,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 32,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 33,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 34,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 35,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 36,
+      "title": "Politics",
+      "content": []
+    },
+    {
+      "slide_number": 37,
+      "title": "Surveillance (5 mins)",
+      "content": [
+        "What are the problems with AI-surveillance tools? \n\nThink about public cameras and video footage, social media data, phone calls, etc."
+      ]
+    },
+    {
+      "slide_number": 38,
+      "title": "Misinformation",
+      "content": []
+    },
+    {
+      "slide_number": 39,
+      "title": "Plenary",
+      "content": []
+    },
+    {
+      "slide_number": 40,
+      "title": "Contact",
+      "content": [
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ],
+  "5": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 5:\u000bAI Mini-Hackathon\u000bTuesday 25th February 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "Starter",
+      "content": [
+        "Open the following websites:\ngithub.com/omariosc/ai-workshops\ncolab.google.com"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "Overview",
+      "content": [
+        "Find a Dataset – Choose an interesting dataset (your own or something open-source).\nExplore & Clean the Data – Identify patterns, trends, and missing values.\nUse AI to Uncover Insights – Code using Google Colab & Gemini.\nBuild AI Models – Follow the Azure flowchart guide.\nVisualise & Present – Showcase your work (Workshop 6)."
+      ]
+    },
+    {
+      "slide_number": 4,
+      "title": "📂 Step 1: Find a Dataset",
+      "content": [
+        "Possible sources:\nKaggle – A variety of structured datasets\nGoogle Dataset Search – Open data from the web\nData.gov – Government datasets\nOur World in Data – Economic, environmental, and health data\n\n💡 Tip: Look for a dataset with at least 500 rows and 5+ columns."
+      ]
+    },
+    {
+      "slide_number": 5,
+      "title": "🔎 Step 2: Explore & Clean the Data",
+      "content": [
+        "Using Google Colab (use Gemini to help code)/ Microsoft Excel (no coding required):\nUpload the dataset\nUse Python (pandas library), built-in Colab tools or Microsoft Excel to visualise trends \ne.g. scatter plots, feature histograms, correlation tables\nIdentify missing data, extreme values and anomalies\nAsk Google Gemini: “What are some interesting insights from this dataset?”\u000b\n💡 Example: A dataset on carbon emissions → Look at trends across countries over time."
+      ]
+    },
+    {
+      "slide_number": 6,
+      "title": "🧠 Step 3: Use AI to Uncover Insights",
+      "content": [
+        "With Google Gemini/ ChatGPT/ DeepSeek, teams will:\nAsk AI to summarise patterns in the data\nGenerate predictions (e.g., forecasting sales, predicting sentiment from text)\nUse classification or clustering (e.g., grouping customer segments)\n\n💡 Example: If using a Netflix dataset, AI can predict the next trending genre."
+      ]
+    },
+    {
+      "slide_number": 7,
+      "title": "🤖 Step 4: Build AI Models",
+      "content": [
+        "Option 1: Colab + Gemini – Prompt engineering to help write your machine learning pipeline\nOption 2: Google Teachable Machine – Interface-based model development\nOption 3: Google Sheets & AI Plugins – No-code machine learning\n\nSplit your data into training and test sets (and try to use validation sets)\nTrain your model on the training data\nEvaluate the best model on the test set (and try to use new external data for testing)\n\n💡 Example: A dataset on stock prices → Use Gemini AI to write code for predicting price movements."
+      ]
+    },
+    {
+      "slide_number": 8,
+      "title": "🤖 Step 4: Build AI Models",
+      "content": [
+        "https://learn.microsoft.com/en-us/azure/machine-learning/algorithm-cheat-sheet?view=azureml-api-1"
+      ]
+    },
+    {
+      "slide_number": 9,
+      "title": "🤖 Step 4: Build AI Models",
+      "content": [
+        "https://i.pinimg.com/originals/d4/e5/52/d4e552cd83a99fd86c43c45e5cba5d6c.png"
+      ]
+    },
+    {
+      "slide_number": 10,
+      "title": "📊 Step 5: Visualise & Present Insights",
+      "content": [
+        "We will do this in Workshop 6: AI Project Showcase (Tuesday 29th April 2025)\nUse Google Sheets, Microsoft Excel or Python (matplotlib library) for charts\nCreate a 5-slide presentation (Story, Data, Insights, AI Model, Key Takeaways)\nKeep it visual & engaging (images and figures or simple animations)\n\n💡 Final Challenge: Each team presents their findings in ~10 minutes."
+      ]
+    },
+    {
+      "slide_number": 11,
+      "title": "🏆 Judging Criteria",
+      "content": [
+        "Creativity – Unique angles in data exploration\nAI Application – Smart use of AI tools\nClarity – Well-structured insights & visuals\nImpact – How useful are the findings?"
+      ]
+    },
+    {
+      "slide_number": 12,
+      "title": "Contact",
+      "content": [
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ],
+  "6": [
+    {
+      "slide_number": 1,
+      "title": "AI Workshop 6:\u000bAI Project Showcase\u000bTuesday 29th April 2025",
+      "content": [
+        "Omar Choudhry"
+      ]
+    },
+    {
+      "slide_number": 2,
+      "title": "🏆 Judging Criteria",
+      "content": [
+        "Creativity – Unique angles in data exploration\nAI Application – Smart use of AI tools\nClarity – Well-structured insights & visuals\nImpact – How useful are the findings?"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "title": "Contact",
+      "content": [
+        "Slides are available at github.com/omariosc/aisoc-workshops",
+        "O.Choudhry@leeds.ac.uk",
+        "WhatsApp Community Chat"
+      ]
+    }
+  ]
+}

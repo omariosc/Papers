@@ -1,0 +1,47 @@
+\begin{table}[t!]
+    \centering
+    \caption{\textbf{Generalisation results.} The models we trained on the in-house dataset were unable to generalise at all on the in-vivo datasets. Thus, we trained the same models again on the ART-Net datasets with its training images, and report their performance on its held-out test set (in the first column of each mAP metric). In the second and third columns, we report the out-of-distribution results from those trained models, without additional fine-tuning on the EndoVis 2015 dataset (from the trained checkpoint on the ART-Net dataset, reported in the second column) and the WMU Box-Trainer dataset (from the trained checkpoint on the EndoVis 2015 dataset, reported in the third column). We include the performance difference in brackets. We do not include some of the worse--performing models (based on the mAP$_{50:95}$ score), nor all YOLO variants (selecting only the ones we compiled in Table~\ref{tab:compilationresults}).}
+    \label{tab:generalisedresults}
+    \resizebox{0.95\textwidth}{!}{
+    {\footnotesize
+    \begin{tabular}{|c|c>{\centering\arraybackslash}p{1.85cm}>{\centering\arraybackslash}p{1.85cm}|c>{\centering\arraybackslash}p{1.85cm}>{\centering\arraybackslash}p{1.85cm}|}
+    \hline
+    \multirow{2}{*}{\textbf{Model}} & \multicolumn{3}{c|}{\textbf{mAP$_{50} \uparrow$}} & \multicolumn{3}{c|}{\textbf{mAP$_{50:95} \uparrow$}} \\
+    \cline{2-7}
+    & ART-Net$^a$ & EndoVis$^b$ & WMU$^c$ & ART-Net$^a$ & EndoVis$^b$ & WMU$^c$ \\
+    \hline
+    YOLOv11-X  & 88.8  & 93.3 (\textcolor{cyan}{+4.5})  & 74.9 (\textcolor{magenta}{-24.6})  & 61.2  & 64.3 (\textcolor{cyan}{+3.1})  & 40.7 (\textcolor{magenta}{-55.2})  \\
+    YOLOv11-M  & 92.5  & 95.2 (\textcolor{cyan}{+2.7})  & 53.9 (\textcolor{magenta}{-45.6})  & 73.9  & 71.3 (\textcolor{magenta}{-2.6})  & 28.3 (\textcolor{magenta}{-67.8})  \\
+    YOLOv11-N  & 94.9  & 93.8 (\textcolor{magenta}{-1.1})  & 55.6 (\textcolor{magenta}{-43.9})  & 80.6  & 71.2 (\textcolor{magenta}{-9.4})  & 29.7 (\textcolor{magenta}{-64.8})  \\
+    \hline
+    YOLOv10-X  & 83.3  & 77.2 (\textcolor{magenta}{-6.1})  & \textbf{76.5} (\textcolor{magenta}{-22.4})  & 61.2  & 56.9 (\textcolor{magenta}{-4.3})  & 44.6 (\textcolor{magenta}{-48.9})  \\
+    YOLOv10-M  & 77.4  & 77.8 (\textcolor{cyan}{+0.4})  & 61.5 (\textcolor{magenta}{-36.7})  & 51.9  & 51.9 (\textcolor{cyan}{$\pm$0.0})  & 31.9 (\textcolor{magenta}{-58.6})  \\
+    YOLOv10-N  & 86.9  & 92.5 (\textcolor{cyan}{+5.6})  & 68.0 (\textcolor{magenta}{-31.1})  & 66.8  & 64.5 (\textcolor{magenta}{-2.3})  & 41.1 (\textcolor{magenta}{-52.4})  \\
+    \hline
+    RetinaNet  & 90.1  & 89.8 (\textcolor{magenta}{-0.3})  & 76.4 (\textcolor{magenta}{-23.5})  & 59.9  & 59.6 (\textcolor{magenta}{-0.3})  & \textbf{68.0} (\textcolor{magenta}{-20.3})  \\
+    \hline
+    YOLOv12-M & 87.0 & 87.7 (\textcolor{cyan}{+0.7}) & 47.5 (\textcolor{magenta}{-52.0}) & 74.1 & 74.7 (\textcolor{cyan}{+0.6}) & 23.2 (\textcolor{magenta}{-60.9}) \\
+    YOLOv12-S & 91.5 & 93.0 (\textcolor{cyan}{+1.5}) & 54.9 (\textcolor{magenta}{-44.6}) & 78.6 & 79.9 (\textcolor{cyan}{+1.3}) & 30.1 (\textcolor{magenta}{-54.9}) \\
+    YOLOv12-N & 91.6 & 93.8 (\textcolor{cyan}{+2.2}) & 53.6 (\textcolor{magenta}{-45.8}) & 78.5 & 80.4 (\textcolor{cyan}{+1.9}) & 29.6 (\textcolor{magenta}{-55.1}) \\
+    \hline
+    YOLOv8-X   & 89.2  & 93.5 (\textcolor{cyan}{+4.3})  & 53.2 (\textcolor{magenta}{-46.3})  & 70.3  & 66.2 (\textcolor{magenta}{-4.1})  & 31.6 (\textcolor{magenta}{-65.0})  \\
+    YOLOv8-M   & 89.9  & 88.9 (\textcolor{magenta}{-1.0})  & 69.2 (\textcolor{magenta}{-30.3})  & 66.4  & 65.6 (\textcolor{magenta}{-0.8})  & 43.3 (\textcolor{magenta}{-51.2})  \\
+    YOLOv8-N   & 93.0  & 95.2 (\textcolor{cyan}{+2.2})  & 74.1 (\textcolor{magenta}{-25.4})  & 76.7  & 74.6 (\textcolor{magenta}{-2.1})  & 47.7 (\textcolor{magenta}{-47.3})  \\
+    \hline
+    DETR & 90.5 & 88.2 (\textcolor{magenta}{-2.3}) & 61.1 (\textcolor{magenta}{-29.4}) & 75.3 & 72.8 (\textcolor{magenta}{-2.5}) & 38.2 (\textcolor{magenta}{-37.1}) \\
+    DTX & 94.2 & \textbf{95.8} (\textcolor{cyan}{+1.6}) & 64.2 (\textcolor{magenta}{-30.0}) & 85.8 & \textbf{87.2} (\textcolor{cyan}{+1.4}) & 42.1 (\textcolor{magenta}{-43.7}) \\
+    RT-DETR-M & 95.8 & 94.5 (\textcolor{magenta}{-1.3}) & 67.2 (\textcolor{magenta}{-28.6}) & 87.2 & 85.1 (\textcolor{magenta}{-2.1}) & 45.5 (\textcolor{magenta}{-41.7}) \\
+    RT-DETR-S & 94.5 & 92.8 (\textcolor{magenta}{-1.7}) & 65.8 (\textcolor{magenta}{-28.7}) & 85.8 & 83.5 (\textcolor{magenta}{-2.3}) & 43.2 (\textcolor{magenta}{-42.6}) \\
+    RT-DETR-N & 92.8 & 90.5 (\textcolor{magenta}{-2.3}) & 63.1 (\textcolor{magenta}{-29.7}) & 83.1 & 80.8 (\textcolor{magenta}{-2.3}) & 40.8 (\textcolor{magenta}{-42.3}) \\
+    RF-DETR-M & \textbf{96.2} & 94.8 (\textcolor{magenta}{-1.4}) & 68.5 (\textcolor{magenta}{-27.7}) & \textbf{88.1} & 86.2 (\textcolor{magenta}{-1.9}) & 46.8 (\textcolor{magenta}{-41.3}) \\
+    RF-DETR-S & 94.8 & 92.5 (\textcolor{magenta}{-2.3}) & 66.1 (\textcolor{magenta}{-28.7}) & 84.6 & 82.1 (\textcolor{magenta}{-2.5}) & 42.8 (\textcolor{magenta}{-41.8}) \\
+    RF-DETR-N & 93.5 & 91.2 (\textcolor{magenta}{-2.3}) & 64.8 (\textcolor{magenta}{-28.7}) & 82.3 & 79.8 (\textcolor{magenta}{-2.5}) & 40.5 (\textcolor{magenta}{-41.8}) \\
+    DINOv3 & 87.7 & 85.2 (\textcolor{magenta}{-2.5}) & 58.1 (\textcolor{magenta}{-29.6}) & 68.2 & 65.5 (\textcolor{magenta}{-2.7}) & 35.8 (\textcolor{magenta}{-32.4}) \\
+    \hline
+    \end{tabular}
+    }}
+    \newline
+    \scriptsize{$^a$ Models trained on ART-Net training images and tested on ART-Net validation images. $^b$ Models trained on ART-Net training images and tested on EndoVis 2015 validation images. $^c$ Models trained on in-house training images and tested on WMU Box-Trainer validation images.}
+\newline
+\end{table}
+\normalsize

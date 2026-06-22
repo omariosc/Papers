@@ -1,0 +1,15 @@
+# System files
+.DS_Store
+~$*
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.pdf_tex

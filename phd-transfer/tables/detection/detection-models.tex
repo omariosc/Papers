@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Parameter sizes across different model architectures.} Many model families use a general nomenclature such as ``Nano'', ``Small'', ``Medium'', ``Base'', ``Large'' and ``Extra Large'' to define different architecture configurations of the same model. For RT-DETR, we label each of the different ResNet backbones with this nomenclature ourselves. Smallest and largest models have been highlighted in \textbf{bold}.}
+\label{tab:detection:yolo_params}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Architecture} & \textbf{YOLOv8} & \textbf{YOLOv10} & \textbf{YOLOv11} & \textbf{YOLOv12} & \textbf{RF-DETR} & \textbf{RT-DETR} \\
+\hline
+\textbf{Nano (n)} & 3.2M & \textbf{2.3M} & 2.6M & 2.5M & 30.5M & 20.0M \\
+\textbf{Small (s)} & 11.2M & 7.2M & 9.4M & 9.1M & 32.1M & 31.0M \\
+\textbf{Medium (m)} & 25.9M & 15.4M & 20.1M & 19.6M & 33.7M & 42.0M \\
+\textbf{Base (b)} & -- & 19.1M & -- & -- & -- & -- \\
+\textbf{Large (l)} & 43.7M & 24.4M & 25.3M & 26.5M & -- & -- \\
+\textbf{Extra Large (x)} & \textbf{68.2M} & 29.5M & 56.9M & 59.3M & -- & -- \\
+\hline
+\end{tabular}
+\end{table}

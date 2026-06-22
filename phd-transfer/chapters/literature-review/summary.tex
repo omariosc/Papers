@@ -1,0 +1,123 @@
+% Literature Review Summary - Rewritten 2025-10-30
+% Comprehensive summary addressing challenges, limitations, gaps, and aim-specific takeaways
+
+\subsection{Research Gaps}
+\label{ch:literature-review:summary:research-gaps}
+
+This literature review has systematically examined the state-of-the-art in surgical tool detection, tracking, 6-DoF pose estimation, and objective skill assessment for laparoscopic training. While significant research progress has been achieved in high-income country (HIC) contexts with abundant computational resources and large annotated datasets, fundamental gaps persist in translating these advances to low- and middle-income countries (LMICs) where 83\% of the global population resides yet surgical training infrastructure remains critically under-resourced. This section synthesizes key challenges, technical limitations, and research gaps across each thesis aim, explicitly identifying opportunities for novel contributions that enable accessible, scalable surgical training evaluation.
+
+\subsubsection{Aim 1: Surgical Tool Detection}
+
+\textbf{State-of-the-Art Performance:} Detection methods have achieved impressive accuracy on benchmark datasets: YOLO-based architectures attain 85--92\% mAP on CholecT50 and Cholec80, while transformer-based approaches (DETR, RT-DETR) reach 90--95\% mAP. Region-based CNNs demonstrate high precision (85--90\%) but sacrifice real-time capability (10--20 FPS).
+
+\textbf{Critical Limitations:}
+\begin{itemize}
+    \item \textbf{Domain Shift Vulnerability:} Models trained on single-institution datasets exhibit catastrophic performance degradation on external data—Wagner et al. report 93\% accuracy on in-distribution test sets collapsing to 27\% on cross-domain evaluation, a 66 percentage point failure revealing poor generalisation across varying lighting conditions, equipment brands, surgical techniques, and patient anatomy.
+    \item \textbf{Computational Inaccessibility:} State-of-the-art transformer models require GPU hardware (RTX 3070: \$700, 150--250W power draw) unavailable in 60--80\% of LMIC training facilities experiencing frequent electrical outages (37\% of hospitals report unstable power). Desktop GPU deployment contradicts LMIC infrastructure reality where grid power averages only 4--12 hours daily in rural settings.
+    \item \textbf{Training Data Scarcity:} Deep learning approaches demand 1000+ labeled videos for acceptable accuracy, yet LMIC institutions lack resources for large-scale expert annotation. Few-shot learning, transfer learning, and semi-supervised methods remain under-explored for surgical contexts despite their potential to reduce annotation burden 10--100×.
+\end{itemize}
+
+\textbf{Research Gap:} No comprehensive evaluation of lightweight detection architectures (YOLOv8-nano, MobileNet-SSD, EfficientDet-D0) optimised for edge deployment (\$100--300 Jetson/Coral hardware, 5--15W power consumption) exists for surgical tool detection. Furthermore, quantification of the accuracy-efficiency trade-off when applying INT8 quantisation, pruning, and knowledge distillation to surgical models remains absent from literature, preventing informed deployment decisions for resource-constrained contexts.
+
+\subsubsection{Aim 2: Multi-Tool Tracking}
+
+\textbf{State-of-the-Art Performance:} SurgiTrack achieves state-of-the-art multi-class multi-tool tracking through attention mechanisms and bipartite matching. ByteTrack and BoT-SORT demonstrate robust tracking at 60--80 FPS and 50--70 FPS respectively on standard hardware. CholecTrack20 dataset provides multi-perspective annotations (intraoperative, intracorporeal, visibility-based) enabling fine-grained temporal analysis.
+
+\textbf{Critical Limitations:}
+\begin{itemize}
+    \item \textbf{Occlusion Handling:} Frequent instrument overlap (30--50\% of frames in cholecystectomy) causes identity switching and trajectory fragmentation. Current methods achieve only 65--75\% tracking accuracy under heavy occlusion despite this being the primary failure mode in realistic surgical scenarios.
+    \item \textbf{Temporal Consistency:} Training-free tracking methods offer competitive performance without extensive labeled data but sacrifice temporal coherence—critical for skill assessment requiring smooth, continuous instrument trajectories across complete tasks (2--8 minute durations for peg-transfer, circle-cutting, knot-tying).
+    \item \textbf{Real-World Validation Gap:} Benchmark datasets (CholecTrack20: 20 videos, SAR-RARP50: 50 procedures) remain insufficient for training robust models generalizing to diverse surgical contexts (varying task complexity, trainee skill levels, equipment configurations). No publicly available tracking dataset captures LMIC-specific conditions (lower-quality cameras, inadequate lighting, budget equipment).
+\end{itemize}
+
+\textbf{Research Gap:} Tracking methods have not been systematically evaluated for box-trainer exercises (peg-transfer, circle-cutting, knot-tying) where instruments exhibit rapid, complex motions fundamentally different from slower, controlled in-vivo surgical movements. Additionally, no study quantifies tracking robustness degradation when transitioning from HIC to LMIC visual conditions (reduced resolution, poor lighting, motion blur from hand tremor in novice trainees).
+
+\subsubsection{Aim 3: 6-DoF Pose Estimation}
+
+\textbf{State-of-the-Art Performance:} Vision-based pose estimation methods achieve promising accuracy: ART-Net demonstrates 1.87 mm, 0.70 mm, 4.80 mm mean absolute errors on X, Y, Z coordinates with 5.94° angular error. ZebraPose provides high-precision coarse-to-fine 6DoF estimation, while ERegPose targets snake-like instruments with explicit regression networks.
+
+\textbf{Critical Limitations:}
+\begin{itemize}
+    \item \textbf{Hardware Dependency:} All high-accuracy pose estimation methods require GPU inference (10--35 FPS on RTX 3070), preventing deployment on \$100--300 edge devices where FPS drops to 5--15 with severe accuracy loss (15--25\% degradation). This computational barrier eliminates pose-based skill assessment from LMIC training facilities lacking GPU infrastructure.
+    \item \textbf{Ground Truth Scarcity:} Vision-based methods require synchronised video-kinematics data for training and validation. Collecting such data demands expensive electromagnetic tracking (\$10k--50k) or optical systems (\$50k--100k) unavailable in most institutions. \textbf{No publicly available dataset} captures 7-DoF (position, orientation, jaw angle) instrument trajectories in realistic non-robotic box-trainer settings—the primary training modality globally.
+    \item \textbf{Occlusion Robustness:} While recent methods address occlusion through spatio-temporal graph neural networks and attention mechanisms, performance degrades 20--40\% when >50\% of instrument is occluded—a frequent occurrence (15--30\% of frames) in complex bimanual tasks like knot-tying where instruments cross repeatedly.
+\end{itemize}
+
+\textbf{Research Gap:} The fundamental absence of synchronised video-kinematics ground truth for non-robotic laparoscopic training exercises prevents development and validation of vision-based pose estimation tailored to box-trainer contexts. Furthermore, no research quantifies the minimum pose estimation accuracy required for meaningful skill assessment feedback—current systems optimize for maximum accuracy without establishing clinical relevance thresholds (e.g. ``Is 5mm position error acceptable for path length calculations? What about 10mm?'').
+
+\subsubsection{Aim 4: Objective Skill Assessment}
+
+\textbf{State-of-the-Art Performance:} Deep learning achieves 90--98\% skill classification accuracy (expert vs novice) on benchmark datasets through CNN-LSTM architectures processing temporal video sequences. Motion-based Objective Performance Indicators (OPIs) provide interpretable metrics: expert surgeons exhibit 30--50\% shorter path lengths, 40--60\% smoother movements (reduced jerk), and 15--25\% less idle time compared to novices, with strong statistical significance (p<0.001).
+
+\textbf{Critical Limitations and The Interpretability Paradox:}
+\begin{itemize}
+    \item \textbf{Black Box Accuracy vs Interpretable Trust:} A fundamental tension exists: deep learning methods achieve superior accuracy (95--98\%) but provide zero explanation for scores, while feature-based approaches sacrifice 5--10\% accuracy for complete transparency. Clinical acceptance research demonstrates surgeons distrust unexplained AI scores, questioning validity when unable to verify reasoning. For LMIC deployment where AI represents unfamiliar technology requiring trust establishment, interpretability becomes a deployment prerequisite rather than optional feature—the marginal accuracy sacrifice proves worthwhile for adoption success.
+    \item \textbf{External Validation Failure:} Models exhibit severe cross-institution generalisation collapse: 93\% accuracy on in-distribution data but only 27\% on external validation (66 percentage point degradation). This domain shift problem—varying lighting, equipment, surgical techniques, patient anatomy across sites—prevents reliable deployment beyond training institutions, critically limiting LMIC applicability where local training data is scarce.
+    \item \textbf{Actionable Feedback Absence:} Current systems provide numerical scores (``you scored 72\%'') without guidance for improvement. Trainees benefit more from specific instructions (``reduce unnecessary movements in quadrant 3 by focusing on economy of motion, improve left-hand coordination during suturing by practicing bimanual dexterity exercises'') than abstract percentages. Natural language generation from surgical analysis remains an open research problem.
+    \item \textbf{Motion Data Dependency:} Interpretable OPI-based assessment requires kinematic ground truth from electromagnetic (\$10k--50k) or optical tracking (\$50k--100k) systems unavailable in LMICs. Vision-based 6-DoF pose estimation could enable motion-based assessment without specialised hardware, but ground truth scarcity (see Aim 3) prevents model development.
+\end{itemize}
+
+\textbf{Research Gap:} No system combines deep learning's representational power with OPI-based interpretability to deliver both high accuracy (90--95\%) and actionable feedback. Hybrid approaches using vision-based pose estimation to extract motion features, then applying transparent classification (Random Forest with feature importance weights), could bridge this gap. Additionally, the relationship between assessment frequency and skill acquisition trajectory remains unexplored—optimal feedback timing (after each repetition? daily? weekly?) for maximizing learning efficiency unknown.
+
+\subsubsection{Aim 5: Novel Dataset Collection (7-DoF Kinematics)}
+
+\textbf{Existing Dataset Landscape:} JIGSAWS provides gold-standard 6-DoF kinematics but exclusively from \$1.5--2M da Vinci robotic systems for three tasks (suturing, knot-tying, needle-passing). PETRAW captures multi-modal peg-transfer data but in VR simulation environments failing to replicate realistic tissue interactions and visual conditions. MISAW focuses on micro-surgical anastomosis—specialised beyond general laparoscopic training scope.
+
+\textbf{Critical Gap:}
+\begin{itemize}
+    \item \textbf{No Non-Robotic Box-Trainer Ground Truth:} Despite box-trainers (\$500--5,000) being the primary surgical training modality globally (95\%+ of training centers use them vs <5\% with robotic systems), zero publicly available datasets capture synchronised video-kinematics for non-robotic laparoscopic exercises. This absence prevents:
+    \begin{itemize}
+        \item Training vision-based 6-DoF pose estimation models for standard instruments
+        \item Validating motion-based OPIs on realistic non-robotic tool movements
+        \item Establishing baseline performance metrics for common training tasks accessible to LMICs
+    \end{itemize}
+    \item \textbf{7-DoF vs 6-DoF:} Existing datasets provide position (3-DoF) and orientation (3-DoF) but omit jaw angle—critical for assessing tissue handling quality, grasp precision, and coordination of opening/closing with instrument movement. This seventh degree of freedom differentiates expert economy of motion (minimal unnecessary jaw actuation) from novice inefficiency (excessive opening/closing).
+    \item \textbf{Skill Level Representation:} Benchmark datasets contain limited skill diversity—typically 8--12 participants with binary labels (expert/novice). Surgical training requires finer granularity: distinguishing Year 1 resident from Year 3, capturing progression across 10--20 repetitions (learning curves), and identifying specific skill deficits (e.g. proficient at peg-transfer but struggling with knot-tying). No dataset provides longitudinal skill assessment data tracking individual trainee improvement over weeks/months.
+\end{itemize}
+
+\textbf{Research Gap:} Collection of a comprehensive 7-DoF dataset spanning multiple training tasks (peg-transfer, circle-cutting, knot-tying), diverse skill levels (medical students through surgical residents), and sufficient repetitions (100+ per task) would enable development of vision-based pose estimation, validation of motion-based skill metrics, and establishment of learning curve norms for objective competency certification.
+
+\subsubsection{Aim 6: Edge Optimisation for LMIC Deployment}
+
+\textbf{LMIC Infrastructure Reality:} The cost-performance-accessibility trilemma confronts LMIC deployment with severe constraints. Healthcare spending averages \textbf{\$18.30 per capita in low-income countries} (54× lower than HICs), 37\% of hospitals experience frequent power outages, 55\% report poor internet connectivity, and 60--80\% of training facilities lack GPU hardware. This infrastructure reality eliminates cloud-based and desktop GPU solutions from consideration for 60--70\% of LMIC contexts.
+
+\textbf{State-of-the-Art Optimisation:} INT8 quantisation achieves 4× model compression and 2--3× inference speedup with <2\% accuracy loss through quantisation-aware training. Pruning removes 50--70\% of weights for 2--3× compression with <1\% accuracy cost. Knowledge distillation enables 3--10× compression while retaining 95--99\% of teacher model performance. YOLOv8-nano with TensorRT INT8 optimisation runs at 60--80 FPS on \$299 Jetson Orin Nano, achieving 82--85\% mAP—demonstrating edge deployment feasibility.
+
+\textbf{Critical Limitations:}
+\begin{itemize}
+    \item \textbf{Accuracy-Efficiency Trade-off Uncertainty:} While optimisation techniques demonstrate promise, systematic evaluation quantifying accuracy degradation across surgical tasks (detection 85--92\% → ?, tracking 70--80\% → ?, pose estimation 5mm error → ?) when deploying to edge hardware remains absent. Optimal compression strategies (quantisation only? quantisation + pruning? knowledge distillation?) for surgical models unknown.
+    \item \textbf{Clinical Acceptability Thresholds:} The minimum accuracy required for clinically useful feedback undefined. If desktop GPU achieves 95\% detection accuracy and edge device achieves 82\%, is the 13 percentage point sacrifice acceptable? What accuracy level renders skill assessment unreliable? No research establishes these thresholds, preventing informed deployment decisions.
+    \item \textbf{Power-Performance Profiling:} Desktop GPU (150--250W) vs Jetson Orin Nano (7--15W) vs Raspberry Pi + Coral (5--7W) comparisons exist for computer vision benchmarks (COCO, ImageNet) but not surgical-specific workloads. Power consumption directly determines deployment viability in contexts with intermittent electricity—systems exceeding 10W require expensive UPS solutions (\$100--500), those exceeding 50W become impractical without reliable grid infrastructure.
+\end{itemize}
+
+\textbf{Research Gap:} Comprehensive benchmarking of edge deployment options for the complete surgical skill assessment pipeline (detection → tracking → pose → skill classification) across hardware tiers (\$100 Pi+Coral, \$299 Jetson, \$700 GPU) measuring accuracy, latency, power consumption, and cost-effectiveness would enable evidence-based hardware selection for LMIC contexts. Additionally, quantifying the accuracy-cost gradient (e.g. ``each additional \$100 spent improves skill classification accuracy by X percentage points'') would inform budget allocation for resource-constrained institutions.
+
+\subsection{Overarching Key Takeaways}
+\label{ch:literature-review:summary:takeaways}
+
+\textbf{1. The HIC-LMIC Research-Practice Gap:} 80--90\% of surgical AI publications focus on state-of-the-art methods (DETR, RT-DETR, transformer-based architectures) accessible only in well-resourced HIC institutions despite 83\% of global population residing in LMICs. This misalignment between research priorities and deployment realities perpetuates health inequity—advances remain inaccessible to those who need them most.
+
+\textbf{2. Interpretability Over Marginal Accuracy:} Clinical acceptance research consistently demonstrates surgeons prioritize transparency and actionable feedback over marginal accuracy improvements. A 90\% accurate system explaining ``your path length exceeded expert benchmark by 80\%, focus on economy of movement'' proves more valuable than a 98\% accurate black box providing only numerical scores. LMIC deployment contexts amplify this requirement—trust in unfamiliar AI technology demands interpretability.
+
+\textbf{3. Ground Truth Scarcity as Fundamental Bottleneck:} Synchronised video-kinematics data enables vision-based pose estimation development, motion-based OPI validation, and skill assessment algorithm training. Yet collecting such data requires \$10k--100k tracking systems unavailable in most institutions. The absence of publicly available 7-DoF non-robotic box-trainer ground truth represents the critical bottleneck limiting progress toward accessible surgical skill assessment.
+
+\textbf{4. Edge Deployment Feasibility with Acceptable Trade-offs:} Recent advances demonstrate edge hardware (\$100--300) can execute surgical vision tasks at acceptable accuracy (75--85\%) with real-time performance (30--80 FPS) and ultra-low power consumption (5--15W). The trilemma—performance vs cost vs accessibility—resolves through strategic compromise: accepting 10--15\% accuracy reduction enables 7--30× cost reduction and 30× power efficiency, making deployment feasible in 60--70\% of LMIC contexts where HIC solutions fail completely.
+
+\textbf{5. The Assessment-Feedback-Improvement Cycle:} Objective skill assessment provides limited value without actionable feedback translating numerical scores into specific improvement strategies. Current systems excel at measurement (``you scored 72\%'') but fail at guidance (``practice these three exercises to improve coordination''). Bridging this gap through natural language generation, personalised exercise recommendation, and learning curve visualisation represents critical future work for maximizing training effectiveness.
+
+\subsection{Novel Contributions This Thesis Will Address}
+\label{ch:literature-review:summary:contributions}
+
+This thesis directly targets the identified research gaps through the following novel contributions:
+
+\textbf{Dataset Contribution:} Collection of the first publicly available 7-DoF (position, orientation, jaw angle) synchronised video-kinematics dataset for non-robotic box-trainer exercises spanning multiple training tasks (peg-transfer, circle-cutting, knot-tying), diverse skill levels, and sufficient repetitions for robust model development and validation.
+
+\textbf{Vision-Based Pose Estimation:} Development and validation of lightweight vision-based 6-DoF pose estimation enabling motion-based skill assessment without expensive tracking hardware, democratizing access to objective kinematic analysis for resource-constrained institutions.
+
+\textbf{Edge-Optimised Pipeline:} Comprehensive benchmarking and optimisation of the complete surgical skill assessment pipeline (detection → tracking → pose → skill classification) for edge deployment, quantifying accuracy-efficiency-cost trade-offs across hardware tiers and establishing evidence-based deployment guidelines for LMIC contexts.
+
+\textbf{Interpretable Hybrid Assessment:} Integration of deep learning detection/tracking with transparent motion-based OPI classification, combining high accuracy (target: 90--95\%) with actionable feedback through feature importance visualisation and natural language skill reports.
+
+\textbf{LMIC-Validated Deployment:} Field validation in LMIC training facilities measuring real-world performance, user acceptance, and training effectiveness outcomes—moving beyond laboratory benchmarks to demonstrate practical impact in resource-constrained settings where need is greatest.
+
+Through these contributions, this thesis aims to bridge the research-practice gap, demonstrating that accessible, interpretable, objective surgical skill assessment is achievable within LMIC resource constraints while maintaining clinically meaningful accuracy. The ultimate goal: democratizing access to quality surgical training evaluation globally, enabling the 83\% of humanity residing outside high-income countries to benefit from advances in surgical AI.

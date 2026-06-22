@@ -1,0 +1,80 @@
+% Multi-Object Tracking Methods for Surgical Instruments
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Multi-Object Tracking Methods for Surgical Instruments.} Comparison of tracking algorithms that link detections frame-to-frame to maintain instrument identities and trajectories over time.}
+\label{tab:tracking-methods}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1.5cm}p{1.5cm}p{1.5cm}p{1.2cm}p{1.5cm}p{2.5cm}p{1.5cm}}
+\toprule
+\textbf{Method} & \textbf{MOTA} & \textbf{IDF1} & \textbf{ID Switches} & \textbf{FPS} & \textbf{Memory} & \textbf{Key Features} & \textbf{LMIC Suitability} \\
+\midrule
+
+\textbf{SORT} & 74.6\% & \textcolor{red}{Low} & 1400+ & 30--40 & \textcolor{red}{~100MB} & Simple Online and Realtime Tracking; Kalman filter + Hungarian matching; fast but basic & ★★★★★ Excellent \\
+
+\textbf{DeepSORT} & 75.4\% & 77.2\% & 239 & 13 & \textcolor{red}{~500MB} & SORT + appearance features (deep CNN embeddings); better occlusion handling & ★★★☆☆ Moderate \\
+
+\textbf{ByteTrack} & 77--80\% & 77.3\% & \textbf{558 (best)} & 30 & \textcolor{red}{~300MB} & Associating every detection box (high \& low confidence); handles occlusions, multi-tool scenes well & \textbf{★★★★★ Excellent} \\
+
+\textbf{OC-SORT} & \textcolor{red}{~78\%} & \textcolor{red}{~78\%} & Low & 25--30 & \textcolor{red}{~200MB} & Observation-Centric SORT; improved motion model, virtual trajectories for occluded objects & ★★★★☆ High \\
+
+\textbf{StrongSORT} & \textcolor{red}{~79\%} & \textcolor{red}{~80\%} & Very low & 10--15 & \textcolor{red}{~600MB} & SORT + appearance, motion, interaction modeling; highest accuracy but slower & ★★★☆☆ Moderate \\
+
+\textbf{Tracktor} & \textcolor{red}{~72\%} & \textcolor{red}{~75\%} & \textcolor{red}{Moderate} & \textcolor{red}{~10} & \textcolor{red}{~800MB} & End-to-end trainable; uses detector's regression for tracking; requires retraining & ★★☆☆☆ Low \\
+
+\textbf{TrackFormer} & \textcolor{red}{~74\%} & \textcolor{red}{~76\%} & \textcolor{red}{Moderate} & \textcolor{red}{~8} & \textcolor{red}{~1GB} & Transformer-based end-to-end tracking; DETR-style with track queries; very heavy & ★☆☆☆☆ Very Low \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Tracking Method Implementation Details.} Additional information on implementation complexity, computational requirements, and surgical applications.}
+\label{tab:tracking-methods-details}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{2cm}p{2.5cm}p{3cm}p{3cm}}
+\toprule
+\textbf{Method} & \textbf{Implementation} & \textbf{Detection Backbone} & \textbf{Strengths} & \textbf{Weaknesses} \\
+\midrule
+
+\textbf{SORT} & Very simple & Any detector (YOLO, etc.) & Extremely fast (30--40 FPS), low memory (~100MB), easy to implement, no training needed & High ID switches (1400+), poor with occlusions, no appearance modeling \\
+
+\textbf{DeepSORT} & Moderate & Any detector + CNN embeddings & Better identity preservation (239 ID switches vs 1400+), handles brief occlusions via appearance features & Slower (13 FPS), requires pre-trained embedding network, higher memory (500MB) \\
+
+\textbf{ByteTrack} & Simple & Any detector (best with YOLO) & Excellent balance: 30 FPS, low ID switches (558), handles occlusions well by associating low-confidence boxes, minimal memory (300MB) & Requires tuning confidence thresholds, can fail with long occlusions \\
+
+\textbf{OC-SORT} & Moderate & Any detector & Improved motion model over SORT, virtual trajectories predict occluded objects, good speed (25--30 FPS) & Still relatively new (2022), not as widely tested in surgical domain \\
+
+\textbf{StrongSORT} & Complex & Any detector + multiple networks & Highest accuracy (MOTA ~79\%, IDF1 ~80\%), very low ID switches, robust to challenging scenarios & Slow (10--15 FPS), heavy memory (600MB), complex pipeline \\
+
+\textbf{Tracktor} & Complex & Faster R-CNN or similar & End-to-end trainable, uses detector's regression head for tracking, good for research & Requires detector retraining, slow (~10 FPS), not flexible to new detectors \\
+
+\textbf{TrackFormer} & Very complex & DETR-based & Fully end-to-end transformer tracking, global context modeling, no hand-crafted association & Very slow (~8 FPS), requires massive training data, high memory (1GB+), not practical for deployment \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Surgical Instrument Tracking Applications.} Recent studies applying tracking methods to laparoscopic videos for skill assessment and workflow recognition.}
+\label{tab:tracking-surgical-applications}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{2cm}p{2.5cm}p{4.5cm}p{2cm}}
+\toprule
+\textbf{System} & \textbf{Detection} & \textbf{Tracking} & \textbf{Application} & \textbf{Key Citation} \\
+\midrule
+
+\textbf{SurgiTrack} & YOLOv7 & ByteTrack + attention & Fine-grained multi-class multi-tool tracking on CholecTrack20 dataset; SOTA performance; attention models motion direction for re-ID & Nwoye et al. 2025 \\
+
+\textbf{Two-Point Association} & YOLO & ByteTrack variant & Real-time instrument tracking for surgical skill assessment; robust to occlusions in laparoscopic videos & Nyimyo et al. 2025 \\
+
+\textbf{Generic YOLO+ByteTrack} & YOLOv5/v8 & ByteTrack & Common pipeline for surgical videos; widely adopted for skill assessment research & EndoVis 2021 Tool Tracking Challenge \\
+
+\textbf{SMAT Tracker} & Custom detector & Custom attention-based & Surgical Multi-Attribute Tracker; models instrument interactions and motion patterns & Xu 2022 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

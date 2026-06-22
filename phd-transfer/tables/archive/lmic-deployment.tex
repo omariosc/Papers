@@ -1,0 +1,166 @@
+% LMIC Deployment Hardware, Optimisation, and Infrastructure
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Edge Hardware for LMIC Deployment.} Comprehensive comparison of affordable edge computing devices for deploying AI surgical skill assessment in resource-constrained settings.}
+\label{tab:lmic-edge-hardware}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1.2cm}p{1.2cm}p{1.2cm}p{1.2cm}p{1.5cm}p{1.5cm}p{1.2cm}p{2cm}}
+\toprule
+\textbf{Device} & \textbf{Price (USD)} & \textbf{TOPS} & \textbf{Power (W)} & \textbf{Memory} & \textbf{YOLOv5s FPS} & \textbf{LMIC Score} & \textbf{\$/TOPS} & \textbf{Target Context} \\
+\midrule
+
+\textbf{Pi 4 + Coral USB} & \textbf{\$110} & 4 & 5--7 & 4--8GB & 30--40 & \textbf{★★★★★} & \textbf{\$27.50} & \textbf{Primary clinics (most affordable)} \\
+
+\textbf{Coral USB} & \$59--75 & 4 & 2 & N/A & 35--45 & ★★★★★ & \$15--19 & Add-on for existing PCs \\
+
+\textbf{Jetson Orin Nano} & \textbf{\$299} & \textbf{40} & 7--15 & 8GB & \textbf{60--80} & \textbf{★★★★★} & \textbf{\$7.48} & \textbf{District/regional hospitals (best price-performance)} \\
+
+\textbf{Jetson Xavier NX} & \$399 & 21 & 10--15 & 8GB & 60--70 & ★★★★☆ & \$19 & Alternative to Orin Nano \\
+
+\textbf{Intel NCS2} & \$69--99 & 1 & \textcolor{red}{<5} & N/A & 20--25 & ★★★★☆ & \$69--99 & Intel systems \\
+
+\textbf{Hailo-8 M.2} & \$70--100 & 26 & \textcolor{red}{2.5} & N/A & 60--75 & ★★★★☆ & \textcolor{red}{\$2.69--3.85} & Emerging option (very efficient) \\
+
+\textbf{Jetson Nano} & \$99 & \textcolor{red}{0.5} & 5--10 & 4GB & \textcolor{red}{8--15} & ★★★☆☆ & \textcolor{red}{\$198} & Budget option (discontinued) \\
+
+\textbf{Jetson AGX Orin} & \$1,999+ & 275 & 15--60 & 32--64GB & 150+ & ★★☆☆☆ & \$7.27 & Too expensive for most LMICs \\
+
+\textbf{Desktop GPU (RTX 3080)} & \$700+ & \textcolor{red}{~238} & 200--350 & 10--24GB & 200+ & ★★☆☆☆ & \textcolor{red}{\$2.94} & High power, requires grid, not portable \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Model Optimisation Techniques for Edge Deployment.} Comparison of compression and acceleration methods to enable real-time inference on low-power devices.}
+\label{tab:lmic-model-optimisation}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1.5cm}p{1.8cm}p{1.5cm}p{1.5cm}p{3cm}p{2cm}}
+\toprule
+\textbf{Method} & \textbf{Compression} & \textbf{Accuracy Loss} & \textbf{Speedup} & \textbf{LMIC Score} & \textbf{Description} & \textbf{Use Case} \\
+\midrule
+
+\textbf{INT8 Quantisation} & \textbf{4×} & \textbf{1--2\% (QAT)} & \textbf{2--3×} & \textbf{★★★★★} & Convert FP32 weights/activations to 8-bit integers; quantisation-aware training (QAT) fine-tunes for minimal loss & \textbf{Optimal for edge (Jetson, Coral, mobile)} \\
+
+\textbf{FP16 (Half Precision)} & 2× & \textcolor{red}{<0.5\%} & 1.5--2× & ★★★★☆ & Use 16-bit floats instead of 32-bit; native on modern GPUs (Tensor Cores) & Modern GPUs (Jetson, RTX); minimal loss \\
+
+\textbf{Pruning (50--70\%)} & 2--3× & \textcolor{red}{<1\%} & 2--10× & ★★★★☆ & Remove low-magnitude weights; retrain to recover accuracy; structured pruning for hardware acceleration & Combined with quantisation for max speedup \\
+
+\textbf{Pruning (90\%+)} & 10--25× & 2--5\% & Variable & ★★★☆☆ & Aggressive pruning for extreme compression; higher accuracy loss; requires careful retraining & Ultra-constrained devices (mobile, microcontrollers) \\
+
+\textbf{Knowledge Distillation} & 3--10× & 1--3\% (95--99\% retention) & 2--5× & ★★★★☆ & Train small ``student'' model to mimic large ``teacher'' model; transfers learned representations & Cloud (teacher) → edge (student) deployment \\
+
+\textbf{Dynamic Quantisation} & \textcolor{red}{2--4×} & \textcolor{red}{0.5--1\%} & \textcolor{red}{1.5--2×} & ★★★★☆ & Quantize activations dynamically at runtime; weights quantised offline & CPU inference (ONNX Runtime, PyTorch Mobile) \\
+
+\textbf{Neural Architecture Search (NAS)} & Variable & \textcolor{red}{0--2\%} & \textcolor{red}{1--3×} & ★★★☆☆ & Automatically design efficient architectures (e.g. EfficientNet, MobileNet); search cost amortised over deployment & Designing new models; not for existing models \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Inference Frameworks for Edge Deployment.} Comparison of software frameworks for optimizing and deploying models on diverse edge hardware.}
+\label{tab:lmic-inference-frameworks}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{2cm}p{3cm}p{2cm}p{1.5cm}p{3cm}}
+\toprule
+\textbf{Framework} & \textbf{Developer} & \textbf{Target Hardware} & \textbf{Precision Support} & \textbf{LMIC Score} & \textbf{Key Strengths} \\
+\midrule
+
+\textbf{ONNX Runtime} & Microsoft & Universal (CPU, NVIDIA, AMD, Intel, ARM) & FP32/16, INT8, dynamic & \textbf{★★★★★} & \textbf{No vendor lock-in; works on any hardware; critical for opportunistic procurement in LMICs} \\
+
+\textbf{TensorRT} & NVIDIA & NVIDIA GPUs only (Jetson, RTX) & FP32/16, INT8, FP8 & ★★★☆☆ & 2--8× speedup on Jetson/RTX; requires NVIDIA hardware (limits flexibility) \\
+
+\textbf{TensorFlow Lite} & Google & Mobile, edge, Coral TPU & FP32/16, INT8, dynamic & ★★★★☆ & Mature mobile ecosystem; 3× speedup; strong Coral support; good documentation \\
+
+\textbf{OpenVINO} & Intel & Intel CPUs, iGPUs, VPUs & FP32/16, INT8 & ★★★★☆ & Optimised for common Intel CPUs (many existing LMIC PCs); good for upgrading existing systems \\
+
+\textbf{CoreML} & Apple & Apple devices only (iPhone, Mac) & FP32/16, INT8 & ★★☆☆☆ & Expensive hardware (\$800+ iPhones); vendor lock-in; not feasible for most LMICs \\
+
+\textbf{PyTorch Mobile} & Meta & Mobile (Android, iOS) & FP32/16, INT8 & ★★★★☆ & Easy PyTorch → mobile export; good for smartphone-based solutions; supports quantisation \\
+
+\textbf{Apache TVM} & Apache & Universal (CPU, GPU, mobile, FPGA) & FP32/16, INT8, custom & ★★★☆☆ & Most flexible; supports exotic hardware; requires expertise (steep learning curve) \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{LMIC Infrastructure Challenges and Mitigation Strategies.} Quantitative evidence of resource constraints in LMICs and practical solutions.}
+\label{tab:lmic-infrastructure-challenges}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{3cm}p{3.5cm}p{3.5cm}p{1.5cm}}
+\toprule
+\textbf{Challenge} & \textbf{Quantitative Data} & \textbf{Impact on AI Deployment} & \textbf{Mitigation Strategies} & \textbf{Priority} \\
+\midrule
+
+\textbf{Surgical Workforce Shortage} & \textbf{72× shortage}: 0.015 surgeons/100K (low-income) vs 1.087 (HIC); \textbf{ZERO} low-income countries meet 5K procedures/100K benchmark & Massive training demand; no expert supervisors for feedback; manual skill assessment impractical at scale & AI enables scalable automated assessment without expert time; \textbf{primary motivation for AI adoption} & ★★★★★ \\
+
+\textbf{Power Instability} & 37\% LMIC hospitals report frequent outages; rural areas: intermittent grid power (4--12 hr/day) & System downtime during training; data loss; cannot run high-power GPUs (200--350W) & \textcolor{red}{<10W edge devices (Pi, Jetson); 4hr battery backup; solar power (50W panel \$50--100); offline operation} & ★★★★★ \\
+
+\textbf{Internet Connectivity} & 55\% poor quality; rural: limited or no broadband; latency >500ms; intermittent dropouts & Cannot rely on cloud inference (latency, cost, reliability); model updates difficult & \textbf{Offline-first architecture}: local edge inference; periodic model sync when connected; asynchronous upload of training data & ★★★★★ \\
+
+\textbf{Budget Constraints} & Healthcare spending: \textbf{\$18.3/capita} (low-income), \$47.4 (lower-middle), \$167.5 (upper-middle) vs \$1000+ (HIC) & Cannot afford \$10K--100K commercial systems (MISTELS \$15--30K, EM trackers \$30--50K, da Vinci \$1--2M) & \textbf{Ultra-low-cost}: \$110 Pi+Coral, \$299 Jetson; open-source software; repurpose existing smartphones; local manufacturing of trainers (\$50--200) & ★★★★★ \\
+
+\textbf{Technical Expertise Gap} & Limited AI/ML knowledge; few data scientists; IT support minimal or absent & Deployment barriers; maintenance challenges; troubleshooting failures; model updates & Simple user interfaces (no technical skill required); training-the-trainer programs; remote support via telemedicine networks; pre-configured turnkey systems & ★★★★☆ \\
+
+\textbf{Training Data Scarcity} & Limited annotated LMIC surgical videos; \textbf{ZERO public LMIC datasets}; privacy/ethics barriers to sharing & Cannot train models from scratch; HIC-trained models fail (93\%→27\% cross-site); domain shift & Transfer learning from HIC datasets + fine-tune on small LMIC data (50--100 samples); few-shot learning; synthetic data augmentation; federated learning (multi-site without data sharing) & ★★★★☆ \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{LMIC Deployment Tiers and Recommendations.} Practical deployment strategies matching technology choices to resource availability and clinical context.}
+\label{tab:lmic-deployment-tiers}
+\footnotesize
+\begin{tabular}{p{1.5cm}p{2cm}p{2cm}p{1.5cm}p{4cm}p{2.5cm}}
+\toprule
+\textbf{Tier} & \textbf{Hardware} & \textbf{Models} & \textbf{Cost} & \textbf{Target Context \& Capabilities} & \textbf{Rationale} \\
+\midrule
+
+\textbf{Tier 1} & Pi 4 + Coral USB & YOLOv5n, TFLite-optimised, feature-based ML (SVM, RF) & \textbf{\$110} & \textbf{Primary clinics}: Basic tool detection (30--40 FPS, 75--85\%); simple motion metrics; binary skill classification (expert vs novice) & Most affordable; 5--7W (solar feasible); proven reliability; sufficient for basic assessment \\
+
+\textbf{Tier 2} & Jetson Orin Nano & YOLOv5s/v8s INT8, ByteTrack, MobileSAM, EfficientNet-B0 & \textbf{\$299} & \textbf{District/regional hospitals}: Real-time multi-tool tracking (60--80 FPS, 85--90\%); segmentation; multi-class skill prediction; \textbf{optimal price-performance} & Best balance: 40 TOPS, 8GB RAM, TensorRT support; handles complex pipelines (detection+tracking+assessment) \\
+
+\textbf{Tier 3} & Jetson Xavier/Orin NX or mid-range PC GPU & YOLOv8m, StrongSORT, Attention U-Net, TCN/ResNet-LSTM & \$399--800 & \textbf{Teaching hospitals}: Advanced analytics (90--95\% accuracy); multi-camera; gesture recognition; detailed sub-skill feedback; research & Higher compute for marginal accuracy gain; multi-camera setups; model training/fine-tuning on-site \\
+
+\textbf{Research} & Desktop GPU (RTX 3080+) & CNN-LSTM, Transformers, Mask R-CNN, large ensembles & \$700+ & \textbf{Well-funded research institutions}: Model development (95--98\% accuracy); large dataset annotation; benchmarking; publication & Not scalable to most LMICs; requires stable power (200--350W), air conditioning, technical expertise \\
+
+\textbf{Smartphone} & Existing phones & Lightweight CNN (MobileNet, EfficientNet-Lite), TFLite & \textcolor{red}{\$0--300} & \textbf{Universal access}: Cognitive simulators (Touch Surgery: 89.7\% vs 63.4\% RCT); basic video recording; simple feedback & \textbf{Leverages existing devices}; offline capable; proven effective (RCT evidence); no additional hardware cost \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Deployment Best Practices and Success Factors.} Evidence-based recommendations from successful LMIC surgical training programs.}
+\label{tab:lmic-deployment-best-practices}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Success Factor} & \textbf{Evidence from Literature} & \textbf{Practical Recommendations} \\
+\midrule
+
+\textbf{Local Ownership} & Rwanda Touch Surgery RCT: sustained 90-day outcomes (89.7\% vs 63.4\%, p<0.001); Tanzania: programs collapsed post-donor funding without local buy-in & Involve local faculty from inception; institutional budget commitment (not time-limited grants); local champions; address local needs (not donor-driven agendas) \\
+
+\textbf{Context-Appropriate Technology} & India low-cost trainers: \$50--200 vs \$15K+ commercial; comparable skill gains; 40--60\% travel cost reduction via telesimulation & Match technology to infrastructure: smartphone-first if unstable power; offline-capable; <10W devices for solar; avoid cloud dependencies; test on local equipment before deployment \\
+
+\textbf{Training-the-Trainer} & India Bangalore: 109 trainees at \$139--151/trainee via training-the-trainer model (vs \$1100/trainee direct); sustainable scalability & Build local capacity: train local faculty to train others; multiplier effect; reduces external dependency; culturally appropriate; sustainable post-project \\
+
+\textbf{Simple, Robust Systems} & Kenya: \$50 trainer boxes effective; minimal maintenance; high acceptance; PAACS/Michigan: 72\% accuracy sufficient for expert-scarce contexts & Prioritize reliability over marginal accuracy (75--85\% acceptable if consistent); simple interfaces (minimal training); low maintenance (no consumables); rugged hardware \\
+
+\textbf{Economic Sustainability} & Zambia newborn care: \$1100/trainee, 97 lives saved (cost-effective); Sub-Saharan circumcision: low-cost reusable trainers with high validity & Hub-and-spoke model (central simulation + outreach); reusable equipment; open-source software (no licensing); local manufacturing (reduces cost 75--99\%); shared resources across institutions \\
+
+\textbf{Iterative Adaptation} & Multi-country studies: extensive activity but limited rigorous evaluation (19 published vs 66 active programs); need pragmatic effectiveness research & Start with pilots (10--20 users); iterate based on feedback; adapt to local workflows; address unforeseen barriers; scale gradually (avoid big-bang); monitor longitudinal impact (skills retention, clinical outcomes) \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

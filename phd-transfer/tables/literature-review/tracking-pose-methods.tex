@@ -1,0 +1,73 @@
+% Tracking and Pose Estimation Methods Comparison Table
+% Created 2025-10-30
+% Modified to landscape with longtable for continuation
+
+\begin{landscape}
+\small
+\begin{longtable}{p{4.5cm}p{5cm}p{2.5cm}p{6.5cm}p{3.5cm}}
+\caption{\textbf{Surgical Instrument Tracking and Pose Estimation Methods.} Basic comparison of some state-of-the-art approaches for surgical tool detection, tracking, and 6-DoF pose estimation. Performance metrics are not provided as models were not validated on the same datasets, making direct comparisons unreliable.}
+% Methods utilizing lightweight architectures or optimisations (INT8 quantisation, pruning) are noted for edge computing feasibility \citep{nwoyeSurgiTrackFinegrainedMulticlass2025, hasan_detection_2021, allan_3d_2018}.
+\label{tab:tracking-pose-methods}\\
+\toprule
+\textbf{Method} & \textbf{Task} & \textbf{Speed (FPS)} & \textbf{Architecture} & \textbf{Reference} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{c}{\textit{\small (Table \ref{tab:tracking-pose-methods} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Method} & \textbf{Task} & \textbf{Speed (FPS)} & \textbf{Architecture} & \textbf{Reference} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{5}{p{18cm}}{\textbf{Key Observations:} (1) YOLO-based methods dominate due to real-time performance and edge compatibility. (2) Transformer-based methods achieve high accuracy but require more powerful GPU resources unsuitable for most LMIC contexts. (3) 6-DoF pose estimation methods (critical for skill assessment) require 10--35 FPS, presenting deployment challenges. (4) Training-free and vision-based markerless methods reduce data requirements, important for LMIC contexts with limited annotated datasets.}
+% (4) Quantisation (INT8) and pruning enable 2--4× speedup with <2\% accuracy loss, making edge deployment feasible on \$100--300 hardware \citep{zhao_anchor_2021, protserov_development_2024}. \\
+\endlastfoot
+
+\multicolumn{5}{l}{\textbf{\textit{2D Detection \& Tracking Methods}}} \\
+\midrule
+\textbf{SurgiTrack} & Multi-class multi-tool tracking & 25 FPS & YOLOv7 + attention + bipartite matching & \citep{nwoyeSurgiTrackFinegrainedMulticlass2025} \\
+\midrule
+\textbf{ByteTrack} & Multi-object tracking & 60--80 FPS & YOLO + association & \citep{zhang_bytetrack_2022} \\
+\midrule
+\textbf{BoT-SORT} & Multi-object tracking with re-ID & 50--70 FPS & YOLO + re-ID features & \citep{aharon_bot_2022} \\
+\midrule
+% \textbf{YOLOv8 + DeepSORT} & Tool detection + tracking & 45--60 FPS & YOLOv8s + Kalman filter & LMIC-compatible edge deployment \\
+\midrule
+\textbf{Region-based CNN} & Tool detection \& localisation & 10--20 FPS & Faster R-CNN + ResNet-50 & \citep{sarikaya_detection_2017} \\
+\midrule
+\textbf{Training-free Tracking} & Temporal tracking & N/A & No training required & \citep{koley_training_2025} \\
+\midrule
+\multicolumn{5}{l}{\textbf{\textit{3D Pose Estimation Methods (6-DoF)}}} \\
+\midrule
+\textbf{ART-Net} & Detection + 3D pose & 15--25 FPS & CNN + algebraic geometry & \citep{hasan_detection_2021} \\
+\midrule
+\textbf{3D Articulated Pose} & Robotic instrument pose & 10--20 FPS & CNN-based regression & \citep{allan_3d_2018} \\
+\midrule
+\textbf{Occlusion-robust Pose} & Markerless pose with occlusion & 20--30 FPS & Deep learning + geometric refinement & \citep{xu_occlusion_2024} \\
+\midrule
+\textbf{ERegPose} & 6D pose for snake-like instruments & 25--35 FPS & Explicit regression network & \citep{li_eregpose_2024} \\
+\midrule
+\textbf{ZebraPose} & Coarse-to-fine 6DoF & 10--15 FPS & Surface encoding network & \citep{su_zebrapose_2022} \\
+\midrule
+\textbf{Vision-based Markerless} & Continuum instrument tracking & 30--50 FPS & CNN-based tracking & \citep{wang_vision_2023} \\
+% \midrule
+% \multicolumn{7}{l}{\textbf{\textit{Optimised Methods for Edge/LMIC Deployment}}} \\
+% \midrule
+% \textbf{YOLOv8n-INT8} & Lightweight detection & 82--85\% mAP & 60--80 FPS & Quantised YOLOv8-nano (8MB model) & Jetson/Coral TPU & LMIC-optimised \\
+% \midrule
+% \textbf{MobileNet-SSD} & Mobile-friendly detection & 75--80\% mAP & 40--60 FPS & MobileNetv2 backbone & CPU/Mobile & Low resource \\
+% \midrule
+% \textbf{EfficientDet-D0} & Efficient detection & 80--85\% mAP & 30--45 FPS & Compound scaling (2.5M params) & Edge devices & Efficient \\
+% \midrule
+% \textbf{YOLOv5s-TFLite} & TensorFlow Lite deployment & 80--85\% mAP & 50--70 FPS & Optimised for mobile & Mobile/Edge & Coral TPU compatible \\
+% \midrule
+% \textbf{Pruned ResNet-50} & Lightweight backbone & 85--90\% accuracy (70\% pruned) & 40--50 FPS & Network pruning & Edge GPU & 2--3× compression \\
+
+\end{longtable}
+\normalsize
+\end{landscape}

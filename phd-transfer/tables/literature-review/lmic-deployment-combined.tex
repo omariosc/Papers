@@ -1,0 +1,92 @@
+% Combined LMIC Deployment Tables with Critical Analysis
+% Hardware + optimisation + infrastructure combined
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{p{2cm}p{1.2cm}p{1cm}p{1cm}p{1.5cm}p{1.5cm}p{3cm}p{3cm}p{2cm}p{1.5cm}}
+\caption{\textbf{LMIC Deployment Solutions: Hardware, Optimisation, and Infrastructure.} Comprehensive comparison of deployment strategies for AI surgical skill assessment in resource-constrained settings, integrating hardware options, model optimisation techniques, and infrastructure challenges.}
+\label{tab:lmic-deployment-combined}\\
+\toprule
+\textbf{Solution} & \textbf{Cost (USD)} & \textbf{Power (W)} & \textbf{TOPS} & \textbf{YOLOv5s FPS} & \textbf{Optimisation} & \textbf{Infrastructure Requirements} & \textbf{Practical Deployment Context} & \textbf{Evidence from Field} & \textbf{LMIC Score} \\
+\midrule
+\endfirsthead
+
+\multicolumn{10}{c}{\textit{\small (Table \ref{tab:lmic-deployment-combined} continued from previous page)}}\\[0.5ex]
+\toprule
+\textbf{Solution} & \textbf{Cost (USD)} & \textbf{Power (W)} & \textbf{TOPS} & \textbf{YOLOv5s FPS} & \textbf{Optimisation} & \textbf{Infrastructure Requirements} & \textbf{Practical Deployment Context} & \textbf{Evidence from Field} & \textbf{LMIC Score} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{10}{r}{\textit{\small (Continued on next page)}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{10}{l}{\textbf{Tier 1: Primary Clinics (\$0--150)}} \\
+\midrule
+
+\textbf{Smartphone (existing)} & \textbf{\$0--50} & 3--5 & \textcolor{red}{~2} & 10--15 (TFLite) & TFLite INT8, MobileNet variants & Existing device; offline capable; USB charging & \textbf{Universal access}: cognitive simulators, basic video recording, simple feedback & \textcolor{red}{\textbf{Touch Surgery RCT}: 89.7\% vs 63.4\% control (p<0.001) sustained 90 days} & \textbf{★★★★★} \\
+
+\textbf{Pi 4 + Coral USB} & \textbf{\$110} & 5--7 & 4 & 30--40 & TFLite INT8 on Coral TPU & 5--7W (solar: 50W panel \$50--100); battery: 4hr UPS \$30 & \textbf{Primary clinics}: basic tool detection (YOLOv5n 75--85\%), motion metrics, binary skill & Kenya \$50 trainers: comparable to \$15K commercial; Tanzania local manufacture: 75--99\% cost reduction & \textbf{★★★★★} \\
+
+\midrule
+\multicolumn{10}{l}{\textbf{Tier 2: District/Regional Hospitals (\$200--500)}} \\
+\midrule
+
+\textbf{Jetson Orin Nano} & \textbf{\$299} & 7--15 & \textbf{40} & \textbf{60--80} & TensorRT INT8 (4× compression, 2--3× speedup, <2\% loss) & 7--15W (UPS manageable); stable power preferred but tolerates outages with backup & \textbf{District hospitals}: YOLOv8s (85--90\%), ByteTrack, MobileSAM 20--30 FPS; comprehensive multi-tool tracking + assessment & YOLOv7-RepFPN: 63 FPS (50\% faster than vanilla, 1\% mAP loss); YOLOv8m real-world: 45--60 FPS high precision & \textbf{★★★★★} \\
+
+\textbf{Coral Dev Board} & \$149 & \textcolor{red}{2--5} & 4 & 35--45 & TFLite INT8 & Similar to Pi+Coral; integrated solution & Basic detection; alternative to Pi+Coral & Not extensively validated in surgical contexts & ★★★★☆ \\
+
+\midrule
+\multicolumn{10}{l}{\textbf{Tier 3: Teaching/Research Hospitals (\$400--1000)}} \\
+\midrule
+
+\textbf{Jetson Xavier NX} & \$399 & 10--15 & 21 & 60--70 & TensorRT INT8 & 10--15W; stable power + cooling & Regional hospitals: advanced analytics, multi-camera, research & Alternative to Orin Nano; older but proven & ★★★★☆ \\
+
+\textbf{Mid-range GPU (used)} & \$300--600 & 150--250 & \textcolor{red}{~100} & 100--150 & ONNX Runtime FP16/INT8 & 150--250W (requires stable grid); cooling; desktop setup & Teaching hospitals: model training, batch processing, offline analysis & \textcolor{red}{Contradiction: power draw 20--35× edge devices; frequent outages (37\% hospitals) make impractical} & ★★★☆☆ \\
+
+\midrule
+\multicolumn{10}{l}{\textbf{Infrastructure Challenges (Quantitative)}} \\
+\midrule
+
+\textbf{Power Instability} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & <10W design enables solar/battery & \textcolor{red}{\textbf{37\% LMIC hospitals report frequent outages}}; rural: 4--12 hr/day grid power & Systems >10W require UPS (\$100--500); >50W impractical without reliable grid & Rwanda sustains 90-day outcomes with smartphone (3--5W); unstable power kills GPU deployments & \textcolor{red}{\textbf{Critical}} \\
+
+\textbf{Internet Connectivity} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & Offline-first: local inference, periodic sync & \textcolor{red}{\textbf{55\% poor quality}}; rural limited; latency >500ms; intermittent & Cannot rely on cloud; all processing local; model updates when connected & Cloud-based systems fail in 55\%+ LMICs; offline edge proven in Tanzania, Kenya & \textcolor{red}{\textbf{Critical}} \\
+
+\textbf{Budget Constraints} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & Open-source software; reusable equipment; local manufacturing & \textcolor{red}{\textbf{\$18.3/capita (low-income), \$47.4 (lower-middle) vs \$1000+ HIC}}; cannot afford \$10K--100K systems & \$100--500 budgets; hub-and-spoke models; shared resources & India \$139--151/trainee (training-the-trainer) vs \$1100 direct; 87\% cost reduction & \textcolor{red}{\textbf{Critical}} \\
+
+\textbf{Workforce Shortage} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & AI scales without expert time & \textcolor{red}{\textbf{72× shortage}: 0.015/100K (low-income) vs 1.087 (HIC); \textbf{ZERO} low-income countries meet 5K/100K benchmark} & Automated assessment enables scalable training without expert bottleneck & \textcolor{red}{\textbf{Primary motivation for AI}}: scales where human experts unavailable & \textcolor{red}{\textbf{Critical}} \\
+
+\end{longtable}
+\end{landscape}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Critical Analysis: The Cost-Performance-Accessibility Trilemma in LMIC Deployment.} Synthesis of fundamental trade-offs and contradictions in deploying AI for resource-constrained surgical training.}
+\label{tab:lmic-deployment-trilemma}
+\footnotesize
+\begin{tabular}{p{3.5cm}p{5cm}p{5.5cm}}
+\toprule
+\textbf{Trilemma / Contradiction} & \textbf{Evidence \& Quantification} & \textbf{Implications \& Resolution} \\
+\midrule
+
+\textbf{Performance vs Accessibility} & Desktop GPU (\$700, 150--250W, 200+ FPS, 95\%+ accuracy) vs Pi+Coral (\$110, 5--7W, 30--40 FPS, 75--85\% accuracy). \textbf{7× cost, 30× power, 5× FPS, 10--20\% accuracy gain} & \textcolor{red}{\textbf{Diminishing returns}: Marginal 10--20\% accuracy gain costs 7× more, requires 30× power (eliminating 95\% LMIC contexts with unstable grids). \textbf{Resolution}: ``Good enough'' 75--85\% accuracy at \$110 deployed broadly > perfect 95\% at \$700 unavailable} \\
+
+\textbf{Cloud vs Edge} & Cloud (AWS g4dn.xlarge \$0.526/hr = \$380/mo continuous): unlimited compute, automatic updates, centralised BUT requires internet (55\% poor), latency >500ms, recurring cost vs Edge (\$110--300 one-time): limited compute, manual updates, distributed BUT offline, <10ms latency, zero recurring & \textcolor{red}{\textbf{Infrastructure reality}: 55\% poor internet + 37\% power outages = cloud impractical for 60--70\% LMICs. \textbf{Resolution}: Offline-first edge + periodic cloud sync when connected (hybrid model)} \\
+
+\textbf{Accuracy vs Interpretability} & Deep learning (CNN-LSTM: 98.4\% accuracy, black box) vs Feature ML (PCA+RF: 90--96\% accuracy, feature importance interpretable). \textbf{2--8\% accuracy sacrifice for transparency} & \textcolor{red}{\textbf{Clinical acceptance paradox}: Surgeons distrust 98\% black box (``why did it score me 72\%?'') but trust 90\% interpretable (``path length 1.8× expert, smoothness 0.6''). \textbf{For LMICs, interpretability > marginal accuracy} for adoption} \\
+
+\textbf{State-of-Art vs Deployability} & SOTA transformers (DETR, RT-DETR: 90--95\% mAP, 8--15 FPS GPU, >12GB VRAM) vs Deployable CNN (YOLOv8s: 85--90\% mAP, 60--80 FPS Jetson Orin Nano, 8GB) & \textcolor{red}{\textbf{Research-practice gap}: 80--90\% of surgical AI literature evaluates SOTA models inaccessible to LMICs. \textbf{Need paradigm shift}: optimize for deployment constraints (power, cost, latency) not just benchmark accuracy} \\
+
+\textbf{Data Availability vs Domain Shift} & All public datasets from HICs (France, Germany, US; modern HD 720p--1080p equipment). Training on HIC data → 93\% within-dataset BUT 69\% multi-site → 27\% cross-procedure (\textbf{66\% absolute drop}) & \textcolor{red}{\textbf{Catastrophic failure}: Models trained on HIC data fundamentally unreliable for LMICs without local validation. \textbf{Critical gap}: ZERO public LMIC datasets. \textbf{Resolution}: Transfer learning + fine-tune on 50--100 local samples OR collect LMIC validation sets} \\
+
+\textbf{Proven Effective vs Technically Simple} & \textcolor{red}{\textbf{Touch Surgery smartphone RCT}}: 89.7\% vs 63.4\% control (p<0.001), \$0--50, sustained 90 days, no special hardware, offline capable vs Complex AI pipelines: detection + tracking + assessment, \$300--1000, requires technical setup, limited validation & \textcolor{red}{\textbf{Paradox}: Most effective LMIC intervention (smartphone cognitive simulators) receives minimal research attention vs complex AI systems with zero RCT validation. \textbf{Recommendation}: Prioritize proven simple solutions (smartphones, low-cost trainers) over unvalidated complex AI} \\
+
+\textbf{72× Workforce Shortage vs Technology Complexity} & \textbf{0.015 surgeons/100K (low-income) vs 1.087 (HIC) = 72× gap}; WHO projects 10M shortfall by 2030 hitting LMICs BUT AI deployment requires: technical expertise (limited), data scientists (absent), IT support (minimal), troubleshooting (challenging) & \textcolor{red}{\textbf{Deployment barrier}: AI promised to address workforce shortage but ironically requires technical workforce to deploy. \textbf{Resolution}: Turnkey pre-configured systems, training-the-trainer for AI operation, remote support via telemedicine, simple interfaces (zero ML knowledge required)} \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

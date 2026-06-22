@@ -1,0 +1,59 @@
+OVERALL SCREENING SUMMARY
+Generated: 2025-09-02
+============================================================
+
+FINAL STATISTICS (After Zotero Update)
+============================================================
+
+SOURCE BREAKDOWN:
+  Zotero:         68 papers → 12 included (17.6%)
+  Google Scholar: 68 papers →  1 included (1.5%) (1 also included but duplicate)
+  Extra:          13 papers →  3 included (23.1%)
+  ──────────────────────────────────────────────
+  Total:         149 papers → 17 included (11.4%)
+
+DEDUPLICATION:
+  Papers before: 17
+  Duplicates removed: 2
+  Unique papers: 15
+
+EXCLUSION ANALYSIS (132 papers excluded):
+  1. No full text (11_Exclude_NoFT):        57 papers (43.2%)
+  2. Single specialty (2_Exclude_SC):       46 papers (34.8%)
+  3. Not relevant (6_Exclude_NR):           27 papers (20.5%)
+  4. Outside date range (8_Exclude_Date):   10 papers (7.6%)
+  5. Trainees only (3_Exclude_TR):           7 papers (5.3%)
+  6. Duplicate (9_Exclude_Dup):              1 papers (0.8%)
+
+KEY FINDINGS:
+- Zotero had the highest inclusion rate (17.6%)
+- Google Scholar had many papers without abstracts/full text
+- Extra papers (manually added) had highest quality (23.1% included)
+- After deduplication: 15 unique papers for full-text review
+
+FILES GENERATED:
+  Included papers:
+  - data/ris/zotero (screened).ris (12 papers)
+  - data/ris/google-scholar (abstract screened).ris (2 papers, but 1 duplicate)
+  - data/ris/extra (screened).ris (3 papers)
+  - data/ris/all_included.ris (15 unique papers)
+
+  Excluded papers:
+  - data/csv/zotero-exclude.csv
+  - data/csv/google-scholar-abstract-exclude.csv
+  - data/csv/extra-exclude.csv
+
+  Statistics:
+  - data/txt/zotero-statistics.txt
+  - data/txt/google-scholar-statistics.txt
+  - data/csv/extra_stats.json
+  - data/txt/merge_report.txt
+
+NEXT STEPS:
+1. Obtain full-text PDFs for the 15 included papers
+2. Perform full-text screening using detailed criteria
+3. Extract data using standardized extraction form
+4. Assess quality using ROBINS-I or Newcastle-Ottawa Scale
+5. Synthesize findings (narrative or meta-analysis if appropriate)
+
+============================================================

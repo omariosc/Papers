@@ -1,0 +1,13 @@
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Comparison of Surgical Instrument Datasets.} The in-vitro datasets have a much larger number of labelled frames compared to the in-vivo datasets. Resolution varies across all datasets. The ART-Net and EndoVis 2015 datasets originally contained segmentation masks which were converted to regular bounding boxes as in the training datasets.}
+    \label{tab:detection:dataset-summary}
+    \begin{tabular}{|p{3cm}|p{1.6cm}|p{2.2cm}|p{2.3cm}|p{3.8cm}|}
+    \hline
+    \textbf{Dataset} & \textbf{Labelled Frames} & \textbf{Resolution} & \textbf{Context} & \textbf{Tool Annotation} \\ \hline
+    In-house & 3,725 & 1280$\times$720 & Peg Transfer & Bounding box \\ \hline
+    WMU Box-Trainer \citep{fathabadi_box-trainer_2022} & 3,061 & 1,600$\times$1,216, 1,024$\times$768 & Peg Transfer & Bounding box \\ \hline
+    ART-Net \citep{hasan_detection_2021} & 635 & 1,920$\times$1080 & Hysterectomy & Segmentation masks \\ \hline
+    \cite{EndoVisSubInstrumentGrandChallenge} & 340 & 640$\times$480 & Colorectal & Segmentation masks \\ \hline
+    \end{tabular}
+\end{table}

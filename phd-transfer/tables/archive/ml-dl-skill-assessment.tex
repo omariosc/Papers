@@ -1,0 +1,162 @@
+% Machine Learning and Deep Learning Methods for Surgical Skill Assessment
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Feature-Based Machine Learning for Skill Assessment.} Traditional ML classifiers applied to kinematic features for surgical skill classification, evaluated for accuracy, training efficiency, and LMIC deployment feasibility.}
+\label{tab:ml-skill-assessment}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1.5cm}p{1.2cm}p{1.5cm}p{1.5cm}p{1.5cm}p{2cm}p{1.5cm}p{1.5cm}}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{F1 Score} & \textbf{Training Time} & \textbf{Inference} & \textbf{Samples Needed} & \textbf{Interpretability} & \textbf{Memory} & \textbf{LMIC Suitability} \\
+\midrule
+
+\textbf{SVM (RBF)} & 80--90\% & 0.75--0.85 & 1--30 sec & \textcolor{red}{<1ms} & 50+ & Moderate & \textcolor{red}{<10MB} & ★★★★★ Excellent \\
+
+\textbf{Random Forest} & 74--79\% & 0.78 & 1--5 min & \textcolor{red}{<1ms} & 50--100 & High & \textcolor{red}{<50MB} & ★★★★★ Excellent \\
+
+\textbf{PCA + RF} & \textbf{90--96\%} & 0.78 & \textcolor{red}{<1 min} & \textcolor{red}{<1ms} & 100+ & Moderate & \textcolor{red}{<10MB} & \textbf{★★★★★ Excellent} \\
+
+\textbf{HMM} & 70--85\% & 0.70--0.80 & 1--10 min & \textcolor{red}{<1ms} & 100+ & Very High & \textcolor{red}{<20MB} & ★★★★★ Excellent \\
+
+\textbf{XGBoost} & 82--88\% & 0.80--0.85 & 2--10 min & \textcolor{red}{<5ms} & 100+ & Moderate & \textcolor{red}{<100MB} & ★★★★☆ High \\
+
+\textbf{Logistic Regression} & \textcolor{red}{75--85\%} & \textcolor{red}{0.72--0.80} & \textcolor{red}{<1 min} & \textcolor{red}{<1ms} & \textcolor{red}{50+} & Very High & \textcolor{red}{<5MB} & ★★★★★ Excellent \\
+
+\textbf{k-NN} & \textcolor{red}{70--80\%} & \textcolor{red}{0.68--0.75} & \textcolor{red}{None (lazy)} & \textcolor{red}{1--10ms} & \textcolor{red}{50+} & Low & \textcolor{red}{<20MB} & ★★★★☆ High \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Deep Learning Architectures for Skill Assessment on JIGSAWS.} Performance of neural network architectures on the JIGSAWS dataset surgical tasks (suturing, knot-tying, needle-passing) and Global Rating Scale (GRS) prediction.}
+\label{tab:dl-skill-assessment-jigsaws}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{1.5cm}p{1.5cm}p{1.8cm}p{1.5cm}p{1.8cm}p{1.2cm}p{1.2cm}p{1.5cm}}
+\toprule
+\textbf{Architecture} & \textbf{Suturing} & \textbf{Knot-Tying} & \textbf{Needle-Passing} & \textbf{GRS (SCC)} & \textbf{Training (GPU)} & \textbf{FPS} & \textbf{Params (M)} & \textbf{LMIC Score} \\
+\midrule
+
+\textbf{CNN-LSTM} & \textbf{98.4\%} & 94.7\% & \textbf{98.4\%} & 0.82--0.88 & 5--8 hr & GPU: 20--30, CPU: 2--5 & \textcolor{red}{~30} & ★★★☆☆ Moderate \\
+
+\textbf{ResNet-LSTM} & 92.5\% & 91.3\% & 95.4\% & 0.60--0.88 & 4--6 hr & GPU: 30--50, CPU: 5--10 & 25.6 & ★★★☆☆ Moderate \\
+
+\textbf{TCN} & 83--89\% & 85--90\% & 80--88\% & 0.80--0.85 & 4--8 hr & GPU: 40--60 & Variable & ★★★★☆ High \\
+
+\textbf{Transformer} & 88--89\% & \textbf{97.5\%} & \textcolor{red}{N/A} & 0.83--0.88 & 6--10 hr & GPU: 15--25 & 20--40 & ★★★☆☆ Moderate \\
+
+\textbf{EfficientNet-B0} & 85--90\% & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textbf{2--3 hr} & \textbf{CPU: 10--15} & \textbf{5.3} & \textbf{★★★★★ Excellent} \\
+
+\textbf{PCA + CNN} & 96.84\% & 95.36\% & 92.75\% & \textcolor{red}{N/A} & 2--4 hr & GPU: 30--50 & Variable & ★★★☆☆ Moderate \\
+
+\textbf{DenseNet-121} & \textcolor{red}{93\% (Cholec80)} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{N/A} & \textcolor{red}{6--8 hr} & \textcolor{red}{GPU: 25--35} & \textcolor{red}{8} & ★★☆☆☆ Low \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Deep Learning Architecture Characteristics for Skill Assessment.} Additional details on strengths, weaknesses, data requirements, and key studies for neural architectures.}
+\label{tab:dl-skill-characteristics}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{2.5cm}p{3.5cm}p{3.5cm}p{2.5cm}}
+\toprule
+\textbf{Architecture} & \textbf{Data Requirements} & \textbf{Strengths} & \textbf{Weaknesses} & \textbf{Key Studies} \\
+\midrule
+
+\textbf{CNN-LSTM} & 1000+ samples & Highest accuracy on JIGSAWS (98.4\% suturing/needle-passing), captures spatial + temporal features, proven benchmark & Heavy (30M params), requires GPU for training, prone to overfitting on small datasets, slow CPU inference (2--5 FPS) & Reiley et al. 2011, Ahmidi et al. 2015 \\
+
+\textbf{ResNet-LSTM} & 1000+ samples & Strong spatial features via residual connections, good temporal modeling, robust to vanishing gradients & Lower accuracy than CNN-LSTM on most tasks, still heavy (25.6M params), requires extensive tuning & Strøm et al. 2018 \\
+
+\textbf{TCN} & 500--1000 samples & Parallelizable training (faster than LSTM), comparable accuracy, flexible receptive field via dilations, efficient & Lower peak accuracy than LSTM-based, requires careful receptive field tuning, variable performance across tasks & Funke et al. 2019, Lea et al. 2017 \\
+
+\textbf{Transformer} & 1000+ samples & Highest knot-tying accuracy (97.5\%), global context via self-attention, no recurrence needed & Very slow (15--25 FPS GPU), high memory for attention, requires large datasets, long training (6--10 hr) & Vaswani et al. 2017 (adapted to surgical) \\
+
+\textbf{EfficientNet-B0} & 500+ samples & \textbf{Best LMIC choice}: small (5.3M params), fast training (2--3 hr), CPU-deployable (10--15 FPS), efficient compound scaling & Moderate accuracy (85--90\%), less temporal modeling (single-frame or short clips), not extensively validated on JIGSAWS & Tan \& Le 2019, adapted to surgical \\
+
+\textbf{PCA + CNN} & 500--1000 samples & Very high accuracy (96.84\% suturing), dimensionality reduction aids generalisation, interpretable PCA components & Complex pipeline (PCA pre-processing + CNN), requires kinematic or dense features, not end-to-end & Zia \& Essa 2018 \\
+
+\textbf{DenseNet-121} & 1000+ samples & Good feature reuse via dense connections, competitive on Cholec80 (93\% within-dataset) & \textbf{Catastrophic generalisation}: 93\% → 69\% multi-site → 27\% cross-procedure; heavy (8M params for classification head) & Huang et al. 2017 (DenseNet), surgical studies show domain shift \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Sub-Skill and Fine-Grained Assessment Methods.} Approaches for providing detailed, interpretable feedback on specific surgical skills and maneuvers.}
+\label{tab:sub-skill-assessment}
+\footnotesize
+\begin{tabular}{p{2.5cm}p{2.5cm}p{2cm}p{2cm}p{2cm}p{1.5cm}p{2.5cm}}
+\toprule
+\textbf{Method} & \textbf{Granularity} & \textbf{Performance} & \textbf{Training Needs} & \textbf{Interpretability} & \textbf{LMIC Score} & \textbf{Key Benefit} \\
+\midrule
+
+\textbf{OPI-based} & 43 objective metrics (2--10 selected) & 80--95\% accuracy & 50--100 procedures & Very High & ★★★★★ & Actionable feedback (``reduce movements by 40\%''); OR 3.6 (95\% CI: 1.67--7.62) \\
+
+\textbf{OSATS Prediction} & 6--8 domains & SCC 0.56--0.95 & 100+ procedures & Moderate & ★★★☆☆ & Aligns with established framework; familiar to surgeons \\
+
+\textbf{GRS Prediction} & Overall score & SCC 0.82--0.88 (multi-modal) & 100+ procedures & Low & ★★★☆☆ & Simple single outcome; easy to interpret but less detailed \\
+
+\textbf{Gesture Recognition} & 10--15 gestures per task & 85--95\% accuracy & 50--200 samples & High & ★★★★☆ & Task decomposition (grasp, transfer, cut); temporal structure analysis \\
+
+\textbf{CAM/Attention} & Temporal segments & 70--80\% agreement with humans & Pre-trained model & High & ★★★★☆ & Visual explainability; shows critical moments; builds trust \\
+
+\textbf{Error Detection} & Specific mistakes (e.g. tissue tears, dropped tools) & \textcolor{red}{75--90\% detection} & \textcolor{red}{100+ annotated errors} & Very High & ★★★★☆ & Safety-critical; identifies hazardous actions \\
+
+\bottomrule
+\end{tabular}
+\end{table>
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{LMIC Deployment Recommendations for Skill Assessment Methods.} Matching ML/DL approaches to resource constraints and clinical requirements.}
+\label{tab:skill-assessment-lmic-recommendations}
+\footnotesize
+\begin{tabular}{p{1.5cm}p{2.5cm}p{2cm}p{4cm}p{3cm}}
+\toprule
+\textbf{Tier} & \textbf{Method} & \textbf{Data Source} & \textbf{Target Context} & \textbf{Rationale} \\
+\midrule
+
+\textbf{Tier 1} & PCA + RF, OPI-based & Kinematic (EM/IMU/optical) & Institutions with motion tracking equipment & \textbf{Optimal accuracy (90--96\%)}, fast training (<1 min), CPU-deployable (<1ms inference), highly interpretable, requires only 100 samples \\
+
+\textbf{Tier 2} & EfficientNet-B0, SVM on visual features & Video only (smartphone/webcam) & Universal access (any LMIC setting) & Lightweight (5.3M params), CPU-capable (10--15 FPS), short training (2--3 hr), 85--90\% accuracy, no special sensors needed \\
+
+\textbf{Tier 3} & TCN, ResNet-LSTM & Video + kinematic (if available) & Regional hospitals with moderate compute & Good balance: 83--95\% accuracy, parallelizable training, GPU-deployable, can fuse modalities \\
+
+\textbf{Research} & CNN-LSTM, Transformers & Large multi-modal datasets & Well-funded research institutions & Highest accuracy (95--98\%) but requires GPU, large datasets (1000+ samples), 5--10 hr training, not scalable to most LMICs \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Critical Challenges in Skill Assessment Model Deployment.} Key issues preventing widespread adoption in LMICs and potential solutions.}
+\label{tab:skill-assessment-challenges}
+\footnotesize
+\begin{tabular}{p{3cm}p{4.5cm}p{5cm}}
+\toprule
+\textbf{Challenge} & \textbf{Impact on LMIC Deployment} & \textbf{Potential Solutions} \\
+\midrule
+
+\textbf{Catastrophic Generalisation Failure} & Models trained on HIC data (Cholec80: 93\% mAP) drop to 27\% on new procedures/sites; unusable without local validation & Multi-site LMIC validation datasets; domain adaptation (adversarial, self-supervised); transfer learning with fine-tuning on local data (even 50--100 samples helps) \\
+
+\textbf{Data Scarcity} & LMICs lack large annotated surgical video datasets; expert time for annotation limited & Semi-supervised learning (leverage unlabeled videos); weakly-supervised (clip-level labels); active learning (select most informative samples); cross-task transfer \\
+
+\textbf{Computational Constraints} & Most models require GPU (CNN-LSTM: 2--5 FPS CPU); desktop GPUs \$1000+; embedded devices <10W power & Model compression (quantisation INT8, pruning 50--70\%); knowledge distillation (large→small); efficient architectures (EfficientNet, MobileNet); edge devices (Jetson Orin Nano \$299) \\
+
+\textbf{Lack of Interpretability} & Black-box models (``you scored 72\%'') provide no actionable feedback; surgeons distrust unexplained predictions & OPI-based methods (specific metrics: ``path length 1.8× expert''); CAM/attention visualisations; feature importance (SHAP values); gesture recognition (task decomposition) \\
+
+\textbf{Skill Label Availability} & Few datasets have expert skill ratings (JIGSAWS limited); crowdsourcing non-experts unreliable & Transfer learning from JIGSAWS; self-supervised pre-training (temporal consistency, contrastive); proxy tasks (time, error counts) correlate with skill \\
+
+\textbf{Real-Time Feedback Latency} & Training requires immediate feedback (<100ms perceived latency); many models too slow (Transformers: 15--25 FPS GPU) & Lightweight models (YOLO + SORT + RF: <50ms pipeline); edge optimisation (TensorRT INT8); asynchronous processing (buffer 3--5 frames) \\
+
+\textbf{Multi-Modal Fusion Complexity} & Combining video + kinematics + force improves accuracy but increases complexity and cost & Start vision-only (accessible); add kinematics if available (low-cost IMU \$50--100); late fusion (simple concatenation) vs complex attention fusion \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\normalsize

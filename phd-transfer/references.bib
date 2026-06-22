@@ -1,0 +1,2790 @@
+% ------------------------------------------------------------------------------
+% Bibliography
+% PhD Thesis: AI-Driven Surgical Skill Training in LMICs
+% Omar Shaur Choudhry
+% University of Leeds
+% ------------------------------------------------------------------------------
+
+% TRIPOD+AI Reporting Guideline
+@article{collins2024reporting,
+  title={TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+  author={Collins, Gary S and Moons, Karel GM and Dhiman, Paula and Riley, Richard D and Beam, Andrew L and Van Calster, Ben and Ghassemi, Marzyeh and Liu, Xiaoxuan and Reitsma, Johannes B and van Smeden, Maarten and others},
+  journal={BMJ},
+  volume={385},
+  pages={e078378},
+  year={2024},
+  publisher={British Medical Journal Publishing Group},
+  doi={10.1136/bmj-2023-078378},
+  url={https://www.bmj.com/content/385/bmj-2023-078378}
+}
+
+% Add additional references below as needed
+@article{choudhry7DoFLaparoscopicPeg2025,
+  title = {7-{{DoF}} Laparoscopic Peg Transfer Dataset for Surgical Skill Assessment},
+  author = {Choudhry, Omar and Ali, Sharib and Rajasundaram, Ramanan and Biyani, Chandra Shekhar and Jones, Dominic},
+  year = {2025},
+  publisher = {Frontiers Media SA},
+  journal={29th Conference on Medical Image Understanding and Analysis},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/4EYTWJVV/Choudhry et al. - 2025 - 7-DoF laparoscopic peg transfer dataset for surgical skill assessment.pdf},
+  doi = {https://doi.org/10.48550/arXiv.1805.02475},
+}
+
+
+@misc{ziaSurgicalToolClassification2023,
+  title = {Surgical Tool Classification and Localization: Results and Methods from the {{MICCAI}} 2022 {{SurgToolLoc}} Challenge},
+  shorttitle = {Surgical Tool Classification and Localization},
+  author = {Zia, Aneeq and Loizou, Michael},
+  year = {2023},
+  month = may,
+  number = {arXiv:2305.07152},
+  eprint = {2305.07152},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2305.07152},
+  urldate = {2025-01-25},
+  abstract = {The ability to automatically detect and track surgical instruments in endoscopic videos can enable transformational interventions. Assessing surgical performance and efficiency, identifying skilled tool use and choreography, and planning operational and logistical aspects of OR resources are just a few of the applications that could benefit. Unfortunately, obtaining the annotations needed to train machine learning models to identify and localize surgical tools is a difficult task. Annotating bounding boxes frame-by-frame is tedious and time-consuming, yet large amounts of data with a wide variety of surgical tools and surgeries must be captured for robust training. Moreover, ongoing annotator training is needed to stay up to date with surgical instrument innovation. In robotic-assisted surgery, however, potentially informative data like timestamps of instrument installation and removal can be programmatically harvested. The ability to rely on tool installation data alone would significantly reduce the workload to train robust tool-tracking models. With this motivation in mind we invited the surgical data science community to participate in the challenge, SurgToolLoc 2022. The goal was to leverage tool presence data as weak labels for machine learning models trained to detect tools and localize them in video frames with bounding boxes. We present the results of this challenge along with many of the team's efforts. We conclude by discussing these results in the broader context of machine learning and surgical data science. The training data used for this challenge consisting of 24,695 video clips with tool presence labels is also being released publicly and can be accessed at https://console.cloud.google.com/storage/browser/isi-surgtoolloc-2022.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computer Vision and Pattern Recognition},
+  file = {/Users/scsoc/Zotero/storage/BQZLH3RU/Zia et al. - 2023 - Surgical tool classification and localization results and methods from the MICCAI 2022 SurgToolLoc.pdf;/Users/scsoc/Zotero/storage/G8SIDXE2/2305.html}
+}
+@article{teevnoSemisupervisedTeacherStudentFramework2023,
+  title = {A Semi-Supervised {{Teacher-Student}} Framework for Surgical Tool Detection and Localization},
+  author = {Teevno, Mansoor Ali and Ochoa-Ruiz, Gilberto and Ali, Sharib},
+  year = {2023},
+  month = jul,
+  journal = {Computer Methods in Biomechanics and Biomedical Engineering: Imaging \& Visualization},
+  volume = {11},
+  number = {4},
+  pages = {1033--1041},
+  issn = {2168-1163, 2168-1171},
+  doi = {10.1080/21681163.2022.2150688},
+  urldate = {2024-08-24},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/QSCG3L8J/Teevno et al. - 2023 - A semi-supervised Teacher-Student framework for su.pdf}
+}
+@article{myoRealTimeSurgicalInstrument2024,
+  title = {Real-{{Time Surgical Instrument Segmentation Analysis Using YOLOv8 With ByteTrack}} for {{Laparoscopic Surgery}}},
+  author = {Myo, Nyi and Boonkong, Apiwat and Khampitak, Kovit and Hormdee, Daranee},
+  year = {2024},
+  month = jan,
+  journal = {IEEE Access},
+  volume = {PP},
+  pages = {1--1},
+  doi = {10.1109/ACCESS.2024.3412780},
+  abstract = {As Computer Vision technology has evolved rapidly these days, the implementation of object detection and instance segmentation has been presented in various areas. In computer-aided laparoscopic surgery, the segmentation of surgical instruments is one of the active research areas. This paper presents the implementation and comparative analysis of a real-time surgical instruments segmentation system by incorporating ByteTrack, a powerful object tracking system, within the YOLOv8, a state-of-the-art Deep Learning algorithm for object detection and segmentation, together with an instruments gesture analysis of the practical results. The instrument gestures have been categorized into separating, crossing, and overlapping cases according to the most common instrument gestures during the surgery. The datasets from the ROBUST-MIS 2019 challenge have been applied and annotated for training, validating, and blind testing in this study. Considering trade-offs among model complexity, speed, and accuracy, the medium version (YOLOv8m) has been chosen in this study for its comparative model complexity, design for working in real-time, and relative high accuracy. In order to validate the effectiveness of this research, real-time segmentation of surgical instruments has been performed with the streaming of laparoscopic gynecologic surgery on 5 donated soft-tissue cadaver cases. According to the experimental results, although YOLOv8 can provide very high-accuracy evaluation metrics for both F1-score and mAP (mean Average Precision), the segmentation accuracy results could have been further improved by incorporating the ByteTrack within the YOLOv8 algorithm. Owing to the 2-association scheme that has been designed for object tracking in ByteTrack, referring to the tracklet from the previous frame could recover missed segmentations that come with too low confidence values. The findings identify that the Modified model of incorporating ByteTrack with YOLOv8 could improve the F1-score from 0.89 to 0.92, which outperformed all of the previous studies on the ROBUST-MIS 2019 Challenge, and from 0.82 to 0.88 on the blinded captured dataset from live streaming videos with a real-time segmentation speed of approximately 45 FPS (Frames Per Second), which is sufficient for a real-time application as opposed to 60 FPS from only the YOLOv8 algorithm. From the instrument gestures result analysis, ByteTrack could improve the segmentation performance in all gesture categories: separating, crossing, and overlapping. However, the remaining segmentation failures mostly lie in crossing and overlapping gestures.},
+  file = {/Users/scsoc/Zotero/storage/RXUQFV4V/Myo et al. - 2024 - Real-Time Surgical Instrument Segmentation Analysis Using YOLOv8 With ByteTrack for Laparoscopic Sur.pdf}
+}
+@article{nwoyeRendezvousAttentionMechanisms2022,
+  title = {Rendezvous: {{Attention}} Mechanisms for the Recognition of Surgical Action Triplets in Endoscopic Videos},
+  shorttitle = {Rendezvous},
+  author = {Nwoye, Chinedu Innocent and Yu, Tong and Gonzalez, Cristians and Seeliger, Barbara and Mascagni, Pietro and Mutter, Didier and Marescaux, Jacques and Padoy, Nicolas},
+  year = {2022},
+  month = may,
+  journal = {Medical Image Analysis},
+  volume = {78},
+  pages = {102433},
+  issn = {13618415},
+  doi = {10.1016/j.media.2022.102433},
+  urldate = {2024-10-16},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/SVTQ84X9/Nwoye et al. - 2022 - Rendezvous Attention mechanisms for the recogniti.pdf}
+}
+@article{nwoyeDataSplitsMetrics2022,
+  title = {Data Splits and Metrics for Method Benchmarking on Surgical Action Triplet Datasets},
+  author = {Nwoye, Chinedu Innocent and Padoy, Nicolas},
+  year = {2022},
+  journal = {Computing Research Repository},
+  number = {2204.05235},
+  publisher = {ACM / ArXiv},
+  doi = {10.48550/arXiv.2204.05235},
+  urldate = {2025-04-07},
+  abstract = {In addition to generating data and annotations, devising sensible data splitting strategies and evaluation metrics is essential for the creation of a benchmark dataset. This practice ensures consensus on the usage of the data, homogeneous assessment, and uniform comparison of research methods on the dataset. This study focuses on CholecT50, which is a 50 video surgical dataset that formalizes surgical activities as triplets of {\textlangle}instrument, verb, target{\textrangle}. In this paper, we introduce the standard splits for the CholecT50 and CholecT45 datasets and show how they compare with existing use of the dataset. CholecT45 is the first public release of 45 videos of CholecT50 dataset. We also develop a metrics library, ivtmetrics, for model evaluation on surgical triplets. Furthermore, we conduct a benchmark study by reproducing baseline methods in the most predominantly used deep learning frameworks (PyTorch and TensorFlow) to evaluate them using the proposed data splits and metrics and release them publicly to support future research. The proposed data splits and evaluation metrics will enable global tracking of research progress on the dataset and facilitate optimal model selection for further deployment.},
+  keywords = {Action triplet,CholecT40,CholecT45,CholecT50,Surgical activity recognition,Tool-tissue interaction},
+  file = {/Users/scsoc/Zotero/storage/PDZ76N9H/Nwoye and Padoy - 2022 - Data splits and metrics for method benchmarking on surgical action triplet datasets.pdf}
+}
+
+@manual{europeanassociationofurology_eblus_2016,
+  title = {{E-BLUS}: {European} {Basic} {Laparoscopic} {Urological} {Skills} -- {Programme}, {Exercises}, {Exam} \& {Evaluation} {Guide}},
+  author = {{European Association of Urology}},
+  year = {2016},
+  organization = {European Association of Urology},
+  url = {https://ec.europa.eu/programmes/erasmus-plus/project-result-content/16ded7cb-112a-4160-8ccd-f9f6c2c15b74/EBLUS\_\_\_Programme\_\_Exercises\_\_Exam\_\_Evaluation\_\_Guide.pdf},
+  note = {Official training manual for the European Basic Laparoscopic Urological Skills certification programme}
+}
+
+@inproceedings{fathollahiVideoBasedSurgicalSkills2022,
+  title = {Video-{{Based Surgical Skills Assessment Using Long Term Tool Tracking}}},
+  booktitle = {Medical {{Image Computing}} and {{Computer Assisted Intervention}} -- {{MICCAI}} 2022},
+  author = {Fathollahi, Mona and Sarhan, Mohammad Hasan and Pena, Ramon and DiMonte, Lela and Gupta, Anshu and Ataliwala, Aishani and Barker, Jocelyn},
+  year = {2022},
+  pages = {541--550},
+  publisher = {Springer Nature Switzerland},
+  address = {Cham},
+  doi = {10.1007/978-3-031-16449-1_52},
+  abstract = {Mastering the technical skills required to perform surgery is an extremely challenging task. Video-based assessment allows surgeons to receive feedback on their technical skills to facilitate learning and development. Currently, this feedback comes primarily from manual video review, which is time-intensive and limits the feasibility of tracking a surgeon's progress over many cases. In this work, we introduce a motion-based approach to automatically assess surgical skills from surgical case video feed. The proposed pipeline first tracks surgical tools reliably to create motion trajectories and then uses those trajectories to predict surgeon technical skill levels. The tracking algorithm employs a simple yet effective re-identification module that improves ID-switch compared to other state-of-the-art methods. This is critical for creating reliable tool trajectories when instruments regularly move on- and off-screen or are periodically obscured. The motion-based classification model employs a state-of-the-art self-attention transformer network to capture short- and long-term motion patterns that are essential for skill evaluation. The proposed method is evaluated on an in-vivo (Cholec80) dataset where an expert-rated GOALS skill assessment of the Calot Triangle Dissection is used as a quantitative skill measure. We compare transformer-based skill assessment with traditional machine learning approaches using the proposed and state-of-the-art tracking. Our result suggests that using motion trajectories from reliable tracking methods is beneficial for assessing surgeon skills based solely on video streams.},
+  isbn = {978-3-031-16449-1},
+  langid = {english},
+  keywords = {Surgical skill assessment,Tool tracking,Video based assessment},
+  file = {/Users/scsoc/Zotero/storage/DWXQSPB4/Fathollahi et al. - 2022 - Video-Based Surgical Skills Assessment Using Long .pdf}
+}
+
+
+@article{nwoyeSurgiTrackFinegrainedMulticlass2025,
+  title = {{{SurgiTrack}}: {{Fine-grained}} Multi-Class Multi-Tool Tracking in Surgical Videos},
+  shorttitle = {{{SurgiTrack}}},
+  author = {Nwoye, Chinedu Innocent and Padoy, Nicolas},
+  year = {2025},
+  month = apr,
+  journal = {Medical Image Analysis},
+  volume = {101},
+  pages = {103438},
+  issn = {13618415},
+  doi = {10.1016/j.media.2024.103438},
+  urldate = {2025-01-25},
+  abstract = {Accurate tool tracking is essential for the success of computer-assisted intervention. Previous efforts often modeled tool trajectories rigidly, overlooking the dynamic nature of surgical procedures, especially tracking scenarios like out-of-body and out-of-camera views. Addressing this limitation, the new CholecTrack20 dataset provides detailed labels that account for multiple tool trajectories in three perspectives: (1) intraoperative, (2) intracorporeal, and (3) visibility, representing the different types of temporal duration of tool tracks. These fine-grained labels enhance tracking flexibility but also increase the task complexity. Re-identifying tools after occlusion or re-insertion into the body remains challenging due to high visual similarity, especially among tools of the same category. This work recognizes the critical role of the tool operators in distinguishing tool track instances, especially those belonging to the same tool category. The operators' information are however not explicitly captured in surgical videos. We therefore propose SurgiTrack, a novel deep learning method that leverages YOLOv7 for precise tool detection and employs an attention mechanism to model the originating direction of the tools, as a proxy to their operators, for tool re-identification. To handle diverse tool trajectory perspectives, SurgiTrack employs a harmonizing bipartite matching graph, minimizing conflicts and ensuring accurate tool identity association. Experimental results on CholecTrack20 demonstrate SurgiTrack's effectiveness, outperforming baselines and state-of-the-art methods with real-time inference capability. This work sets a new standard in surgical tool tracking, providing dynamic trajectories for more adaptable and precise assistance in minimally invasive surgeries.},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/UDJJ54S8/Nwoye and Padoy - 2025 - SurgiTrack Fine-grained multi-class multi-tool tracking in surgical videos.pdf;/Users/scsoc/Zotero/storage/4APXE6NZ/S1361841524003633.html}
+}
+
+
+@article{nyimyoTwoPointAssociationTracking2025,
+  title = {A {{Two-Point Association Tracking System Incorporated With YOLOv11}} for {{Real-Time Visual Tracking}} of {{Laparoscopic Surgical Instruments}}},
+  author = {Nyi Myo, Nyi and Boonkong, Apiwat and Khampitak, Kovit and Hormdee, Daranee},
+  year = {2025},
+  journal = {IEEE Access},
+  volume = {13},
+  pages = {12225--12238},
+  issn = {2169-3536},
+  doi = {10.1109/ACCESS.2025.3529710},
+  urldate = {2025-04-07},
+  abstract = {The application of real-time visual tracking in laparoscopic surgery has gained significant attention in recent years, driven by the growing demand for precise and automated surgical assistance. Instrument tracking, in particular, is critical for enhancing the safety and efficacy of minimally invasive surgery, where direct visibility is often limited. Real-time tracking of surgical instruments allows for more accurate maneuvering, reduces the risk of accidental tissue damage, and enables the development of advanced computer-assisted surgical systems. In this context, advancements in deep learning, particularly through detection models and modern tracking algorithms, have opened new avenues for addressing the challenges posed by real-time laparoscopic instrument tracking. However, according to the preliminary results, the existing combination of the detection model and tracking algorithm could not often handle the remaining challenges, including fast-motion speed, occlusion, overlapping, and close proximity of surgical instruments. This paper proposes a novel two-point association approach for surgical instrument tracking using a combination of YOLOv11 for object detection and refined ByteTrack for tracking. The proposed system is evaluated on a comprehensive dataset of surgical videos. The experimental results demonstrate superior performance in terms of segmentation accuracy (via F1-score), tracking robustness (via MOTA and HOTA), and real-time processing speed (via FPS). In order to validate the effectiveness of this research, real-time surgical instrument tracking is performed with the streaming of laparoscopic gynecologic surgery on a donated soft-tissue cadaver. The results indicate that the proposed system significantly improves the segmentation and tracking of surgical instruments, offering a reliable tool for enhancing intraoperative navigation and reducing the risk of surgical errors. This work contributes to the advancement of intelligent surgical systems, providing a foundation for further integration of machine learning techniques in the operating room.},
+  keywords = {Accuracy,ByteTrack,deep learning,Instruments,Laparoscopes,laparoscopic surgery,Minimally invasive surgery,Radar tracking,Real-time systems,Real-time tracking,surgical instrument segmentation,Tracking,Videos,Visualization,YOLO,YOLOv11}
+}
+
+
+@misc{keCNNDeepLearning2020,
+  title = {Convolutional Neural Network -- Deep Learning},
+  author = {K E, Swapna},
+  year = {2020},
+  month = mar,
+  url = {https://developersbreach.com/convolution-neural-network-deep-learning/},
+  urldate = {2025-10-26},
+  howpublished = {Developers Breach},
+  note = {Educational blog post on CNN architectures}
+}
+
+@article{kongComprehensiveSurveyModern2015,
+  title = {A Comprehensive Survey of Modern Symmetric Cryptographic Solutions for Resource Constrained Environments},
+  author = {Kong, Jia Hao and Ang, Li-Minn and Seng, Kah Phooi},
+  year = {2015},
+  month = mar,
+  journal = {Journal of Network and Computer Applications},
+  volume = {49},
+  pages = {15--50},
+  issn = {1084-8045},
+  doi = {10.1016/j.jnca.2014.09.006},
+  urldate = {2025-04-07},
+  abstract = {Modern cryptographic algorithms play an irreplaceable role in data communication systems for various areas of applications. These algorithms are the backbone of data protection and secrecy for highly sensitive and classified data. The selection of a suitable crypto-algorithm will dynamically affect the lifespan and performance of a device in terms of battery-life, hardware memory, computation latency and communication bandwidth. In the current developments of the resource constrained environments, the trend is shifting towards lightweight algorithmic hardware designs. To select a suitable cryptographic algorithm for an application or an environment, the understandings of both the algorithmic requirements in terms of hardware and the specifications of the development platform intended has to be established. However, there are numerous ciphers in the literature that has various functionality, specifications and strength. Moreover, there are numerous literatures that cover the trend and specifications of security solutions in hardware constrained environment, employing known cryptographic algorithms. In this paper, we present a comprehensive survey of modern symmetric cryptographic solutions used in resource constrained environment (RCE), including literatures from the area of wireless sensor network (WSN), radio frequency identification (RFID), wireless identification and sensing platform (WISP) and other resource constrained platforms. This paper aims to provide a survey of the ciphers that were used in the past, and what are the ciphers that are currently active, and their respective specifications and applications in the area of modern world RCEs. On top of that, descriptive summaries of (a total of 100 symmetric ciphers) modern block ciphers (38), involution ciphers (6), lightweight block ciphers (28) and stream ciphers (28) are included and discussed, and an overview of the current contributions of various literatures, comparison and analysis of modern ciphers from the hardware and software perspective are also discussed.},
+  keywords = {IOT,Lightweight block cipher,RFID,Symmetric cipher,WISP,WSN},
+  file = {/Users/scsoc/Zotero/storage/YVF9LD2B/S1084804514002136.html}
+}
+
+
+@article{liuYOLOv7RepFPNImprovingRealtime2024a,
+  title = {{{YOLOv7-RepFPN}}: {{Improving}} Real-Time Performance of Laparoscopic Tool Detection on Embedded Systems},
+  shorttitle = {{{YOLOv7-RepFPN}}},
+	author={Liu, Yuzhang and Hayashi, Yuichiro and Oda, Masahiro and Kitasaka, Takayuki and Mori, Kensaku},
+  year = {2024},
+  journal = {Healthcare Technology Letters},
+  volume = {11},
+  number = {2-3},
+  pages = {157--166},
+  issn = {2053-3713},
+  doi = {10.1049/htl2.12072},
+  urldate = {2025-01-25},
+  abstract = {This study focuses on enhancing the inference speed of laparoscopic tool detection on embedded devices. Laparoscopy, a minimally invasive surgery technique, markedly reduces patient recovery times and postoperative complications. Real-time laparoscopic tool detection helps assisting laparoscopy by providing information for surgical navigation, and its implementation on embedded devices is gaining interest due to the portability, network independence and scalability of the devices. However, embedded devices often face computation resource limitations, potentially hindering inference speed. To mitigate this concern, the work introduces a two-fold modification to the YOLOv7 model: the feature channels and integrate RepBlock is halved, yielding the YOLOv7-RepFPN model. This configuration leads to a significant reduction in computational complexity. Additionally, the focal EIoU (efficient intersection of union) loss function is employed for bounding box regression. Experimental results on an embedded device demonstrate that for frame-by-frame laparoscopic tool detection, the proposed YOLOv7-RepFPN achieved an mAP of 88.2\% (with IoU set to 0.5) on a custom dataset based on EndoVis17, and an inference speed of 62.9 FPS. Contrasting with the original YOLOv7, which garnered an 89.3\% mAP and 41.8 FPS under identical conditions, the methodology enhances the speed by 21.1 FPS while maintaining detection accuracy. This emphasizes the effectiveness of the work.},
+  copyright = {{\copyright} 2024 The Authors. Healthcare Technology Letters published by John Wiley \& Sons Ltd on behalf of The Institution of Engineering and Technology.},
+  langid = {english},
+  keywords = {medical image processing,object detection},
+  file = {/Users/scsoc/Zotero/storage/TJ4DK2US/Liu et al. - 2024 - YOLOv7-RepFPN Improving real-time performance of laparoscopic tool detection on embedded systems.pdf;/Users/scsoc/Zotero/storage/WWDTCE3E/htl2.html}
+}
+
+
+@article{ciecierski-holmesArtificialIntelligenceStrengthening2022,
+  title = {Artificial Intelligence for Strengthening Healthcare Systems in Low- and Middle-Income Countries: A Systematic Scoping Review},
+  shorttitle = {Artificial Intelligence for Strengthening Healthcare Systems in Low- and Middle-Income Countries},
+  author = {Ciecierski-Holmes, Tadeusz and Singh, Ritvij and Axt, Miriam and Brenner, Stephan and Barteit, Sandra},
+  year = {2022},
+  month = oct,
+  journal = {npj Digital Medicine},
+  volume = {5},
+  number = {1},
+  pages = {1--13},
+  publisher = {Nature Publishing Group},
+  issn = {2398-6352},
+  doi = {10.1038/s41746-022-00700-y},
+  urldate = {2025-04-07},
+  abstract = {In low- and middle-income countries (LMICs), AI has been promoted as a potential means of strengthening healthcare systems by a growing number of publications. We aimed to evaluate the scope and nature of AI technologies in the specific context of LMICs. In this systematic scoping review, we used a broad variety of AI and healthcare search terms. Our literature search included records published between 1st January 2009 and 30th September 2021 from the Scopus, EMBASE, MEDLINE, Global Health and APA PsycInfo databases, and grey literature from a Google Scholar search. We included studies that reported a quantitative and/or qualitative evaluation of a real-world application of AI in an LMIC health context. A total of 10 references evaluating the application of AI in an LMIC were included. Applications varied widely, including: clinical decision support systems, treatment planning and triage assistants and health chatbots. Only half of the papers reported which algorithms and datasets were used in order to train the AI. A number of challenges of using AI tools were reported, including issues with reliability, mixed impacts on workflows, poor user friendliness and lack of adeptness with local contexts. Many barriers exists that prevent the successful development and adoption of well-performing, context-specific AI tools, such as limited data availability, trust and evidence of cost-effectiveness in LMICs. Additional evaluations of the use of AI in healthcare in LMICs are needed in order to identify their effectiveness and reliability in real-world settings and to generate understanding for best practices for future implementations.},
+  copyright = {2022 The Author(s)},
+  langid = {english},
+  keywords = {Health policy,Translational research},
+  file = {/Users/scsoc/Zotero/storage/86GLM6ES/Ciecierski-Holmes et al. - 2022 - Artificial intelligence for strengthening healthcare systems in low- and middle-income countries a.pdf}
+}
+
+@article{shiRealTimeSurgicalTool2020,
+  title = {Real-{{Time Surgical Tool Detection}} in {{Minimally Invasive Surgery Based}} on {{Attention-Guided Convolutional Neural Network}}},
+  author = {Shi, Pan and Zhao, Zijian and Hu, Sanyuan and Chang, Faliang},
+  year = {2020},
+  journal = {IEEE Access},
+  volume = {8},
+  pages = {228853--228862},
+  issn = {2169-3536},
+  doi = {10.1109/ACCESS.2020.3046258},
+  urldate = {2025-01-25},
+  abstract = {To enhance surgeons' efficiency and safety of patients, minimally invasive surgery (MIS) is widely used in a variety of clinical surgeries. Real-time surgical tool detection plays an important role in MIS. However, most methods of surgical tool detection may not achieve a good trade-off between detection speed and accuracy. We propose a real-time attention-guided convolutional neural network (CNN) for frame-by-frame detection of surgical tools in MIS videos, which comprises a coarse (CDM) and a refined (RDM) detection modules. The CDM is used to coarsely regress the parameters of locations to get the refined anchors and perform binary classification, which determines whether the anchor is a tool or background. The RDM subtly incorporates the attention mechanism to generate accurate detection results utilizing the refined anchors from CDM. Finally, a light-head module for more efficient surgical tool detection is proposed. The proposed method is compared to eight state-of-the-art detection algorithms using two public (EndoVis Challenge and ATLAS Dione) datasets and a new dataset we introduced (Cholec80-locations), which extends the Cholec80 dataset with spatial annotations of surgical tools. Our approach runs in real-time at 55.5 FPS and achieves 100, 94.05, and 91.65\% mAP for the above three datasets, respectively. Our method achieves accurate, fast, and robust detection results by end-to-end training in MIS videos. The results demonstrate the effectiveness and superiority of our method over the eight state-of-the-art methods.},
+  keywords = {Attention mechanism,Convolution,convolutional neural network,light-head module,Minimally invasive surgery,real-time,Real-time systems,Surgery,surgical tool detection,Tools,Training,Videos},
+  file = {/Users/scsoc/Zotero/storage/QZZKXH83/Shi et al. - 2020 - Real-Time Surgical Tool Detection in Minimally Invasive Surgery Based on Attention-Guided Convolutio.pdf;/Users/scsoc/Zotero/storage/W3ERQGLT/9301279.html}
+}
+
+@article{garciaPerformanceOneStageTwoStage2021,
+  title = {On the {{Performance}} of {{One-Stage}} and {{Two-Stage Object Detectors}} in {{Autonomous Vehicles Using Camera Data}}},
+  author = {{Carranza-Garc{\'i}a}, Manuel and {Torres-Mateo}, Jes{\'u}s and {Lara-Ben{\'i}tez}, Pedro and {Garc{\'i}a-Guti{\'e}rrez}, Jorge},
+  year = {2021},
+  month = jan,
+  journal = {Remote Sensing},
+  volume = {13},
+  number = {1},
+  pages = {89},
+  publisher = {Multidisciplinary Digital Publishing Institute},
+  issn = {2072-4292},
+  doi = {10.3390/rs13010089},
+  urldate = {2025-04-07},
+  abstract = {Object detection using remote sensing data is a key task of the perception systems of self-driving vehicles. While many generic deep learning architectures have been proposed for this problem, there is little guidance on their suitability when using them in a particular scenario such as autonomous driving. In this work, we aim to assess the performance of existing 2D detection systems on a multi-class problem (vehicles, pedestrians, and cyclists) with images obtained from the on-board camera sensors of a car. We evaluate several one-stage (RetinaNet, FCOS, and YOLOv3) and two-stage (Faster R-CNN) deep learning meta-architectures under different image resolutions and feature extractors (ResNet, ResNeXt, Res2Net, DarkNet, and MobileNet). These models are trained using transfer learning and compared in terms of both precision and efficiency, with special attention to the real-time requirements of this context. For the experimental study, we use the Waymo Open Dataset, which is the largest existing benchmark. Despite the rising popularity of one-stage detectors, our findings show that two-stage detectors still provide the most robust performance. Faster R-CNN models outperform one-stage detectors in accuracy, being also more reliable in the detection of minority classes. Faster R-CNN Res2Net-101 achieves the best speed/accuracy tradeoff but needs lower resolution images to reach real-time speed. Furthermore, the anchor-free FCOS detector is a slightly faster alternative to RetinaNet, with similar precision and lower memory usage.},
+  copyright = {http://creativecommons.org/licenses/by/3.0/},
+  langid = {english},
+  keywords = {autonomous vehicles,convolutional neural networks,deep learning,object detection,transfer learning},
+  file = {/Users/scsoc/Zotero/storage/YWKN5NAE/Carranza-García et al. - 2021 - On the Performance of One-Stage and Two-Stage Object Detectors in Autonomous Vehicles Using Camera D.pdf}
+}
+
+@article{jiangSurgicalInstrumentRecognition2023,
+  title = {Surgical {{Instrument Recognition Based}} on {{Improved YOLOv5}}},
+  author = {Jiang, Kaile and Pan, Shuwan and Yang, Luxuan and Yu, Jie and Lin, Yuanda and Wang, Huaiqian},
+  year = {2023},
+  month = jan,
+  journal = {Applied Sciences},
+  volume = {13},
+  number = {21},
+  pages = {11709},
+  publisher = {Multidisciplinary Digital Publishing Institute},
+  issn = {2076-3417},
+  doi = {10.3390/app132111709},
+  urldate = {2025-04-07},
+  abstract = {Recognition of surgical instruments is a key part of the post-operative check and inspection of surgical instrument packaging. However, manual inventorying is prone to counting errors. The achievement of automated surgical instrument identification holds the potential to significantly mitigate the occurrence of medical accidents and reduce labor costs. In this paper, an improved You Only Look Once version 5 (YOLOv5) algorithm is proposed for the recognition of surgical instruments. Firstly, the squeeze-and-excitation (SE) attention module is added to the backbone to improve the feature extraction. Secondly, the loss function of YOLOv5 is improved with more global parameters to increase the convergence rate of the loss curve. Finally, an efficient convolution algorithm is added to the C3 module in the head to reduce computational complexity and memory usage. The experimental results show that our algorithm outperforms the original YOLOv5 with improvements observed across various metrics: mean average precision 50--95 (mAP50-95) achieved 88.7\%, which improved by 1.8\%, and computational requirements reduced by 39\%. This study, with a simple but effective method, is expected to be a guide for automatically detecting, classifying, and sorting surgical instruments.},
+  copyright = {http://creativecommons.org/licenses/by/3.0/},
+  langid = {english},
+  keywords = {attention mechanism,deep-learning,loss function,surgical instruments dataset,surgical instruments recognition,YOLOv5},
+  file = {/Users/scsoc/Zotero/storage/D5MQY6AS/Jiang et al. - 2023 - Surgical Instrument Recognition Based on Improved YOLOv5.pdf}
+}
+
+@misc{jocherYOLOv5Ultralytics2020,
+  title = {{{YOLOv5}} by {{Ultralytics}}},
+  author = {Jocher, Glenn and Chaurasia, Ayush and Stoken, Alex and Borovec, Jirka and NanoCode012 and Kwon, Yonghye and Michael, Kalen and Xie, Tao and Fang, Jiacong and imyhxy and Lorna and 曾逸夫(Zeng Yifu) and Wong, Colin and V, Abhiram and Montes, Diego and Wang, Zhiqiang and Fati, Cristi and Nadar, Jebastin and Laughing and UnglvKitDe and Sonck, Victor and tkianai10 and yxNONG and Skalski, Piotr and Hogan, Adam and Nair, Dhruv and Strobel, Max and Jain, Mrinal},
+  year = {2020},
+  month = may,
+  doi = {10.5281/zenodo.3908559},
+  urldate = {2025-04-07},
+  abstract = {YOLOv5 �� in PyTorch {$>$} ONNX {$>$} CoreML {$>$} TFLite},
+  copyright = {AGPL-3.0}
+}
+
+@inproceedings{vaswani_attention_2017,
+  title = {Attention is All You Need},
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  year = {2017},
+  month = dec,
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  editor = {Guyon, I. and Luxburg, U. Von and Bengio, S. and Wallach, H. and Fergus, R. and Vishwanathan, S. and Garnett, R.},
+  volume = {30},
+  pages = {5998--6008},
+  publisher = {Curran Associates, Inc.},
+  address = {Long Beach, CA, USA},
+  url = {https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html},
+  urldate = {2025-10-26},
+  note = {Proceedings of the 31st Conference on Neural Information Processing Systems}
+}
+
+@misc{yaseenWhatYOLOv8InDepth2024,
+  title = {What Is {{YOLOv8}}: {{An In-Depth Exploration}} of the {{Internal Features}} of the {{Next-Generation Object Detector}}},
+  shorttitle = {What Is {{YOLOv8}}},
+  author = {Yaseen, Muhammad},
+  year = {2024},
+  month = aug,
+  number = {arXiv:2408.15857},
+  eprint = {2408.15857},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2408.15857},
+  urldate = {2025-04-07},
+  abstract = {This study presents a detailed analysis of the YOLOv8 object detection model, focusing on its architecture, training techniques, and performance improvements over previous iterations like YOLOv5. Key innovations, including the CSPNet backbone for enhanced feature extraction, the FPN+PAN neck for superior multi-scale object detection, and the transition to an anchor-free approach, are thoroughly examined. The paper reviews YOLOv8's performance across benchmarks like Microsoft COCO and Roboflow 100, highlighting its high accuracy and real-time capabilities across diverse hardware platforms. Additionally, the study explores YOLOv8's developer-friendly enhancements, such as its unified Python package and CLI, which streamline model training and deployment. Overall, this research positions YOLOv8 as a state-of-the-art solution in the evolving object detection field.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computer Vision and Pattern Recognition},
+  file = {/Users/scsoc/Zotero/storage/TWH4IY6J/Yaseen - 2024 - What is YOLOv8 An In-Depth Exploration of the Internal Features of the Next-Generation Object Detec.pdf;/Users/scsoc/Zotero/storage/FQBABYML/2408.html}
+}
+
+
+@inproceedings{wangYOLOv7TrainableBagofFreebies2023,
+  title = {{{YOLOv7}}: {{Trainable Bag-of-Freebies Sets New State-of-the-Art}} for {{Real-Time Object Detectors}}},
+  shorttitle = {{{YOLOv7}}},
+  booktitle = {2023 {{IEEE}}/{{CVF Conference}} on {{Computer Vision}} and {{Pattern Recognition}} ({{CVPR}})},
+  author = {Wang, Chien-Yao and Bochkovskiy, Alexey and Liao, Hong-Yuan Mark},
+  year = {2023},
+  month = jun,
+  pages = {7464--7475},
+  publisher = {IEEE},
+  address = {Vancouver, BC, Canada},
+  doi = {10.1109/CVPR52729.2023.00721},
+  urldate = {2025-04-07},
+  abstract = {Real-time object detection is one of the most important research topics in computer vision. As new approaches regarding architecture optimization and training optimization are continually being developed, we have found two research topics that have spawned when dealing with these latest state-of-the-art methods. To address the topics, we propose a trainable bag-of-freebies oriented solution. We combine the flexible and efficient training tools with the proposed architecture and the compound scaling method. YOLOv7 surpasses all known object detectors in both speed and accuracy in the range from 5 FPS to 120 FPS and has the highest accuracy 56.8\% AP among all known realtime object detectors with 30 FPS or higher on GPU V100. Source code is released in https://github.com/ WongKinYiu/yolov7.},
+  copyright = {https://doi.org/10.15223/policy-029},
+  isbn = {979-8-3503-0129-8},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/6ZWJMN5G/Wang et al. - 2023 - YOLOv7 Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors.pdf}
+}
+
+
+@misc{ren2016fasterrcnnrealtimeobject,
+      title={Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks}, 
+	  author ={Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+      year={2016},
+      eprint={1506.01497},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/1506.01497}, 
+}
+
+@misc{girshick2014richfeaturehierarchiesaccurate,
+      title={Rich feature hierarchies for accurate object detection and semantic segmentation},
+	  author ={Girshick, Ross and Donahue, Jeff and Darrell, Trevor and Malik, Jitendra},
+      year={2014},
+      eprint={1311.2524},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/1311.2524},
+}
+
+@article{grantcharovTeachingProceduralSkills2008,
+  title={Teaching procedural skills},
+  author={Grantcharov, Teodor P and Reznick, Richard K},
+  journal={BMJ},
+  volume={336},
+  number={7653},
+  pages={1129--1131},
+  year={2008},
+  publisher={British Medical Journal Publishing Group},
+  doi={10.1136/bmj.39517.686956.47}
+}
+
+@online{NVIDIATensorRT,
+  author={NVIDIA},
+  title = {{{NVIDIA TensorRT}}},
+  url = {https://developer.nvidia.com/tensorrt},
+  urldate = {2025-04-06},
+  year={2025},
+  abstract = {An SDK with an optimizer for high-performance deep learning inference.},
+  langid = {english},
+  organization = {NVIDIA Developer}
+}
+
+
+@misc{khanamYOLOv11OverviewKey2024,
+      title={YOLOv11: An Overview of the Key Architectural Enhancements}, 
+	  author ={Khanam, Rahima and Hussain, Muhammad},
+      year={2024},
+      eprint={2410.17725},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2410.17725}, 
+}
+
+@article{hasan_detection_2021,
+	title={Detection, segmentation, and 3D pose estimation of surgical tools using convolutional neural networks and algebraic geometry},
+	volume={70},
+	issn={1361-8415},
+	url={https://www.sciencedirect.com/science/article/pii/S1361841521000402},
+	doi={10.1016/j.media.2021.101994},
+	abstract={Background and objective:Surgical tool detection, segmentation, and 3D pose estimation are crucial components in Computer-Assisted Laparoscopy (CAL). The existing frameworks have two main limitations. First, they do not integrate all three components. Integration is critical; for instance, one should not attempt computing pose if detection is negative. Second, they have highly specific requirements, such as the availability of a CAD model. We propose an integrated and generic framework whose sole requirement for the 3D pose is that the tool shaft is cylindrical. Our framework makes the most of deep learning and geometric 3D vision by combining a proposed Convolutional Neural Network (CNN) with algebraic geometry. We show two applications of our framework in CAL: tool-aware rendering in Augmented Reality (AR) and tool-based 3D measurement. Methods:We name our CNN as ART-Net (Augmented Reality Tool Network). It has a Single Input Multiple Output (SIMO) architecture with one encoder and multiple decoders to achieve detection, segmentation, and geometric primitive extraction. These primitives are the tool edge-lines, mid-line, and tip. They allow the tool’s 3D pose to be estimated by a fast algebraic procedure. The framework only proceeds if a tool is detected. The accuracy of segmentation and geometric primitive extraction is boosted by a new Full resolution feature map Generator (FrG). We extensively evaluate the proposed framework with the EndoVis and new proposed datasets. We compare the segmentation results against several variants of the Fully Convolutional Network (FCN) and U-Net. Several ablation studies are provided for detection, segmentation, and geometric primitive extraction. The proposed datasets are surgery videos of different patients. Results:In detection, ART-Net achieves 100.0% in both average precision and accuracy. In segmentation, it achieves 81.0% in mean Intersection over Union (mIoU) on the robotic EndoVis dataset (articulated tool), where it outperforms both FCN and U-Net, by 4.5pp and 2.9pp, respectively. It achieves 88.2% in mIoU on the remaining datasets (non-articulated tool). In geometric primitive extraction, ART-Net achieves 2.45∘ and 2.23∘ in mean Arc Length (mAL) error for the edge-lines and mid-line, respectively, and 9.3 pixels in mean Euclidean distance error for the tool-tip. Finally, in terms of 3D pose evaluated on animal data, our framework achieves 1.87 mm, 0.70 mm, and 4.80 mm mean absolute errors on the X, Y, and Z coordinates, respectively, and 5.94∘ angular error on the shaft orientation. It achieves 2.59 mm and 1.99 mm in mean and median location error of the tool head evaluated on patient data. Conclusions:The proposed framework outperforms existing ones in detection and segmentation. Compared to separate networks, integrating the tasks in a single network preserves accuracy in detection and segmentation but substantially improves accuracy in geometric primitive extraction. Overall, our framework has similar or better accuracy in 3D pose estimation while largely improving robustness against the very challenging imaging conditions of laparoscopy. The source code of our framework and our annotated dataset will be made publicly available at https://github.com/kamruleee51/ART-Net.},
+	urldate={2024-08-10},
+	journal={Medical Image Analysis},
+	author={Hasan, Md. Kamrul and Calvet, Lilian and Rabbani, Navid and Bartoli, Adrien},
+	month={may},
+	year={2021},
+	keywords={3D pose, Algebraic geometry, Augmented reality, Computer-assisted laparoscopy, Deep learning, Segmentation},
+	pages={101994},
+	file={Full Text:/Users/scsoc/Zotero/storage/2GCQ5DNM/Hasan et al. - 2021 - Detection, segmentation, and 3D pose estimation of.pdf:application/pdf;ScienceDirect Snapshot:/Users/scsoc/Zotero/storage/S5QSR5KS/S1361841521000402.html:text/html}
+}
+
+@article{collins_tripodai_2024,
+	title={TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+	issn={1756-1833},
+	shorttitle={{TRIPOD+AI} statement},
+	url={https://www.bmj.com/lookup/doi/10.1136/bmj-2023-078378},
+	doi={10.1136/bmj-2023-078378},
+	language={en},
+	urldate={2024-08-12},
+	journal={BMJ},
+	author={Collins, Gary S and Moons, Karel G M and Dhiman, Paula and Riley, Richard D and Beam, Andrew L and Van Calster, Ben and Ghassemi, Marzyeh and Liu, Xiaoxuan and Reitsma, Johannes B and Van Smeden, Maarten and Boulesteix, Anne-Laure and Camaradou, Jennifer Catherine and Celi, Leo Anthony and Denaxas, Spiros and Denniston, Alastair K and Glocker, Ben and Golub, Robert M and Harvey, Hugh and Heinze, Georg and Hoffman, Michael M and Kengne, André Pascal and Lam, Emily and Lee, Naomi and Loder, Elizabeth W and Maier-Hein, Lena and Mateen, Bilal A and McCradden, Melissa D and Oakden-Rayner, Lauren and Ordish, Johan and Parnell, Richard and Rose, Sherri and Singh, Karandeep and Wynants, Laure and Logullo, Patricia},
+	month={apr},
+	year={2024},
+	pages={e078378},
+	file={Full Text:/Users/scsoc/Zotero/storage/QPVMUGHI/Collins et al. - 2024 - TRIPOD+AI statement updated guidance for reportin.pdf:application/pdf}
+}
+
+@article{alabi_multitask_2024,
+	title={Multitask Learning in Minimally Invasive Surgical Vision: A Review},
+	abstract={Minimally invasive surgery (MIS) has revolutionized many procedures and led to reduced recovery time and risk of patient injury. However, MIS poses additional complexity and burden on surgical teams. Data-driven surgical vision algorithms are thought to be key building blocks in the development of future MIS systems with improved autonomy. Recent advancements in machine learning and computer vision have led to successful applications in analyzing videos obtained from MIS with the promise of alleviating challenges in MIS videos.},
+	language={en},
+	journal={Medical Image Analysis},
+	author={Alabi, Oluwatosin and Vercauteren, Tom and Shi, Miaojing},
+	year={2024},
+	file={Alabi et al. - 2024 - Multitask Learning in Minimally Invasive Surgical .pdf:/Users/scsoc/Zotero/storage/AYQ46MM2/Alabi et al. - 2024 - Multitask Learning in Minimally Invasive Surgical .pdf:application/pdf}
+}
+
+@article{aggarwal_laparoscopic_2004,
+	title={Laparoscopic skills training and assessment},
+	journal={British Journal of Surgery},
+	author={Aggarwal, R. and Moorthy, K. and Darzi, A.},
+	year={2004},
+	volume={91},
+	number={12},
+	pages={1549--1558},
+	doi={10.1002/bjs.4816}
+}
+
+@article{buba_crosssectional_2025,
+	title={A cross-sectional survey of endourology expertise and practice among urologists in Nigeria},
+	journal={African Journal of Urology},
+	author={Buba, A. and John, L. and Igbokwe, M. and Ahmed, M.},
+	year={2025},
+	volume={31},
+	pages={11},
+	doi={10.1186/s12301-025-00494-x}
+}
+
+@article{bernal_comparative_2017,
+	title={Comparative Validation of Polyp Detection Methods in Video Colonoscopy: Results From the MICCAI 2015 Endoscopic Vision Challenge},
+	volume={36},
+	issn={0278-0062, 1558-254X},
+	shorttitle={Comparative Validation of Polyp Detection Methods in Video Colonoscopy},
+	url={http://ieeexplore.ieee.org/document/7840040/},
+	doi={10.1109/TMI.2017.2664042},
+	number={6},
+	urldate={2024-08-17},
+	journal={IEEE Transactions on Medical Imaging},
+	author={Bernal, Jorge and Tajkbaksh, Nima and Sanchez, Francisco Javier and Matuszewski, Bogdan J. and Chen, Hao and Yu, Lequan and Angermann, Quentin and Romain, Olivier and Rustad, Bjorn and Balasingham, Ilangko and Pogorelov, Konstantin and Choi, Sungbin and Debard, Quentin and Maier-Hein, Lena and Speidel, Stefanie and Stoyanov, Danail and Brandao, Patrick and Cordova, Henry and Sanchez-Montes, Cristina and Gurudu, Suryakanth R. and Fernandez-Esparrach, Gloria and Dray, Xavier and Liang, Jianming and Histace, Aymeric},
+	month={jun},
+	year={2017},
+	pages={1231--1249},
+	file={Accepted Version:/Users/scsoc/Zotero/storage/6D559YPQ/Bernal et al. - 2017 - Comparative Validation of Polyp Detection Methods .pdf:application/pdf}
+}
+
+@article{moher_preferred_2010,
+	title={Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement},
+	volume={8},
+	issn={17439191},
+	shorttitle={Preferred reporting items for systematic reviews and meta-analyses},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S1743919110000403},
+	doi={10.1016/j.ijsu.2010.02.007},
+	language={en},
+	number={5},
+	urldate={2024-08-19},
+	journal={International Journal of Surgery},
+	author={Moher, David and Liberati, Alessandro and Tetzlaff, Jennifer and Altman, Douglas G.},
+	year={2010},
+	pages={336--341}
+}
+
+@article{ali2023comprehensivesurveyrecentdeep,
+	title={A comprehensive survey on recent deep learning-based methods applied to surgical data}, 
+	author ={Teevno, Mansoor Ali and Pena, Rafael Martinez Garcia and Ruiz, Gilberto Ochoa and Ali, Sharib},
+	year={2023},
+	eprint={2209.01435},
+	archivePrefix={arXiv},
+	primaryClass={cs.CV},
+	url={https://arxiv.org/abs/2209.01435}, 
+}
+
+@article{nwoye_cholectrack20_2023,
+	title={{CholecTrack20}: A Dataset for Multi-Class Multiple Tool Tracking in Laparoscopic Surgery},
+	copyright={Creative Commons Attribution Non Commercial Share Alike 4.0 International},
+	shorttitle={{CholecTrack20}},
+	url={https://arxiv.org/abs/2312.07352},
+	doi={10.48550/ARXIV.2312.07352},
+	abstract={Tool tracking in surgical videos is vital in computer-assisted intervention for tasks like surgeon skill assessment, safety zone estimation, and human-machine collaboration during minimally invasive procedures. The lack of large-scale datasets hampers Artificial Intelligence implementation in this domain. Current datasets exhibit overly generic tracking formalization, often lacking surgical context: a deficiency that becomes evident when tools move out of the camera's scope, resulting in rigid trajectories that hinder realistic surgical representation. This paper addresses the need for a more precise and adaptable tracking formalization tailored to the intricacies of endoscopic procedures by introducing CholecTrack20, an extensive dataset meticulously annotated for multi-class multi-tool tracking across three perspectives representing the various ways of considering the temporal duration of a tool trajectory: (1) intraoperative, (2) intracorporeal, and (3) visibility within the camera's scope. The dataset comprises 20 laparoscopic videos with over 35,000 frames and 65,000 annotated tool instances with details on spatial location, category, identity, operator, phase, and surgical visual conditions. This detailed dataset caters to the evolving assistive requirements within a procedure.},
+	urldate={2024-08-20},
+	publisher={arXiv},
+	author={Nwoye, Chinedu Innocent and Elgohary, Kareem and Srinivas, Anvita and Zaid, Fauzan and Lavanchy, Joël L. and Padoy, Nicolas},
+	year={2023},
+	note={Version Number: 1},
+	keywords={Artificial Intelligence (cs.AI), Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences},
+	annote={Other
+Surgical tool tracking dataset paper, 15 pages, 9 figures, 4 tables}
+}
+
+@article{oldfield_assessment_1971,
+	title={The assessment and analysis of handedness: The Edinburgh inventory},
+	volume={9},
+	issn={00283932},
+	shorttitle={The assessment and analysis of handedness},
+	url={https://linkinghub.elsevier.com/retrieve/pii/0028393271900674},
+	doi={10.1016/0028-3932(71)90067-4},
+	language={en},
+	number={1},
+	urldate={2024-08-20},
+	journal={Neuropsychologia},
+	author={Oldfield, R.C.},
+	month={mar},
+	year={1971},
+	pages={97--113}
+}
+
+@article{lou_min-max_2022,
+	title={Min-Max Similarity: A Contrastive Semi-Supervised Deep Learning Network for Surgical Tools Segmentation},
+	copyright={arXiv.org perpetual, non-exclusive license},
+	shorttitle={Min-Max Similarity},
+	url={https://arxiv.org/abs/2203.15177},
+	doi={10.48550/ARXIV.2203.15177},
+	abstract={A common problem with segmentation of medical images using neural networks is the difficulty to obtain a significant number of pixel-level annotated data for training. To address this issue, we proposed a semi-supervised segmentation network based on contrastive learning. ...},
+	urldate={2024-08-20},
+	publisher={arXiv},
+	author={Lou, Ange and Tawfik, Kareem and Yao, Xing and Liu, Ziteng and Noble, Jack},
+	year={2022},
+	note={Version Number: 4},
+	keywords={Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences, FOS: Electrical engineering, electronic engineering, information engineering, Image and Video Processing (eess.IV)}
+}
+
+@article{fathabadi_box-trainer_2022,
+	title={Box-Trainer Assessment System with Real-Time Multi-Class Detection and Tracking of Laparoscopic Instruments, using CNN},
+	volume={19},
+	abstract={In Minimally Invasive Surgery (MIS), surgeons need to acquire a specific set of skills, before carrying out a “real” operation. Training with the Laparoscopic Surgical BoxTrainer device helps in acquiring the needed skills...},
+	language={en},
+	number={2},
+	journal={Acta Polytechnica Hungarica},
+	author={Fathabadi, Fatemeh Rashidi and Grantner, Janos L},
+	year={2022},
+	file={Fathabadi and Grantner - 2022 - Box-Trainer Assessment System with Real-Time Multi.pdf:/Users/scsoc/Zotero/storage/CD6YJCRH/Fathabadi and Grantner - 2022 - Box-Trainer Assessment System with Real-Time Multi.pdf:application/pdf}
+}
+
+@inproceedings{jin_tool_2018,
+	address={Lake Tahoe, NV},
+	title={Tool Detection and Operative Skill Assessment in Surgical Videos Using Region-Based Convolutional Neural Networks},
+	isbn={978-1-5386-4886-5},
+	url={https://ieeexplore.ieee.org/document/8354185/},
+	doi={10.1109/WACV.2018.00081},
+	urldate={2024-08-21},
+	booktitle={2018 IEEE Winter Conference on Applications of Computer Vision (WACV)},
+	publisher={IEEE},
+	author={Jin, Amy and Yeung, Serena and Jopling, Jeffrey and Krause, Jonathan and Azagury, Dan and Milstein, Arnold and Fei-Fei, Li},
+	month={mar},
+	year={2018},
+	pages={691--699},
+	file={Submitted Version:/Users/scsoc/Zotero/storage/24DSBGM8/Jin et al. - 2018 - Tool Detection and Operative Skill Assessment in S.pdf:application/pdf}
+}
+
+@article{constable_enhancing_2024,
+	title={Enhancing surgical performance in cardiothoracic surgery with innovations from computer vision and artificial intelligence: a narrative review},
+	volume={19},
+	issn={1749-8090},
+	shorttitle={Enhancing surgical performance in cardiothoracic surgery with innovations from computer vision and artificial intelligence},
+	url={https://doi.org/10.1186/s13019-024-02558-5},
+	doi={10.1186/s13019-024-02558-5},
+	abstract={When technical requirements are high, and patient outcomes are critical, opportunities for monitoring and improving surgical skills ...},
+	number={1},
+	urldate={2024-08-21},
+	journal={Journal of Cardiothoracic Surgery},
+	author={Constable, Merryn D. and Shum, Hubert P. H. and Clark, Stephen},
+	month={feb},
+	year={2024},
+	keywords={Deep learning, Markerless motion tracking, Pose estimation, Psychomotor ability, Surgical education, Surgical expertise, Surgical kinematics, Surgical performance, Surgical skills, Surgical training},
+	pages={94},
+	file={Full Text PDF:/Users/scsoc/Zotero/storage/ZBQBKGUK/Constable et al. - 2024 - Enhancing surgical performance in cardiothoracic s.pdf:application/pdf;Snapshot:/Users/scsoc/Zotero/storage/MVXLNC7N/s13019-024-02558-5.html:text/html}
+}
+
+@article{jaffray_minimally_2005,
+	title={Minimally invasive surgery},
+	volume={90},
+	issn={0003-9888, 1468-2044},
+	url={https://adc.bmj.com/lookup/doi/10.1136/adc.2004.062760},
+	doi={10.1136/adc.2004.062760},
+	language={en},
+	number={5},
+	urldate={2024-08-22},
+	journal={Archives of Disease in Childhood},
+	author={Jaffray, B},
+	month={may},
+	year={2005},
+	pages={537--542},
+	file={Full Text:/Users/scsoc/Zotero/storage/ZC25V6XF/Jaffray - 2005 - Minimally invasive surgery.pdf:application/pdf}
+}
+
+@article{monnet_laparoscopy_2003,
+	title={Laparoscopy},
+	volume={33},
+	issn={01955616},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S0195561603000585},
+	doi={10.1016/S0195-5616(03)00058-5},
+	language={en},
+	number={5},
+	urldate={2024-08-22},
+	journal={Veterinary Clinics of North America: Small Animal Practice},
+	author={Monnet, Eric and Twedt, David C},
+	month={sep},
+	year={2003},
+	pages={1147--1163}
+}
+
+@article{rockall_laparoscopy_2014,
+	title={Laparoscopy in the era of enhanced recovery},
+	volume={28},
+	issn={15216918},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S152169181300228X},
+	doi={10.1016/j.bpg.2013.11.001},
+	language={en},
+	number={1},
+	urldate={2024-08-22},
+	journal={Best Practice \& Research Clinical Gastroenterology},
+	author={Rockall, T.A. and Demartines, N.},
+	month={feb},
+	year={2014},
+	pages={133--142}
+}
+
+@article{meara_global_2015,
+	title={Global Surgery 2030: evidence and solutions for achieving health, welfare, and economic development},
+	volume={386},
+	issn={01406736},
+	shorttitle={Global Surgery 2030},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S014067361560160X},
+	doi={10.1016/S0140-6736(15)60160-X},
+	language={en},
+	number={9993},
+	urldate={2024-08-22},
+	journal={The Lancet},
+	author={Meara, John G. and Leather, Andrew J. M. and Hagander, Lars and Alkire, Blake C. and Alonso, Nivaldo and Ameh, Emmanuel A. and Bickler, Steven W. and Conteh, Luke and Dare, Andrew J. and Davies, Jonathan and Merisier, Edward E. and El-Halabi, Samar and Farmer, Paul E. and Gawande, Atul A. and Gillies, Robert and Greenberg, Seth L. M. and Grimes, Catherine E. and Gruen, Russell S. and Ismail, Ehab A. R. and Kamara, Thaimu S. and Lavy, Christopher B. and Lundeg, Guro G. and Mkandawire, Naledi and Raykar, Nikhil P. and Riesel, Jefrey N. and Rodas, Eduardo A. and Rose, John A. and Roy, Nirmal K. and Shrime, Mark G. and Sullivan, Richard and Verguet, Stéphane and Watters, David A. and Yamey, Gavin and Yip, Winnie C.},
+	month={aug},
+	year={2015},
+	pages={569--624},
+	file={Full Text:/Users/scsoc/Zotero/storage/YBHW8KUK/Meara et al. - 2015 - Global Surgery 2030 evidence and solutions for ac.pdf:application/pdf}
+}
+
+@book{organization_health_2016,
+	title={Health workforce requirements for universal health coverage and the Sustainable Development Goals. (Human Resources for Health Observer, 17)},
+	isbn={978-92-4-151140-7},
+	url={https://iris.who.int/handle/10665/250330},
+	abstract={40 p.},
+	language={en},
+	urldate={2024-08-22},
+	publisher={World Health Organization},
+	author={{WHO}},
+	year={2016},
+	note={Accepted: 2016-10-10T10:31:06Z},
+	file={Full Text PDF:/Users/scsoc/Zotero/storage/VPRJLRKK/Organization - 2016 - Health workforce requirements for universal health.pdf:application/pdf}
+}
+
+@article{maier-hein_surgical_2022,
+	title={Surgical data science – from concepts toward clinical translation},
+	volume={76},
+	issn={13618415},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S1361841521003510},
+	doi={10.1016/j.media.2021.102306},
+	language={en},
+	urldate={2024-08-22},
+	journal={Medical Image Analysis},
+	author={Maier-Hein, Lena and Eisenmann, Matthias and Sarikaya, Duygu and März, Keno and Collins, Toby and Malpani, Anand and Fallert, Johannes and Feussner, Hubertus and Giannarou, Stamatia and Mascagni, Pietro and Nakawala, Hirenkumar and Park, Adrian and Pugh, Carla and Stoyanov, Danail and Vedula, Swaroop S. and Cleary, Kevin and Fichtinger, Gabor and Forestier, Germain and Gibaud, Bernard and Grantcharov, Teodor and Hashizume, Makoto and Heckmann-Nötzel, Doreen and Kenngott, Hannes G. and Kikinis, Ron and Mündermann, Lars and Navab, Nassir and Onogur, Sinan and Roß, Tobias and Sznitman, Raphael and Taylor, Russell H. and Tizabi, Minu D. and Wagner, Martin and Hager, Gregory D. and Neumuth, Thomas and Padoy, Nicolas and Collins, Justin and Gockel, Ines and Goedeke, Jan and Hashimoto, Daniel A. and Joyeux, Luc and Lam, Kyle and Leff, Daniel R. and Madani, Amin and Marcus, Hani J. and Meireles, Ozanan and Seitel, Alexander and Teber, Dogu and Ückert, Frank and Müller-Stich, Beat P. and Jannin, Pierre and Speidel, Stefanie},
+	month={feb},
+	year={2022},
+	pages={102306},
+	file={Full Text:/Users/scsoc/Zotero/storage/FQ6ASMMY/Maier-Hein et al. - 2022 - Surgical data science – from concepts toward clini.pdf:application/pdf}
+}
+
+@book{world_health_organization_world_2016,
+	address={Geneva},
+	title={{World health statistics 2016: monitoring health for the SDGs, sustainable development goals}},
+	isbn={978-92-4-156526-4},
+	shorttitle={World health statistics 2016},
+	url={https://iris.who.int/handle/10665/206498},
+	language={en},
+	urldate={2024-08-22},
+	publisher={World Health Organization},
+	author={{WHO}},
+	year={2016},
+	keywords={Global Health, Health Priorities, Health Status Indicators, Life Expectancy, Mortality, Organizational Objectives, Statistics, Universal Health Insurance},
+	file={World Health Organization - 2016 - World health statistics 2016 monitoring health fo.pdf:/Users/scsoc/Zotero/storage/DX58HYK4/World Health Organization - 2016 - World health statistics 2016 monitoring health fo.pdf:application/pdf}
+}
+
+@article{vassiliouglobal2005,
+	title={A global assessment tool for evaluation of intraoperative laparoscopic skills},
+	volume={190},
+	issn={00029610},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S0002961005003478},
+	doi={10.1016/j.amjsurg.2005.04.004},
+	language={en},
+	number={1},
+	urldate={2024-08-22},
+	journal={The American Journal of Surgery},
+	author={Vassiliou, Melina C. and Feldman, Liane S. and Andrew, Christopher G. and Bergman, Simon and Leffondré, Karen and Stanbridge, Donna and Fried, Gerald M.},
+	month={jul},
+	year={2005},
+	pages={107--113}
+}
+
+@article{jones_analysis_2018,
+	title={Analysis of Mechanical Forces Used During Laparoscopic Training Procedures},
+	volume={32},
+	issn={0892-7790, 1557-900X},
+	url={http://www.liebertpub.com/doi/10.1089/end.2017.0894},
+	doi={10.1089/end.2017.0894},
+	language={en},
+	number={6},
+	urldate={2024-08-22},
+	journal={Journal of Endourology},
+	author={Jones, Dominic and Jaffer, Ata and Nodeh, Ali Alazmani and Biyani, Chandra Shekhar and Culmer, Peter},
+	month={jun},
+	year={2018},
+	pages={529--533},
+	file={Accepted Version:/Users/scsoc/Zotero/storage/2ILEXCUP/Jones et al. - 2018 - Analysis of Mechanical Forces Used During Laparosc.pdf:application/pdf}
+}
+
+@article{retrosi_motion_2015,
+	title={Motion Analysis–Based Skills Training and Assessment in Pediatric Laparoscopy: A Pilot Study},
+	volume={25},
+	issn={1092-6429, 1557-9034},
+	shorttitle={Motion Analysis–Based Skills Training and Assessment in Pediatric Laparoscopy},
+	url={http://www.liebertpub.com/doi/10.1089/lap.2015.0069},
+	doi={10.1089/lap.2015.0069},
+	language={en},
+	number={11},
+	urldate={2024-08-22},
+	journal={Journal of Laparoendoscopic \& Advanced Surgical Techniques},
+	author={Retrosi, Giuseppe and Cundy, Thomas and Haddad, Munther and Clarke, Simon},
+	month={nov},
+	year={2015},
+	pages={944--950}
+}
+
+@article{levin_automated_2019,
+  title = {Automated {{Methods}} of {{Technical Skill Assessment}} in {{Surgery}}: {{A Systematic Review}}},
+  shorttitle = {Automated {{Methods}} of {{Technical Skill Assessment}} in {{Surgery}}},
+  author = {Levin, Marc and McKechnie, Tyler and Khalid, Shuja and Grantcharov, Teodor P. and Goldenberg, Mitchell},
+  date = {2019-11-01},
+  year={2019},
+  journaltitle = {Journal of Surgical Education},
+  shortjournal = {Journal of Surgical Education},
+  volume = {76},
+  number = {6},
+  pages = {1629--1639},
+  issn = {1931-7204},
+  doi = {10.1016/j.jsurg.2019.06.011},
+  abstract = {Objective The goal of the current study is to systematically review the literature addressing the use of automated methods to evaluate technical skills in surgery. Background The classic apprenticeship model of surgical training includes subjective assessments of technical skill. However, automated methods to evaluate surgical technical skill have been recently studied. These automated methods are a more objective, versatile, and analytical way to evaluate a surgical trainee's technical skill. Study Design A literature search of the Ovid Medline, Web of Science, and EMBASE Classic databases was performed. Articles evaluating automated methods for surgical technical skill assessment were abstracted. The quality of all included studies was assessed using the Medical Education Research Study Quality Instrument. Results A total of 1715 articles were identified, 76 of which were selected for final analysis. An automated methods pathway was defined that included kinetics and computer vision data extraction methods. Automated methods included tool motion tracking, hand motion tracking, eye motion tracking, and muscle contraction analysis. Finally, machine learning, deep learning, and performance classification were used to analyse these methods. These methods of surgical skill assessment were used in the operating room and simulated environments. The average Medical Education Research Study Quality Instrument score across all studies was 10.86 (maximum score of 18). Conclusions Automated methods for technical skill assessment is a growing field in surgical education. We found quality studies evaluating these techniques across many environments and surgeries. More research must be done to ensure these techniques are further verified and implemented in surgical curricula.},
+  keywords = {Automated methods,Surgical technology,Surgical training,Technical skills},
+  file = {/Users/scsoc/Zotero/storage/E79IXPA7/S1931720419301643.html}
+}
+
+
+@article{paleycrowdsourced2021,
+	title={Crowdsourced Assessment of Surgical Skill Proficiency in Cataract Surgery},
+	volume={78},
+	issn={19317204},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S1931720421000477},
+	doi={10.1016/j.jsurg.2021.02.004},
+	language={en},
+	number={4},
+	urldate={2024-08-22},
+	journal={Journal of Surgical Education},
+	author={Paley, Grace L. and Grove, Rebecca and Sekhar, Tejas C. and Pruett, Jack and Stock, Michael V. and Pira, Tony N. and Shields, Steven M. and Waxman, Evan L. and Wilson, Bradley S. and Gordon, Mae O. and Culican, Susan M.},
+	month={jul},
+	year={2021},
+	pages={1077--1088},
+	file={Full Text:/Users/scsoc/Zotero/storage/3434UHBP/Paley et al. - 2021 - Crowdsourced Assessment of Surgical Skill Proficie.pdf:application/pdf}
+}
+
+@article{allan_toward_2013,
+	title={Toward Detection and Localization of Instruments in Minimally Invasive Surgery},
+	volume={60},
+	issn={0018-9294, 1558-2531},
+	url={http://ieeexplore.ieee.org/document/6359786/},
+	doi={10.1109/TBME.2012.2229278},
+	number={4},
+	urldate={2024-08-22},
+	journal={IEEE Transactions on Biomedical Engineering},
+	author={Allan, M. and Ourselin, S. and Thompson, S. and Hawkes, D. J. and Kelly, J. and Stoyanov, D.},
+	month={apr},
+	year={2013},
+	pages={1050--1058}
+}
+
+@misc{bodenstedt_comparative_2018,
+  title = {Comparative Evaluation of Instrument Segmentation and Tracking Methods in Minimally Invasive Surgery},
+  author = {Bodenstedt, Sebastian and Allan, Max and Agustinos, Anthony and Du, Xiaofei and Garcia-Peraza-Herrera, Luis and Kenngott, Hannes and Kurmann, Thomas and Müller-Stich, Beat and Ourselin, Sebastien and Pakhomov, Daniil and Sznitman, Raphael and Teichmann, Marvin and Thoma, Martin and Vercauteren, Tom and Voros, Sandrine and Wagner, Martin and Wochner, Pamela and Maier-Hein, Lena and Stoyanov, Danail and Speidel, Stefanie},
+  date = {2018-05-07},
+  year={2018},
+  eprint = {1805.02475},
+  eprinttype = {arXiv},
+  eprintclass = {cs},
+  doi = {https://doi.org/10.48550/arXiv.1805.02475},
+  url = {http://arxiv.org/abs/1805.02475},
+  urldate = {2024-08-22},
+  abstract = {Intraoperative segmentation and tracking of minimally invasive instruments is a prerequisite for computer- and robotic-assisted surgery. Since additional hardware like tracking systems or the robot encoders are cumbersome and lack accuracy, surgical vision is evolving as promising techniques to segment and track the instruments using only the endoscopic images. However, what is missing so far are common image data sets for consistent evaluation and benchmarking of algorithms against each other. The paper presents a comparative validation study of different vision-based methods for instrument segmentation and tracking in the context of robotic as well as conventional laparoscopic surgery. The contribution of the paper is twofold: we introduce a comprehensive validation data set that was provided to the study participants and present the results of the comparative validation study. Based on the results of the validation study, we arrive at the conclusion that modern deep learning approaches outperform other methods in instrument segmentation tasks, but the results are still not perfect. Furthermore, we show that merging results from different methods actually significantly increases accuracy in comparison to the best stand-alone method. On the other hand, the results of the instrument tracking task show that this is still an open challenge, especially during challenging scenarios in conventional laparoscopic surgery.},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Computer Vision and Pattern Recognition},
+  file = {/Users/scsoc/Zotero/storage/TFPU57DQ/Bodenstedt et al. - 2018 - Comparative evaluation of instrument segmentation .pdf;/Users/scsoc/Zotero/storage/Z6F6HZY7/1805.html}
+}
+
+
+@article{loza_realtime_2024,
+	title={Real‐time surgical tool detection with multi‐scale positional encoding and contrastive learning},
+	volume={11},
+	issn={2053-3713, 2053-3713},
+	url={https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/htl2.12060},
+	doi={10.1049/htl2.12060},
+	abstract={Real‐time detection of surgical tools in laparoscopic data plays a vital role...},
+	language={en},
+	number={2-3},
+	urldate={2024-08-22},
+	journal={Healthcare Technology Letters},
+	author={Loza, Gerardo and Valdastri, Pietro and Ali, Sharib},
+	month={apr},
+	year={2024},
+	pages={48--58}
+}
+
+@article{bouget_vision-based_2017,
+	title={Vision-based and marker-less surgical tool detection and tracking: a review of the literature},
+	volume={35},
+	issn={13618415},
+	shorttitle={Vision-based and marker-less surgical tool detection and tracking},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S1361841516301657},
+	doi={10.1016/j.media.2016.09.003},
+	language={en},
+	urldate={2024-08-22},
+	journal={Medical Image Analysis},
+	author={Bouget, David and Allan, Max and Stoyanov, Danail and Jannin, Pierre},
+	month={jan},
+	year={2017},
+	pages={633--654},
+	file={Submitted Version:/Users/scsoc/Zotero/storage/KQWNXPFJ/Bouget et al. - 2017 - Vision-based and marker-less surgical tool detecti.pdf:application/pdf}
+}
+
+@incollection{koonce_resnet_2021,
+	address={Berkeley, CA},
+	title={{ResNet} 50},
+	isbn={978-1-4842-6167-5 978-1-4842-6168-2},
+	url={http://link.springer.com/10.1007/978-1-4842-6168-2_6},
+	language={en},
+	urldate={2024-08-23},
+	booktitle={Convolutional Neural Networks with Swift for Tensorflow},
+	publisher={Apress},
+	author={Koonce, Brett},
+	collaborator={Koonce, Brett},
+	year={2021},
+	doi={10.1007/978-1-4842-6168-2_6},
+	pages={63--72}
+}
+
+@article{teevno_semi-supervised_2023,
+	title={A semi-supervised Teacher-Student framework for surgical tool detection and localization},
+	volume={11},
+	issn={2168-1163, 2168-1171},
+	url={https://www.tandfonline.com/doi/full/10.1080/21681163.2022.2150688},
+	doi={10.1080/21681163.2022.2150688},
+	language={en},
+	number={4},
+	urldate={2024-08-24},
+	journal={Computer Methods in Biomechanics and Biomedical Engineering: Imaging \& Visualization},
+	author={Teevno, Mansoor Ali and Ochoa-Ruiz, Gilberto and Ali, Sharib},
+	month={jul},
+	year={2023},
+	pages={1033--1041}
+}
+
+@article{martin_objective_1997,
+	title={Objective structured assessment of technical skill (OSATS) for surgical residents: OBJECTIVE STRUCTURED ASSESSMENT OF TECHNICAL SKILL},
+	volume={84},
+	issn={00071323},
+	shorttitle={Objective structured assessment of technical skill (OSATS) for surgical residents},
+	url={https://academic.oup.com/bjs/article/84/2/273/6167081},
+	doi={10.1046/j.1365-2168.1997.02502.x},
+	language={en},
+	number={2},
+	urldate={2024-08-24},
+	journal={British Journal of Surgery},
+	author={Martin, J. A. and Regehr, G. and Reznick, R. and Macrae, H. and Murnaghan, J. and Hutchison, C. and Brown, M.},
+	month={feb},
+	year={1997},
+	pages={273--278}
+}
+
+@article{hussein_development_2017,
+	title={Development and Validation of an Objective Scoring Tool for Robot-Assisted Radical Prostatectomy: Prostatectomy Assessment and Competency Evaluation},
+	volume={197},
+	issn={0022-5347, 1527-3792},
+	shorttitle={Development and Validation of an Objective Scoring Tool for Robot-Assisted Radical Prostatectomy},
+	url={http://www.jurology.com/doi/10.1016/j.juro.2016.11.100},
+	doi={10.1016/j.juro.2016.11.100},
+	language={en},
+	number={5},
+	urldate={2024-08-24},
+	journal={Journal of Urology},
+	author={Hussein, Ahmed A. and Ghani, Khurshid R. and Peabody, James and Sarle, Richard and Abaza, Ronney and Eun, Daniel and Hu, Jim and Fumo, Michael and Lane, Brian and Montgomery, Jeffrey S. and Hinata, Nobuyuki and Rooney, Deborah and Comstock, Bryan and Chan, Hei Kit and Mane, Sridhar S. and Mohler, James L. and Wilding, Gregory and Miller, David and Guru, Khurshid A. and {Michigan Urological Surgery Improvement Collaborative and Applied Technology Laboratory for Advanced Surgery Program}},
+	month={may},
+	year={2017},
+	pages={1237--1244}
+}
+
+@article{hilal_randomized_2017,
+	title={A randomized comparison of video demonstration versus hands-on training of medical students for vacuum delivery using Objective Structured Assessment of Technical Skills (OSATS)},
+	volume={96},
+	issn={0025-7974},
+	url={https://journals.lww.com/00005792-201703170-00052},
+	doi={10.1097/MD.0000000000006355},
+	language={en},
+	number={11},
+	urldate={2024-08-24},
+	journal={Medicine},
+	author={Hilal, Ziad and Kumpernatz, Anne K. and Rezniczek, Günther A. and Cetin, Cem and Tempfer-Bentz, Eva-Katrin and Tempfer, Clemens B.},
+	month={mar},
+	year={2017},
+	pages={e6355},
+	file={Full Text:/Users/scsoc/Zotero/storage/RKX45GPC/Hilal et al. - 2017 - A randomized comparison of video demonstration ver.pdf:application/pdf}
+}
+
+@article{pears_capturing_2021,
+	title={Capturing the non-technical skills of a technical skills trainer (NTS-TeST) during simulation},
+	volume={66},
+	issn={0036-9330, 2045-6441},
+	url={http://journals.sagepub.com/doi/10.1177/00369330211008594},
+	doi={10.1177/00369330211008594},
+	abstract={Objective
+              To develop an assessment instrument...},
+	language={en},
+	number={3},
+	urldate={2024-08-24},
+	journal={Scottish Medical Journal},
+	author={Pears, Matthew and Biyani, Chandra Shekhar and Joyce, Adrian D and Spearpoint, Ken and Yiasemidou, Marina and Cleynenbreugel, Ben Van and Patterson, Jake and Mushtaq, Faisal},
+	month={aug},
+	year={2021},
+	pages={124--133}
+}
+
+@misc{ultralytics_yolov10_2024,
+	title={YOLOv10},
+	url={https://docs.ultralytics.com/models/yolov10},
+	urldate={2024-08-25},
+	file={YOLOv10 - Ultralytics YOLO Docs:/Users/scsoc/Zotero/storage/75BLN7M7/yolov10.html:text/html},
+	author={Ultralytics},
+	year={2024},
+	note={https://docs.ultralytics.com/models/yolov10}
+}
+
+@InProceedings{zlocha_improving_2019,
+author={Zlocha, Martin
+and Dou, Qi
+and Glocker, Ben},
+editors={Shen, Dinggang
+and Liu, Tianming
+and Peters, Terry M.
+and Staib, Lawrence H.
+and Essert, Caroline
+and Zhou, Sean
+and Yap, Pew-Thian
+and Khan, Ali},
+title={Improving RetinaNet for CT Lesion Detection with Dense Masks from Weak RECIST Labels},
+booktitle={Medical Image Computing and Computer Assisted Intervention -- MICCAI 2019},
+year={2019},
+publisher={Springer International Publishing},
+address={Cham},
+pages={402--410},
+abstract={Accurate, automated lesion detection in Computed Tomography (CT) is an important yet challenging task due to the large variation of lesion types, sizes, locations...},
+isbn={978-3-030-32226-7}
+}
+
+@article{Rashidi_Fathabadi_Grantner_Shebrain_Abdel,
+	title={Autonomous sequential surgical skills assessment for the peg transfer task in a laparoscopic box-trainer system with three cameras},
+	volume={41},
+	DOI={10.1017/S0263574723000218},
+	number={6},
+	journal={Robotica},
+	author={Fathabadi, Fatemeh Rashidi and Grantner, Janos L. and Shebrain, Saad A and Abdel-Qader, Ikhlas},
+	year={2023},
+	pages={1837--1855}
+}
+
+@article{maciel_development_2008,
+	title={Development of the VBLaST$^{\textrm{™}}$: a virtual basic laparoscopic skill trainer},
+	volume={4},
+	issn={1478-5951, 1478-596X},
+	shorttitle={Development of the {VBLaST}$^{\textrm{™}}$},
+	url={https://onlinelibrary.wiley.com/doi/10.1002/rcs.185},
+	doi={10.1002/rcs.185},
+	abstract={Abstract Background The FLS training tool box has now been adopted by the Society of Gastrointestinal...},
+	language={en},
+	number={2},
+	urldate={2024-08-26},
+	journal={The International Journal of Medical Robotics and Computer Assisted Surgery},
+	author={Maciel, Anderson and Liu, Youquan and Ahn, Woojin and Singh, T. Paul and Dunnican, Ward and De, Suvranu},
+	month={jun},
+	year={2008},
+	pages={131--138},
+	file={Accepted Version:/Users/scsoc/Zotero/storage/45FF3LU3/Maciel et al. - 2008 - Development of the VBLaST ™  a virtual.pdf:application/pdf}
+}
+
+@article{matsumoto_laparoscopic_2022,
+	title={Laparoscopic surgical skill evaluation with motion capture and eyeglass gaze cameras: A pilot study},
+	volume={15},
+	issn={1758-5902, 1758-5910},
+	shorttitle={Laparoscopic surgical skill evaluation with motion capture and eyeglass gaze cameras},
+	url={https://onlinelibrary.wiley.com/doi/10.1111/ases.13065},
+	doi={10.1111/ases.13065},
+	abstract={Abstract Introduction An eyeglass gaze camera...},
+	language={en},
+	number={3},
+	urldate={2024-08-26},
+	journal={Asian Journal of Endoscopic Surgery},
+	author={Matsumoto, Shiro and Kawahira, Hiroshi and Oiwa, Kosuke and Maeda, Yoshitaka and Nozawa, Akio and Lefor, Alan Kawarai and Hosoya, Yoshinori and Sata, Naohiro},
+	month={jul},
+	year={2022},
+	pages={619--628}
+}
+
+@misc{urology2023,
+	title={{Medical Education Leeds} - Course: {UBOOT} 22},
+	url={https://www.maxcourse.co.uk/medicaleducationleeds/guestCourseDetails.asp?cKey=1443},
+	urldate={2024-08-26},
+	file={Medical Education Leeds - Course\: UBOOT 22:/Users/scsoc/Zotero/storage/25RNHZMC/guestCourseDetails.html:text/html},
+	year={2023},
+	author={Medical Education Leeds}
+}
+
+@misc{herrera_luiscarlosgphkeypoint-annotation-tool_2024,
+	title={luiscarlosgph/keypoint-annotation-tool},
+	copyright={MIT},
+	url={https://github.com/luiscarlosgph/keypoint-annotation-tool},
+	abstract={Web app to annotate images for surgical tooltip localisation.},
+	urldate={2024-08-26},
+	author={Herrera, Luis C. Garcia Peraza},
+	month={jun},
+	year={2024}
+}
+
+@misc{choudhry_omarioscmsc-surgical-tool-tracking_2024,
+	title={omariosc/msc-surgical-tool-tracking},
+	url={https://github.com/omariosc/msc-surgical-tool-tracking},
+	abstract={MSc Code},
+	urldate={2024-08-26},
+	author={Choudhry, Omar},
+	month={aug},
+	year={2024}
+}
+
+@misc{aliexpress,
+	title={Simulated Insufflated Belly Laparoscopic Trainer Simulator Training Box with 30+0 Degree HD Camera And 10 Training Modules - AliExpress 21},
+	url={https://www.aliexpress.com/item/1005006809230797.html},
+	urldate={2024-08-26},
+	file={Simulated Insufflated Belly Laparoscopic Trainer Simulator Training Box with 30+0 Degree HD Camera And 10 Training Modules - AliExpress 21:/Users/scsoc/Zotero/storage/4KVWRD4F/1005006809230797.html:text/html},
+	author={Surgskill},
+	year={2023}
+}
+
+@article{hummel_design_2005,
+	title={Design and application of an assessment protocol for electromagnetic tracking systems: Standardized assessment protocol},
+	volume={32},
+	issn={00942405},
+	shorttitle={Design and application of an assessment protocol for electromagnetic tracking systems},
+	url={http://doi.wiley.com/10.1118/1.1944327},
+	doi={10.1118/1.1944327},
+	language={en},
+	number={7Part1},
+	urldate={2024-08-26},
+	journal={Medical Physics},
+	author={Hummel, Johann B and Bax, Michael R. and Figl, Michael L. and Kang, Yan and Maurer, Calvin and Birkfellner, Wolfgang W. and Bergmann, Helmar and Shahidi, Ramin},
+	month={jun},
+	year={2005},
+	pages={2371--2379}
+}
+
+@phdthesis{nwoye:tel-03855189,
+  TITLE = {{Deep learning methods for the detection and recognition of surgical tools and activities in laparoscopic videos}},
+  AUTHOR = {Nwoye, Chinedu Innocent},
+  URL = {https://theses.hal.science/tel-03855189},
+  NUMBER = {2021STRAD038},
+  SCHOOL = {{Universit{\'e} de Strasbourg}},
+  YEAR = {2021},
+  MONTH = Nov,
+  KEYWORDS = {Deep learning ; Tool detection ; Tool tracking ; Tool-tissue interaction ; Action triplet recognition ; CholecT50 ; Weak supervision ; Attention mechanism ; Apprentissage profond ; D{\'e}tection d'outils ; Suivi d'outils ; Interaction outil-tissu ; Reconnaissance de triplet d'action ; CholectT50 ; Supervision faible ; M{\'e}canisme d'attention},
+  TYPE = {Theses},
+  PDF = {https://theses.hal.science/tel-03855189/file/Nwoye_Chinedu_2021_ED269.pdf},
+  HAL_ID = {tel-03855189},
+  HAL_VERSION = {v1},
+}
+
+@InProceedings{ByteTrack,
+author={Zhang, Yifu
+and Sun, Peize
+and Jiang, Yi
+and Yu, Dongdong
+and Weng, Fucheng
+and Yuan, Zehuan
+and Luo, Ping
+and Liu, Wenyu
+and Wang, Xinggang},
+editor={Avidan, Shai
+and Brostow, Gabriel
+and Ciss{\'e}, Moustapha
+and Farinella, Giovanni Maria
+and Hassner, Tal},
+title={ByteTrack: Multi-object Tracking by Associating Every Detection Box},
+booktitle={Computer Vision -- ECCV 2022},
+year={2022},
+publisher={Springer Nature Switzerland},
+address={Cham},
+pages={1--21},
+abstract={Multi-object tracking (MOT) aims at estimating bounding boxes and identities of objects in videos...},
+isbn={978-3-031-20047-2}
+}
+
+@article{SMILEtrack,
+	title={{SMILEtrack}: {SiMIlarity LEarning for Occlusion-Aware Multiple Object Tracking}},
+	shorttitle={{SMILEtrack}},
+	url={http://arxiv.org/abs/2211.08824},
+	abstract={Despite recent progress in Multiple Object Tracking (MOT)...},
+	urldate={2024-08-29},
+	publisher={arXiv},
+	author={Wang, Yu-Hsiang and Hsieh, Jun-Wei and Chen, Ping-Yang and Chang, Ming-Ching and So, Hung Hin and Li, Xin},
+	month={jan},
+	year={2024},
+	note={arXiv:2211.08824 [cs]},
+	keywords={Computer Science - Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences},
+	annote={Comment: Our paper was accepted by AAAI2024}
+}
+
+@article{nwoye_2019,
+	title={Weakly supervised convolutional LSTM approach for tool tracking in laparoscopic videos},
+	volume={14},
+	issn={1861-6410, 1861-6429},
+	url={http://link.springer.com/10.1007/s11548-019-01958-6},
+	doi={10.1007/s11548-019-01958-6},
+	language={en},
+	number={6},
+	urldate={2019-06},
+	journal={International Journal of Computer Assisted Radiology and Surgery},
+	author={Nwoye, Chinedu Innocent and Mutter, Didier and Marescaux, Jacques and Padoy, Nicolas},
+	month={jun},
+	year={2019},
+	pages={1059--1067},
+	file={Submitted Version:/Users/scsoc/Zotero/storage/64XZC5JV/Nwoye et al. - 2019 - Weakly supervised convolutional LSTM approach for .pdf:application/pdf}
+}
+
+@article{BoT-SORT,
+	title={{BoT}-{SORT}: {Robust} {Associations} {Multi}-{Pedestrian} {Tracking}},
+	copyright={arXiv.org perpetual, non-exclusive license},
+	shorttitle={{BoT}-{SORT}},
+	url={https://arxiv.org/abs/2206.14651},
+	doi={10.48550/ARXIV.2206.14651},
+	abstract={The goal of multi-object tracking (MOT) is detecting and tracking all the objects in a scene...},
+	urldate={2024-08-29},
+	publisher={arXiv},
+	author={Aharon, Nir and Orfaig, Roy and Bobrovsky, Ben-Zion},
+	year={2022},
+	note={Version Number: 2},
+	keywords={Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences}
+}
+
+@incollection{ourselin_real-time_2016,
+	address={Cham},
+	title={Real-Time Online Adaption for Robust Instrument Tracking and Pose Estimation},
+	volume={9900},
+	isbn={978-3-319-46719-1 978-3-319-46720-7},
+	url={https://link.springer.com/10.1007/978-3-319-46720-7\_49},
+	language={en},
+	urldate={2024-08-30},
+	booktitle={Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2016},
+	publisher={Springer International Publishing},
+	author={Rieke, Nicola and Tan, David Joseph and Tombari, Federico and Vizcaíno, Josué Page and Di San Filippo, Chiara Amat and Eslami, Abouzar and Navab, Nassir},
+	editor={Ourselin, Sebastien and Joskowicz, Leo and Sabuncu, Mert R. and Unal, Gozde and Wells, William},
+	year={2016},
+	doi={10.1007/978-3-319-46720-7\_49},
+	note={Series Title: Lecture Notes in Computer Science},
+	pages={422--430}
+}
+
+@article{magro_dual-instrument_2024,
+	title={A dual-instrument Kalman-based tracker to enhance robustness of microsurgical tools tracking},
+	issn={1861-6429},
+	url={https://link.springer.com/10.1007/s11548-024-03246-4},
+	doi={10.1007/s11548-024-03246-4},
+	abstract={Abstract Purpose: The integration of a surgical robotic instrument tracking module...},
+	language={en},
+	urldate={2024-08-30},
+	journal={International Journal of Computer Assisted Radiology and Surgery},
+	author={Magro, Mattia and Covallero, Nicola and Gambaro, Elena and Ruffaldi, Emanuele and De Momi, Elena},
+	month={aug},
+	year={2024}
+}
+
+@article{yang_image-based_2020,
+	title={Image-based laparoscopic tool detection and tracking using convolutional neural networks: a review of the literature},
+	volume={25},
+	issn={2469-9322},
+	shorttitle={Image-based laparoscopic tool detection and tracking using convolutional neural networks},
+	url={https://www.tandfonline.com/doi/full/10.1080/24699322.2020.1801842},
+	doi={10.1080/24699322.2020.1801842},
+	language={en},
+	number={1},
+	urldate={2024-08-30},
+	journal={Computer Assisted Surgery},
+	author={Yang, Congmin and Zhao, Zijian and Hu, Sanyuan},
+	month={jan},
+	year={2020},
+	pages={15--28},
+	file={Full Text:/Users/scsoc/Zotero/storage/WSS85SKP/Yang et al. - 2020 - Image-based laparoscopic tool detection and tracki.pdf:application/pdf}
+}
+
+@article{castillo-segura_objective_2021,
+	title={Objective and automated assessment of surgical technical skills with IoT systems: A systematic literature review},
+	volume={112},
+	issn={09333657},
+	shorttitle={Objective and automated assessment of surgical technical skills with {IoT} systems},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S0933365720312720},
+	doi={10.1016/j.artmed.2020.102007},
+	language={en},
+	urldate={2024-08-30},
+	journal={Artificial Intelligence in Medicine},
+	author={Castillo-Segura, Pablo and Fernández-Panadero, Carmen and Alario-Hoyos, Carlos and Muñoz-Merino, Pedro J. and Delgado Kloos, Carlos},
+	month={feb},
+	year={2021},
+	pages={102007}
+}
+
+@article{rodrigues_surgical_2022,
+	title={Surgical Tool Datasets for Machine Learning Research: A Survey},
+	volume={130},
+	issn={0920-5691, 1573-1405},
+	shorttitle={Surgical Tool Datasets for Machine Learning Research},
+	url={https://link.springer.com/10.1007/s11263-022-01640-6},
+	doi={10.1007/s11263-022-01640-6},
+	abstract={Abstract This paper is a comprehensive survey of datasets for surgical tool detection...},
+	language={en},
+	number={9},
+	urldate={2024-08-30},
+	journal={International Journal of Computer Vision},
+	author={Rodrigues, Mark and Mayo, Michael and Patros, Panos},
+	month={sep},
+	year={2022},
+	pages={2222--2248},
+	file={Full Text:/Users/scsoc/Zotero/storage/4M3RDDGG/Rodrigues et al. - 2022 - Surgical Tool Datasets for Machine Learning Resear.pdf:application/pdf}
+}
+
+@inproceedings{fathabadi_surgical_2021,
+	address={Las Vegas, NV, USA},
+	title={Surgical Skill Training and Evaluation for a Peg Transfer Task of a Three Camera-Based Laparoscopic Box-Trainer System},
+	isbn={978-1-66545-841-2},
+	url={https://ieeexplore.ieee.org/document/9799127/},
+	doi={10.1109/CSCI54926.2021.00242},
+	urldate={2024-08-30},
+	booktitle={2021 International Conference on Computational Science and Computational Intelligence (CSCI)},
+	publisher={IEEE},
+	author={Fathabadi, Fatemeh Rashidi and Grantner, Janos L. and Shebrain, Saad A and Abdel-Qader, Ikhlas},
+	month={dec},
+	year={2021},
+	pages={1146--1151}
+}
+
+@inproceedings{fathabadi_surgical_2021-1,
+	address={Melbourne, Australia},
+	title={Surgical Skill Assessment System Using Fuzzy Logic in a Multi-Class Detection of Laparoscopic Box-Trainer Instruments},
+	isbn={978-1-66544-207-7},
+	url={https://ieeexplore.ieee.org/document/9658766/},
+	doi={10.1109/SMC52423.2021.9658766},
+	urldate={2024-08-30},
+	booktitle={2021 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
+	publisher={IEEE},
+	author={Fathabadi, Fatemeh Rashidi and Grantner, Janos L. and Shebrain, Saad A and Abdel-Qader, Ikhlas},
+	month={oct},
+	year={2021},
+	pages={1248--1253}
+}
+
+@article{fathabadi_fuzzy_2022,
+	title={Fuzzy logic supervisor – A surgical skills assessment system using multi-class detection of laparoscopic box-trainer instruments},
+	volume={43},
+	issn={10641246, 18758967},
+	url={https://www.medra.org/servlet/aliasResolver?alias=iospress\&doi=10.3233/JIFS-213243},
+	doi={10.3233/JIFS-213243},
+	abstract={Recent developments in deep learning can be used in skill assessments for laparoscopic surgeons...},
+	number={4},
+	urldate={2024-08-30},
+	journal={Journal of Intelligent \& Fuzzy Systems},
+	author={Fathabadi, Fatemeh Rashidi and Grantner, Janos L. and Shebrain, Saad A. and Abdel-Qader, Ikhlas},
+	month={aug},
+	year={2022},
+	pages={4741--4756}
+}
+
+@article{rabbani_can_2024,
+	title={Can surgical computer vision benefit from large-scale visual foundation models?},
+	volume={19},
+	issn={1861-6429},
+	url={https://link.springer.com/10.1007/s11548-024-03125-y},
+	doi={10.1007/s11548-024-03125-y},
+	language={en},
+	number={6},
+	urldate={2024-08-30},
+	journal={International Journal of Computer Assisted Radiology and Surgery},
+	author={Rabbani, Navid and Bartoli, Adrien},
+	month={apr},
+	year={2024},
+	pages={1157--1163}
+}
+
+@article{huaulme_peg_2022,
+title={PEg TRAnsfer Workflow recognition challenge report: Do multimodal data improve recognition?},
+journal={Computer Methods and Programs in Biomedicine},
+volume={236},
+pages={107561},
+year={2023},
+issn={0169-2607},
+doi={10.1016/j.cmpb.2023.107561},
+url={https://www.sciencedirect.com/science/article/pii/S0169260723002262},
+author={Huaulmé, Arnaud and Harada, Kanako and Nguyen, Quang-Minh and Park, Bogyu and Hong, Seungbum and Choi, Min-Kook and Peven, Michael and Li, Yunshuang and Long, Yonghao and Dou, Qi and Kumar, Satyadwyoom and Lalithkumar, Seenivasan and Hongliang, Ren and Matsuzaki, Hiroki and Ishikawa, Yuto and Harai, Yuriko and Kondo, Satoshi and Mitsuishi, Manoru and Jannin, Pierre},
+keywords={Surgical process model, Workflow recognition, Multimodal, OR of the future},
+abstract={Background and objective: In order to be context-aware, computer-assisted surgical systems require accurate, real-time automatic surgical workflow recognition...}
+}
+
+@article{cartucho_visionblender_2021,
+	title={{VisionBlender}: a tool to efficiently generate computer vision datasets for robotic surgery},
+	volume={9},
+	issn={2168-1163, 2168-1171},
+	shorttitle={{VisionBlender}},
+	url={https://www.tandfonline.com/doi/full/10.1080/21681163.2020.1835546},
+	doi={10.1080/21681163.2020.1835546},
+	language={en},
+	number={4},
+	urldate={2024-08-30},
+	journal={Computer Methods in Biomechanics and Biomedical Engineering: Imaging \& Visualization},
+	author={Cartucho, João and Tukra, Samyakh and Li, Yunpeng and S. Elson, Daniel and Giannarou, Stamatia},
+	month={jul},
+	year={2021},
+	pages={331--338},
+	file={Full Text:/Users/scsoc/Zotero/storage/PJSV9H3I/Cartucho et al. - 2021 - VisionBlender a tool to efficiently generate comp.pdf:application/pdf}
+}
+
+@inproceedings{fernandes_future_2023,
+	address={Athens, Greece},
+	title={Future Perspectives of Deep Learning in Laparoscopic Tool Detection, Classification, and Segmentation: A Systematic Review},
+	isbn={9798350346077},
+	shorttitle={Future Perspectives of Deep Learning in Laparoscopic Tool Detection, Classification, and Segmentation},
+	url={https://ieeexplore.ieee.org/document/10253772/},
+	doi={10.1109/SeGAH57547.2023.10253772},
+	urldate={2024-08-30},
+	booktitle={2023 IEEE 11th International Conference on Serious Games and Applications for Health (SeGAH)},
+	publisher={IEEE},
+	author={Fernandes, Nuno and Oliveira, Eva and Rodrigues, Nuno Feixa},
+	month={aug},
+	year={2023},
+	pages={1--8}
+}
+
+@inproceedings{Zhong_2020_WACV,
+author={Zhong, Yuanyi and Wang, Jianfeng and Peng, Jian and Zhang, Lei},
+title={Anchor Box Optimization for Object Detection},
+booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+month={March},
+year={2020}
+}
+
+@article{wang_region_2019,
+author={Wang, Jiaqi and Chen, Kai and Yang, Shuo and Loy, Chen Change and Lin, Dahua},
+booktitle={2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+title={{Region Proposal by Guided Anchoring}},
+year={2019},
+volume={},
+number={},
+pages={2960-2969},
+doi={10.1109/CVPR.2019.00308}
+}
+
+@article{raja_performance_2024,
+	title={Performance Analysis of YOLO-NAS SOTA Models on CAL Tool Detection},
+	copyright={https://creativecommons.org/licenses/by-nc-sa/4.0/},
+	url={https://www.techrxiv.org/users/706970/articles/697187-performance-analysis-of-yolo-nas-sota-models-on-cal-tool-detection?commit=8538027fb57101e8163e2e679188a1fee475f5ee},
+	doi={10.36227/techrxiv.170474405.56692658/v1},
+	urldate={2024-08-30},
+	author={Raja, Muhammad Adil and Loughran, Róisín and Mccaffery, Fergal},
+	month={jan},
+	year={2024},
+	file={Submitted Version:/Users/scsoc/Zotero/storage/Q6JDX3ET/Raja et al. - 2024 - Performance Analysis of YOLO-NAS SOTA Models on CA.pdf:application/pdf}
+}
+
+@article{wang_visual_2022,
+	title={Visual detection and tracking algorithms for minimally invasive surgical instruments: A comprehensive review of the state-of-the-art},
+	volume={149},
+	issn={09218890},
+	shorttitle={Visual detection and tracking algorithms for minimally invasive surgical instruments},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S0921889021002232},
+	doi={10.1016/j.robot.2021.103945},
+	language={en},
+	urldate={2024-08-30},
+	journal={Robotics and Autonomous Systems},
+	author={Wang, Yan and Sun, Qiyuan and Liu, Zhenzhong and Gu, Lin},
+	month={mar},
+	year={2022},
+	pages={103945}
+}
+
+@article{cho_automatic_2021,
+	title={Automatic tip detection of surgical instruments in biportal endoscopic spine surgery},
+	volume={133},
+	issn={00104825},
+	url={https://linkinghub.elsevier.com/retrieve/pii/S0010482521001785},
+	doi={10.1016/j.compbiomed.2021.104384},
+	language={en},
+	urldate={2024-08-30},
+	journal={Computers in Biology and Medicine},
+	author={Cho, Sue Min and Kim, Young-Gon and Jeong, Jinhoon and Kim, Inhwan and Lee, Ho-jin and Kim, Namkug},
+	month={jun},
+	year={2021},
+	pages={104384},
+	file={Submitted Version:/Users/scsoc/Zotero/storage/2LDEGKEV/Cho et al. - 2021 - Automatic tip detection of surgical instruments in.pdf:application/pdf}
+}
+
+@inproceedings{choi_surgical-tools_2017,
+	address={Seogwipo},
+	title={Surgical-tools detection based on Convolutional Neural Network in laparoscopic robot-assisted surgery},
+	isbn={978-1-5090-2809-2},
+	url={https://ieeexplore.ieee.org/document/8037183/},
+	doi={10.1109/EMBC.2017.8037183},
+	urldate={2024-08-30},
+	booktitle={2017 39th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+	publisher={IEEE},
+	author={Choi, Bareum and Jo, Kyungmin and Choi, Songe and Choi, Jaesoon},
+	month={jul},
+	year={2017},
+	pages={1756--1759}
+}
+
+@article{jo_robust_2019,
+	title={Robust Real-Time Detection of Laparoscopic Instruments in Robot Surgery Using Convolutional Neural Networks with Motion Vector Prediction},
+	volume={9},
+	issn={2076-3417},
+	url={https://www.mdpi.com/2076-3417/9/14/2865},
+	doi={10.3390/app9142865},
+	abstract={More than half of post-operative complications can be prevented...},
+	language={en},
+	number={14},
+	urldate={2024-08-30},
+	journal={Applied Sciences},
+	author={Jo, Kyungmin and Choi, Yuna and Choi, Jaesoon and Chung, Jong Woo},
+	month={jul},
+	year={2019},
+	pages={2865},
+	file={Full Text:/Users/scsoc/Zotero/storage/ZL7F6PMH/Jo et al. - 2019 - Robust Real-Time Detection of Laparoscopic Instrum.pdf:application/pdf}
+}
+
+@article{benavides_real-time_2024,
+	title={Real-Time Surgical Tool Detection with Multi-Scale Positional Encoding and Contrastive Learning},
+	volume={24},
+	issn={1424-8220},
+	url={https://www.mdpi.com/1424-8220/24/13/4191},
+	doi={10.3390/s24134191},
+	abstract={Partially automated robotic systems, such as camera holders, represent a pivotal step...},
+	language={en},
+	number={13},
+	urldate={2024-08-30},
+	journal={Sensors},
+	author={Benavides, Diego and Cisnal, Ana and Fontúrbel, Carlos and De La Fuente, Eusebio and Fraile, Juan Carlos},
+	month={jun},
+	year={2024},
+	pages={4191}
+}
+
+@INPROCEEDINGS{he_deep_2015,
+  author={He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  booktitle={2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 
+  title={Deep Residual Learning for Image Recognition}, 
+  year={2016},
+  pages={770-778},
+  doi={10.1109/CVPR.2016.90}
+}
+
+@misc{zlocha_martinzlochaanchor-optimization_2024,
+	title={martinzlocha/anchor-optimization},
+	copyright={GPL-3.0},
+	url={https://github.com/martinzlocha/anchor-optimization},
+	abstract={Anchor optimization for RetinaNet.},
+	urldate={2024-08-30},
+	author={Zlocha, Martin},
+	month={mar},
+	year={2024},
+	note={original-date: 2019-07-30T18:10:05Z}
+}
+
+@article{litjens2017survey,
+  title={A survey on deep learning in medical image analysis},
+  author={Litjens, Geert and Kooi, Thijs and Bejnordi, Babak Ehteshami and others},
+  journal={Medical Image Analysis},
+  volume={42},
+  pages={60--88},
+  year={2017},
+  publisher={Elsevier}
+}
+
+@article{lin_progressive_2025,
+	title={Study on the application of progressive training method combined with imagery training method in laparoscopic suturing skills training for resident physicians},
+	journal={BMC Medical Education},
+	author={Lin, W. and Yu, J. and Peng, X. and Xia, J. and Huang, B. and Li, R.},
+	year={2025},
+	volume={25},
+	pages={120},
+	doi={10.1186/s12909-025-06928-y}
+}
+
+@article{luo_enhancing_2025,
+	title={Enhancing laparoscopic surgery training: a comparative study of traditional models and automated error detection system},
+	journal={BMC Medical Education},
+	author={Luo, Y. and Wang, J. and Yan, Z. and He, J. and Fu, L. and Wang, S. and Xu, Y.},
+	year={2025},
+	volume={25},
+	pages={219},
+	doi={10.1186/s12909-025-07242-3}
+}
+
+@article{mukhtar_impact_2025,
+	title={Impact of Simulation-Based Surgical Training in Laparoscopy on Satisfaction Level and Proficiency in Surgical Skills},
+	journal={Advances in Medical Education and Practice},
+	author={Mukhtar, F. and Shaheen, M. and Alhabeeb, A. and Zafar, M. and Alkhalifah, S.},
+	year={2025},
+	volume={16},
+	pages={263--272},
+	doi={10.2147/AMEP.S519945}
+}
+
+@article{ogbonnaya_exploring_2025,
+	title={Exploring the Role of Artificial Intelligence (AI)-Driven Training in Laparoscopic Suturing: A Systematic Review of Skills Mastery, Retention, and Clinical Performance in Surgical Education},
+	journal={Healthcare},
+	author={Ogbonnaya, C. N. and Li, S. and Tang, C. and Zhang, B. and Sullivan, P. and Shivanna, B. and Rida, T.},
+	year={2025},
+	volume={13},
+	number={5},
+	pages={571},
+	doi={10.3390/healthcare13050571}
+}
+
+@article{sarikaya2017tools,
+  title={Detection and localization of robotic tools in robot-assisted surgery videos using deep neural networks for region proposal and detection},
+  author={Sarikaya, D. and Corso, J.J. and Guru, K.A.},
+  journal={IEEE Transactions on Medical Imaging},
+  volume={36},
+  number={7},
+  pages={1542--1549},
+  year={2017},
+  doi={10.1109/tmi.2017.2665671}
+}
+
+@article{maier2017sds,
+  title={Surgical data science for next-generation interventions},
+  author={Maier-Hein, Lena and Vedula, Swaroop S and Speidel, Stefanie and Navab, Nassir and Kikinis, Ron and Park, Adrian and Eisenmann, Matthias and Feussner, Hubertus and Forestier, Germain and Giannarou, Stamatia and Hashizume, Makoto and Katic, Darko and Kenngott, Hannes and Kranzfelder, Michael and Malpani, Anand and März, Keno and Neumuth, Thomas and Padoy, Nicolas and Pugh, Carla and Schoch, Nicolai and Stoyanov, Danail and Taylor, Russell and Wagner, Martin and Hager, Gregory D and Jannin, Pierre},
+  journal={Nature Biomedical Engineering},
+  volume={1},
+  number={9},
+  pages={691--696},
+  year={2017},
+  publisher={Nature Publishing Group}
+}
+
+@article{nema2022surgical,
+  title={Surgical instrument detection and tracking technologies: Automating dataset labeling for surgical skill assessment},
+  author={Nema, Shubhangi and Vachhani, Leena},
+  journal={Frontiers in Robotics and AI},
+  volume={9},
+  pages={1030846},
+  year={2022},
+  doi={10.3389/frobt.2022.1030846}
+}
+
+@article{ren2015faster,
+  title={Faster R-CNN: Towards real-time object detection with region proposal networks},
+  author={Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+  journal={Advances in Neural Information Processing Systems},
+  year={2015}
+}
+
+@inproceedings{tian2019fcos,
+  title={FCOS: Fully Convolutional One-Stage Detector},
+  author={Tian, Zhi, Shen, Chunhua, Chen, Hao and He, Tong},
+  booktitle={Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages={9627--9636},
+  year={2019}
+}
+
+@article{ge2021yolox,
+  title={{YOLOX}: Exceeding {YOLO} series in 2021},
+  author={Ge, Zheng and Liu, Songtao and Wang, Feng and Li, Zeming and Sun, Jian},
+  journal={arXiv preprint arXiv:2107.08430},
+  year={2021}
+}
+
+@article{lin_focal_2017,
+  title={Focal Loss for Dense Object Detection},
+  author={Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  journal={Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages={2999--3007},
+  year={2017},
+  doi={10.1109/ICCV.2017.322}
+}
+
+@inproceedings{tan2020efficientdet,
+  title={EfficientDet: Scalable and Efficient Object Detection},
+  author={Tan, Mingxing and Pang, Ruoming and Le, Quoc V.},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={10781--10790},
+  year={2020}
+}
+
+@incollection{carion2020detr,
+  title={End-to-End Object Detection with Transformers},
+  author={Carion, Nicolas and Massa, Francisco and Synnaeve, Gabriel and Usunier, Nicolas and Kirillov, Alexander and Zagoruyko, Sergey},
+  booktitle={Computer Vision -- ECCV 2020},
+  pages={213--229},
+  year={2020},
+  publisher={Springer International Publishing},
+  doi={10.1007/978-3-030-58452-8_13}
+}
+
+@inproceedings{redmon2016yolo,
+  title={You Only Look Once: Unified, Real-Time Object Detection},
+  author={Redmon, Joseph and Divvala, Santosh and Girshick, Ross and Farhadi, Ali},
+  booktitle={2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={779--788},
+  year={2016},
+  doi={10.1109/CVPR.2016.91}
+}
+
+@article{wang2023yolov7,
+  title={{YOLOv7}: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors},
+  author={Wang, C.-Y. and Bochkovskiy, A. and Liao, H.-Y.M.},
+  journal={Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={7464--7475},
+  year={2023},
+  doi={10.1109/CVPR.2023.129}
+}
+
+@article{wang2024yolov10,
+  title={{YOLOv10}: Real-time end-to-end object detection},
+  author={Wang, Ao and Chen, Hui and Liu, Lihao and Chen, Kai and Lin, Zijia and Han, Jungong and Ding, Guiguang},
+  journal={Proceedings of NeurIPS},
+  note={to appear},
+  year={2024},
+  doi={10.36227/techrxiv.170474405.56692658/v1}
+}
+
+@misc{jocher2024yolov11,
+  title={Ultralytics {YOLOv11}},
+  author={Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
+  year={2024},
+  howpublished={GitHub repository},
+  url={https://github.com/ultralytics/ultralytics},
+  note={AGPL-3.0 license}
+}
+
+@article{han2016deepcompression,
+  title={Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding},
+  author={Han, Song and Mao, Huizi and Dally, William J.},
+  journal={Proceedings of the International Conference on Learning Representations (ICLR)},
+  year={2016}
+}
+
+@article{cheng2018survey,
+  title={A survey of model compression and acceleration for deep neural networks},
+  author={Cheng, Y. and Wang, D. and Zhou, P. and Zhang, T.},
+  journal={arXiv preprint arXiv:1710.09282},
+  year={2017}
+}
+
+@online{nvidia_tensorrt,
+  title={{NVIDIA} {TensorRT}},
+  author={NVIDIA},
+  year={2024},
+  url={https://developer.nvidia.com/tensorrt}
+}
+
+@misc{muhawenayo2021compressedobjectdetection,
+  title={Compressed Object Detection}, 
+  author={Muhawenayo, Gedeon and Gkioxari, Georgia},
+  year={2021},
+  eprint={2102.02896},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2102.02896}
+}
+
+@misc{EndoVisSubInstrumentGrandChallenge,
+  author={EndoVis},
+  title={{EndoVis Sub-Challenge Instrument Segmentation and Tracking} - Grand Challenge},
+  url={https://endovissub-instrument.grand-challenge.org/Data/},
+  note={https://endovissub-instrument.grand-challenge.org/Data/},
+  urldate={2025-04-05},
+  year={2015},
+  abstract={Endoscopic Vision Challenge: Sub-challenge Instrument Detection and Tracking},
+  langid={english},
+  organization={grand-challenge.org},
+  file={/Users/scsoc/Zotero/storage/CILVFYGV/Data.html}
+}
+
+@misc{zhang2018mixupempiricalriskminimization,
+  title={mixup: Beyond Empirical Risk Minimization}, 
+  author={Zhang, Hongyi and Cisse, Moustapha and Dauphin, Yann N. and Lopez-Paz, David},
+  year={2018},
+  eprint={1710.09412},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1710.09412}
+}
+
+@misc{zhang2024selectmosaicdataaugmentationmethod,
+  title={Select-Mosaic: Data Augmentation Method for Dense Small Object Scenes}, 
+  author={Zhang, Hao and Zhang, Shuaijie and Zou, Renbin},
+  year={2024},
+  eprint={2406.05412},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2406.05412}
+}
+
+@misc{ghiasi2021simplecopypastestrongdata,
+  title={Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation}, 
+  author={Ghiasi, Golnaz and Cui, Yin and Srinivas, Aravind and Qian, Rui and Lin, Tsung-Yi and Cubuk, Ekin D. and Le, Quoc V. and Zoph, Barret},
+  year={2021},
+  eprint={2012.07177},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2012.07177}
+}
+
+@inproceedings{yang_efficient_2021,
+    address = {Cham},
+    title = {An {Efficient} {One}-{Stage} {Detector} for {Real}-{Time} {Surgical} {Tools} {Detection} in {Robot}-{Assisted} {Surgery}},
+    isbn = {978-3-030-80432-9},
+    doi = {10.1007/978-3-030-80432-9_2},
+    abstract = {Robot-assisted surgery (RAS) is a type of minimally invasive surgery which is completely different from the traditional surgery. RAS reduces surgeon’s fatigue and the number of doctors participating in surgery. At the same time, it causes less pain and has a faster recovery rate. Real-time surgical tools detection is important for computer-assisted surgery because the prerequisite for controlling surgical tools is to know the location of surgical tools. In order to achieve comparable performance, most Convolutional Neural Network (CNN) employed for detecting surgical tools generate a huge number of feature maps from expensive operation, which results in redundant computation and long inference time. In this paper, we propose an efficient and novel CNN architecture which generate ghost feature maps cheaply based on intrinsic feature maps. The proposed detector is more efficient and simpler than the state-of-the-art detectors. We believe the proposed method is the first to generate ghost feature maps for detecting surgical tools. Experimental results show that the proposed method achieves 91.6\% mAP on the Cholec80-locations dataset and 100\% mAP on the Endovis Challenge dataset with the detection speed of 38.5 fps, and realizes real-time and accurate surgical tools detection in the Laparoscopic surgery video.},
+    language = {en},
+    booktitle = {Medical {Image} {Understanding} and {Analysis}},
+    publisher = {Springer International Publishing},
+    author = {Yang, Yu and Zhao, Zijian and Shi, Pan and Hu, Sanyuan},
+    editor = {Papież, Bartłomiej W. and Yaqub, Mohammad and Jiao, Jianbo and Namburete, Ana I. L. and Noble, J. Alison},
+    year = {2021},
+    pages = {18--29},
+}
+
+@article{ppyolo,
+  author = {Jin, Amy and Yeung, Serena and Jopling, Jeffrey and Krause, Jonathan and Azagury, Dan and Milstein, Arnold and Fei-Fei, Li},
+  title        = {Tool Detection and Operative Skill Assessment in Surgical Videos Using
+                  Region-Based Convolutional Neural Networks},
+  journal      = {CoRR},
+  volume       = {abs/1802.08774},
+  year         = {2018},
+  url          = {http://arxiv.org/abs/1802.08774},
+  eprinttype    = {arXiv},
+  eprint       = {1802.08774},
+  timestamp    = {Mon, 22 Jul 2019 14:55:30 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-1802-08774.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@misc{tian_yolov12_2025,
+    title = {{YOLOv12}: {Attention}-{Centric} {Real}-{Time} {Object} {Detectors}},
+    shorttitle = {{YOLOv12}},
+    url = {http://arxiv.org/abs/2502.12524},
+    doi = {10.48550/arXiv.2502.12524},
+    abstract = {Enhancing the network architecture of the YOLO framework has been crucial for a long time, but has focused on CNN-based improvements despite the proven superiority of attention mechanisms in modeling capabilities. This is because attention-based models cannot match the speed of CNN-based models. This paper proposes an attention-centric YOLO framework, namely YOLOv12, that matches the speed of previous CNN-based ones while harnessing the performance benefits of attention mechanisms. YOLOv12 surpasses all popular real-time object detectors in accuracy with competitive speed. For example, YOLOv12-N achieves 40.6\% mAP with an inference latency of 1.64 ms on a T4 GPU, outperforming advanced YOLOv10-N / YOLOv11-N by 2.1\%/1.2\% mAP with a comparable speed. This advantage extends to other model scales. YOLOv12 also surpasses end-to-end real-time detectors that improve DETR, such as RT-DETR / RT-DETRv2: YOLOv12-S beats RT-DETR-R18 / RT-DETRv2-R18 while running 42\% faster, using only 36\% of the computation and 45\% of the parameters. More comparisons are shown in Figure 1.},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Tian, Yunjie and Ye, Qixiang and Doermann, David},
+    month = feb,
+    year = {2025},
+    note = {arXiv:2502.12524 [cs]},
+    keywords = {Computer Science - Artificial Intelligence, Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{simeoni_dinov3_2025,
+    title = {{DINOv3}},
+    url = {http://arxiv.org/abs/2508.10104},
+    doi = {10.48550/arXiv.2508.10104},
+    abstract = {Self-supervised learning holds the promise of eliminating the need for manual data annotation, enabling models to scale effortlessly to massive datasets and larger architectures. By not being tailored to specific tasks or domains, this training paradigm has the potential to learn visual representations from diverse sources, ranging from natural to aerial images -- using a single algorithm. This technical report introduces DINOv3, a major milestone toward realizing this vision by leveraging simple yet effective strategies. First, we leverage the benefit of scaling both dataset and model size by careful data preparation, design, and optimization. Second, we introduce a new method called Gram anchoring, which effectively addresses the known yet unsolved issue of dense feature maps degrading during long training schedules. Finally, we apply post-hoc strategies that further enhance our models' flexibility with respect to resolution, model size, and alignment with text. As a result, we present a versatile vision foundation model that outperforms the specialized state of the art across a broad range of settings, without fine-tuning. DINOv3 produces high-quality dense features that achieve outstanding performance on various vision tasks, significantly surpassing previous self- and weakly-supervised foundation models. We also share the DINOv3 suite of vision models, designed to advance the state of the art on a wide spectrum of tasks and data by providing scalable solutions for diverse resource constraints and deployment scenarios.},
+    urldate = {2025-09-17},
+    publisher = {arXiv},
+    author = {Siméoni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc and Yi, Seungeun and Ramamonjisoa, Michaël and Massa, Francisco and Haziza, Daniel and Wehrstedt, Luca and Wang, Jianyuan and Darcet, Timothée and Moutakanni, Théo and Sentana, Leonel and Roberts, Claire and Vedaldi, Andrea and Tolan, Jamie and Brandt, John and Couprie, Camille and Mairal, Julien and Jégou, Hervé and Labatut, Patrick and Bojanowski, Piotr},
+    month = aug,
+    year = {2025},
+    note = {arXiv:2508.10104 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition, Computer Science - Machine Learning},
+}
+@misc{sapkota_rf-detr_2025,
+    title = {{RF}-{DETR} {Object} {Detection} vs {YOLOv12} : {A} {Study} of {Transformer}-based and {CNN}-based {Architectures} for {Single}-{Class} and {Multi}-{Class} {Greenfruit} {Detection} in {Complex} {Orchard} {Environments} {Under} {Label} {Ambiguity}},
+    shorttitle = {{RF}-{DETR} {Object} {Detection} vs {YOLOv12}},
+    url = {http://arxiv.org/abs/2504.13099},
+    doi = {10.48550/arXiv.2504.13099},
+    abstract = {This study conducts a detailed comparison of RF-DETR object detection base model and YOLOv12 object detection model configurations for detecting greenfruits in a complex orchard environment marked by label ambiguity, occlusions, and background blending. A custom dataset was developed featuring both single-class (greenfruit) and multi-class (occluded and non-occluded greenfruits) annotations to assess model performance under dynamic real-world conditions. RF-DETR object detection model, utilizing a DINOv2 backbone and deformable attention, excelled in global context modeling, effectively identifying partially occluded or ambiguous greenfruits. In contrast, YOLOv12 leveraged CNN-based attention for enhanced local feature extraction, optimizing it for computational efficiency and edge deployment. RF-DETR achieved the highest mean Average Precision (mAP50) of 0.9464 in single-class detection, proving its superior ability to localize greenfruits in cluttered scenes. Although YOLOv12N recorded the highest mAP@50:95 of 0.7620, RF-DETR consistently outperformed in complex spatial scenarios. For multi-class detection, RF-DETR led with an mAP@50 of 0.8298, showing its capability to differentiate between occluded and non-occluded fruits, while YOLOv12L scored highest in mAP@50:95 with 0.6622, indicating better classification in detailed occlusion contexts. Training dynamics analysis highlighted RF-DETR's swift convergence, particularly in single-class settings where it plateaued within 10 epochs, demonstrating the efficiency of transformer-based architectures in adapting to dynamic visual data. These findings validate RF-DETR's effectiveness for precision agricultural applications, with YOLOv12 suited for fast-response scenarios. {\textgreater}Index Terms: RF-DETR object detection, YOLOv12, YOLOv13, YOLOv14, YOLOv15, YOLOE, YOLO World, YOLO, You Only Look Once, Roboflow, Detection Transformers, CNNs},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Sapkota, Ranjan and Cheppally, Rahul Harsha and Sharda, Ajay and Karkee, Manoj},
+    month = apr,
+    year = {2025},
+    note = {arXiv:2504.13099 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{zhao_detrs_2024,
+    title = {{DETRs} {Beat} {YOLOs} on {Real}-time {Object} {Detection}},
+    url = {http://arxiv.org/abs/2304.08069},
+    doi = {10.48550/arXiv.2304.08069},
+    abstract = {The YOLO series has become the most popular framework for real-time object detection due to its reasonable trade-off between speed and accuracy. However, we observe that the speed and accuracy of YOLOs are negatively affected by the NMS. Recently, end-to-end Transformer-based detectors (DETRs) have provided an alternative to eliminating NMS. Nevertheless, the high computational cost limits their practicality and hinders them from fully exploiting the advantage of excluding NMS. In this paper, we propose the Real-Time DEtection TRansformer (RT-DETR), the first real-time end-to-end object detector to our best knowledge that addresses the above dilemma. We build RT-DETR in two steps, drawing on the advanced DETR: first we focus on maintaining accuracy while improving speed, followed by maintaining speed while improving accuracy. Specifically, we design an efficient hybrid encoder to expeditiously process multi-scale features by decoupling intra-scale interaction and cross-scale fusion to improve speed. Then, we propose the uncertainty-minimal query selection to provide high-quality initial queries to the decoder, thereby improving accuracy. In addition, RT-DETR supports flexible speed tuning by adjusting the number of decoder layers to adapt to various scenarios without retraining. Our RT-DETR-R50 / R101 achieves 53.1\% / 54.3\% AP on COCO and 108 / 74 FPS on T4 GPU, outperforming previously advanced YOLOs in both speed and accuracy. We also develop scaled RT-DETRs that outperform the lighter YOLO detectors (S and M models). Furthermore, RT-DETR-R50 outperforms DINO-R50 by 2.2\% AP in accuracy and about 21 times in FPS. After pre-training with Objects365, RT-DETR-R50 / R101 achieves 55.3\% / 56.2\% AP. The project page: https://zhao-yian.github.io/RTDETR.},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Zhao, Yian and Lv, Wenyu and Xu, Shangliang and Wei, Jinman and Wang, Guanzhong and Dang, Qingqing and Liu, Yi and Chen, Jie},
+    month = apr,
+    year = {2024},
+    note = {arXiv:2304.08069 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{lv_rt-detrv2_2024,
+    title = {{RT}-{DETRv2}: {Improved} {Baseline} with {Bag}-of-{Freebies} for {Real}-{Time} {Detection} {Transformer}},
+    shorttitle = {{RT}-{DETRv2}},
+    url = {http://arxiv.org/abs/2407.17140},
+    doi = {10.48550/arXiv.2407.17140},
+    abstract = {In this report, we present RT-DETRv2, an improved Real-Time DEtection TRansformer (RT-DETR). RT-DETRv2 builds upon the previous state-of-the-art real-time detector, RT-DETR, and opens up a set of bag-of-freebies for flexibility and practicality, as well as optimizing the training strategy to achieve enhanced performance. To improve the flexibility, we suggest setting a distinct number of sampling points for features at different scales in the deformable attention to achieve selective multi-scale feature extraction by the decoder. To enhance practicality, we propose an optional discrete sampling operator to replace the grid\_sample operator that is specific to RT-DETR compared to YOLOs. This removes the deployment constraints typically associated with DETRs. For the training strategy, we propose dynamic data augmentation and scale-adaptive hyperparameters customization to improve performance without loss of speed. Source code and pre-trained models will be available at https://github.com/lyuwenyu/RT-DETR.},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Lv, Wenyu and Zhao, Yian and Chang, Qinyao and Huang, Kui and Wang, Guanzhong and Liu, Yi},
+    month = jul,
+    year = {2024},
+    note = {arXiv:2407.17140 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{wang_rt-detrv3_2024,
+    title = {{RT}-{DETRv3}: {Real}-time {End}-to-{End} {Object} {Detection} with {Hierarchical} {Dense} {Positive} {Supervision}},
+    shorttitle = {{RT}-{DETRv3}},
+    url = {http://arxiv.org/abs/2409.08475},
+    doi = {10.48550/arXiv.2409.08475},
+    abstract = {RT-DETR is the first real-time end-to-end transformer-based object detector. Its efficiency comes from the framework design and the Hungarian matching. However, compared to dense supervision detectors like the YOLO series, the Hungarian matching provides much sparser supervision, leading to insufficient model training and difficult to achieve optimal results. To address these issues, we proposed a hierarchical dense positive supervision method based on RT-DETR, named RT-DETRv3. Firstly, we introduce a CNN-based auxiliary branch that provides dense supervision that collaborates with the original decoder to enhance the encoder feature representation. Secondly, to address insufficient decoder training, we propose a novel learning strategy involving self-attention perturbation. This strategy diversifies label assignment for positive samples across multiple query groups, thereby enriching positive supervisions. Additionally, we introduce a shared-weight decoder branch for dense positive supervision to ensure more high-quality queries matching each ground truth. Notably, all aforementioned modules are training-only. We conduct extensive experiments to demonstrate the effectiveness of our approach on COCO val2017. RT-DETRv3 significantly outperforms existing real-time detectors, including the RT-DETR series and the YOLO series. For example, RT-DETRv3-R18 achieves 48.1\% AP (+1.6\%/+1.4\%) compared to RT-DETR-R18/RT-DETRv2-R18, while maintaining the same latency. Furthermore, RT-DETRv3-R101 can attain an impressive 54.6\% AP outperforming YOLOv10-X. The code will be released at https://github.com/clxia12/RT-DETRv3.},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Wang, Shuo and Xia, Chunlong and Lv, Feng and Shi, Yifeng},
+    month = dec,
+    year = {2024},
+    note = {arXiv:2409.08475 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{zhu_deformable_2021,
+    title = {Deformable {DETR}: {Deformable} {Transformers} for {End}-to-{End} {Object} {Detection}},
+    shorttitle = {Deformable {DETR}},
+    url = {http://arxiv.org/abs/2010.04159},
+    doi = {10.48550/arXiv.2010.04159},
+    abstract = {DETR has been recently proposed to eliminate the need for many hand-designed components in object detection while demonstrating good performance. However, it suffers from slow convergence and limited feature spatial resolution, due to the limitation of Transformer attention modules in processing image feature maps. To mitigate these issues, we proposed Deformable DETR, whose attention modules only attend to a small set of key sampling points around a reference. Deformable DETR can achieve better performance than DETR (especially on small objects) with 10 times less training epochs. Extensive experiments on the COCO benchmark demonstrate the effectiveness of our approach. Code is released at https://github.com/fundamentalvision/Deformable-DETR.},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Zhu, Xizhou and Su, Weijie and Lu, Lewei and Li, Bin and Wang, Xiaogang and Dai, Jifeng},
+    month = mar,
+    year = {2021},
+    note = {arXiv:2010.04159 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{chen_lw-detr_2024,
+    title = {{LW}-{DETR}: {A} {Transformer} {Replacement} to {YOLO} for {Real}-{Time} {Detection}},
+    shorttitle = {{LW}-{DETR}},
+    url = {http://arxiv.org/abs/2406.03459},
+    doi = {10.48550/arXiv.2406.03459},
+    abstract = {In this paper, we present a light-weight detection transformer, LW-DETR, which outperforms YOLOs for real-time object detection. The architecture is a simple stack of a ViT encoder, a projector, and a shallow DETR decoder. Our approach leverages recent advanced techniques, such as training-effective techniques, e.g. improved loss and pretraining, and interleaved window and global attentions for reducing the ViT encoder complexity. We improve the ViT encoder by aggregating multi-level feature maps, and the intermediate and final feature maps in the ViT encoder, forming richer feature maps, and introduce window-major feature map organization for improving the efficiency of interleaved attention computation. Experimental results demonstrate that the proposed approach is superior over existing real-time detectors, e.g. YOLO and its variants, on COCO and other benchmark datasets. Code and models are available at (https://github.com/Atten4Vis/LW-DETR).},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Chen, Qiang and Su, Xiangbo and Zhang, Xinyu and Wang, Jian and Chen, Jiahui and Shen, Yunpeng and Han, Chuchu and Chen, Ziliang and Xu, Weixiang and Li, Fanrong and Zhang, Shan and Yao, Kun and Ding, Errui and Zhang, Gang and Wang, Jingdong},
+    month = jun,
+    year = {2024},
+    note = {arXiv:2406.03459 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{oquab_dinov2_2024,
+    title = {{DINOv2}: {Learning} {Robust} {Visual} {Features} without {Supervision}},
+    shorttitle = {{DINOv2}},
+    url = {http://arxiv.org/abs/2304.07193},
+    doi = {10.48550/arXiv.2304.07193},
+    abstract = {The recent breakthroughs in natural language processing for model pretraining on large quantities of data have opened the way for similar foundation models in computer vision. These models could greatly simplify the use of images in any system by producing all-purpose visual features, i.e., features that work across image distributions and tasks without finetuning. This work shows that existing pretraining methods, especially self-supervised methods, can produce such features if trained on enough curated data from diverse sources. We revisit existing approaches and combine different techniques to scale our pretraining in terms of data and model size. Most of the technical contributions aim at accelerating and stabilizing the training at scale. In terms of data, we propose an automatic pipeline to build a dedicated, diverse, and curated image dataset instead of uncurated data, as typically done in the self-supervised literature. In terms of models, we train a ViT model (Dosovitskiy et al., 2020) with 1B parameters and distill it into a series of smaller models that surpass the best available all-purpose features, OpenCLIP (Ilharco et al., 2021) on most of the benchmarks at image and pixel levels.},
+    urldate = {2025-09-17},
+    publisher = {arXiv},
+    author = {Oquab, Maxime and Darcet, Timothée and Moutakanni, Théo and Vo, Huy and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and Jegou, Hervé and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+    month = feb,
+    year = {2024},
+    note = {arXiv:2304.07193 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+@misc{dao_flashattention_2022,
+    title = {{FlashAttention}: {Fast} and {Memory}-{Efficient} {Exact} {Attention} with {IO}-{Awareness}},
+    shorttitle = {{FlashAttention}},
+    url = {http://arxiv.org/abs/2205.14135},
+    doi = {10.48550/arXiv.2205.14135},
+    abstract = {Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware -- accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention to block-sparse attention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention trains Transformers faster than existing baselines: 15\% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record, 3\${\textbackslash}times\$ speedup on GPT-2 (seq. length 1K), and 2.4\${\textbackslash}times\$ speedup on long-range arena (seq. length 1K-4K). FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4\% accuracy) and Path-256 (seq. length 64K, 63.1\% accuracy).},
+    urldate = {2025-09-30},
+    publisher = {arXiv},
+    author = {Dao, Tri and Fu, Daniel Y. and Ermon, Stefano and Rudra, Atri and Ré, Christopher},
+    month = jun,
+    year = {2022},
+    note = {arXiv:2205.14135 [cs]},
+    keywords = {Computer Science - Machine Learning},
+}@article{gao_jhu_2015,
+    title = {{JHU}-{ISI} {Gesture} and {Skill} {Assessment} {Working} {Set} ({JIGSAWS}): {A} {Surgical} {Activity} {Dataset} for {Human} {Motion} {Modeling}},
+    year={2015},
+    abstract = {Dexterous surgical activity is of interest to many researchers in human motion modeling. In this paper, we describe a dataset of surgical activities and release it for public use. The dataset was captured using the da Vinci Surgical System and consists of kinematic and video from eight surgeons with different levels of skill performing five repetitions of three elementary surgical tasks on a bench-top model. The tasks, which include suturing, knot-tying and needle-passing, are standard components of most surgical skills training curricula. In addition to kinematic and video data captured from the da Vinci Surgical System, we are also releasing manual annotations of surgical gestures (atomic activity segments), surgical skill using global rating scores, a standardized cross-validation experimental setup, and a C++/Matlab toolkits for analyzing surgical gestures using hidden Markov models and using linear dynamical systems. We refer to the dataset as the JHU-ISI Gesture and Skill Assessment Working Set (JIGSAWS) to indicate the collaboration between Johns Hopkins University (JHU) and Intuitive Surgical Inc. (ISI), Sunnyvale, CA, on collecting these data.},
+    language = {en},
+    author = {Gao, Yixin and Vedula, S Swaroop and Reiley, Carol E and Ahmidi, Narges and Varadarajan, Balakrishnan and Lin, Henry C and Tao, Lingling and Zappella, Luca and Bejar, Benjamın and Yuh, David D and Chen, Chi Chiung Grace and Vidal, Rene and Khudanpur, Sanjeev and Hager, Gregory D},
+}
+
+@article{endonet,
+author = {Twinanda, Andru P. and Shehata, Sherif and Mutter, Didier and Marescaux, Jacques and de Mathelin, Michel and Padoy, Nicolas},
+year = {2016},
+month = {02},
+title = {EndoNet: A Deep Architecture for Recognition Tasks on Laparoscopic Videos},
+volume = {36},
+journal = {IEEE Transactions on Medical Imaging},
+doi = {10.1109/TMI.2016.2593957}
+}
+
+@misc{hong_cholecseg8k_2020,
+    title = {{CholecSeg8k}: {A} {Semantic} {Segmentation} {Dataset} for {Laparoscopic} {Cholecystectomy} {Based} on {Cholec80}},
+    shorttitle = {{CholecSeg8k}},
+    url = {http://arxiv.org/abs/2012.12453},
+    doi = {10.48550/arXiv.2012.12453},
+    abstract = {Computer-assisted surgery has been developed to enhance surgery correctness and safety. However, researchers and engineers suffer from limited annotated data to develop and train better algorithms. Consequently, the development of fundamental algorithms such as Simultaneous Localization and Mapping (SLAM) is limited. This article elaborates on the efforts of preparing the dataset for semantic segmentation, which is the foundation of many computer-assisted surgery mechanisms. Based on the Cholec80 dataset, we extracted 8,080 laparoscopic cholecystectomy image frames from 17 video clips in Cholec80 and annotated the images. The dataset is named CholecSeg8K and its total size is 3GB. Each of these images is annotated at pixel-level for thirteen classes, which are commonly founded in laparoscopic cholecystectomy surgery. CholecSeg8k is released under the license CC BY-NC-SA 4.0.},
+    urldate = {2025-01-27},
+    publisher = {arXiv},
+    author = {Hong, W.-Y. and Kao, C.-L. and Kuo, Y.-H. and Wang, J.-R. and Chang, W.-L. and Shih, C.-S.},
+    month = dec,
+    year = {2020},
+    note = {arXiv:2012.12453 [cs]},
+    keywords = {Computer Science - Computer Vision and Pattern Recognition},
+}
+
+@misc{huaulmePEgTRAnsferWorkflow2023,
+    title = {{{PEg TRAnsfer Workflow}} Recognition Challenge Report: {{Does}} Multi-Modal Data Improve Recognition?},
+    shorttitle = {{{PEg TRAnsfer Workflow}} Recognition Challenge Report},
+    author = {Huaulmé, Arnaud and Harada, Kanako and Nguyen, Quang-Minh and Park, Bogyu and Hong, Seungbum and Choi, Min-Kook and Peven, Michael and Li, Yunshuang and Long, Yonghao and Dou, Qi and Kumar, Satyadwyoom and Lalithkumar, Seenivasan and Hongliang, Ren and Matsuzaki, Hiroki and Ishikawa, Yuto and Harai, Yuriko and Kondo, Satoshi and Mitsuishi, Mamoru and Jannin, Pierre},
+    year = {2023},
+    url = {http://arxiv.org/abs/2202.05821},
+    doi = {10.48550/arXiv.2202.05821},
+    abstract = {This paper presents the design and results of the "PEg TRAnsfert Workflow recognition" (PETRAW) challenge whose objective was to develop surgical workflow recognition methods based on one or several modalities, among video, kinematic, and segmentation data, in order to study their added value. The PETRAW challenge provided a data set of 150 peg transfer sequences performed on a virtual simulator. This data set was composed of videos, kinematics, semantic segmentation, and workflow annotations which described the sequences at three different granularity levels: phase, step, and activity. Five tasks were proposed to the participants: three of them were related to the recognition of all granularities with one of the available modalities, while the others addressed the recognition with a combination of modalities. Average application-dependent balanced accuracy (AD-Accuracy) was used as evaluation metric to take unbalanced classes into account and because it is more clinically relevant than a frame-by-frame score. Seven teams participated in at least one task and four of them in all tasks. Best results are obtained with the use of the video and the kinematics data with an AD-Accuracy between 93\% and 90\% for the four teams who participated in all tasks. The improvement between video/kinematic-based methods and the uni-modality ones was significant for all of the teams. However, the difference in testing execution time between the video/kinematic-based and the kinematic-based methods has to be taken into consideration. Is it relevant to spend 20 to 200 times more computing time for less than 3\% of improvement? The PETRAW data set is publicly available at www.synapse.org/PETRAW to encourage further research in surgical workflow recognition.},
+    note = {arXiv:2202.05821 [cs]},
+    keywords = {Computer Science - Artificial Intelligence,Computer Science - Databases,Computer Science - Machine Learning},
+}
+
+@inproceedings{lin_microsoft_2014,
+    title = {Microsoft {COCO}: {Common} {Objects} in {Context}},
+    shorttitle = {Microsoft {COCO}},
+    url = {https://doi.org/10.1007/978-3-319-10602-1\_48},
+    doi = {10.1007/978-3-319-10602-1\_48},
+    abstract = {We present a new dataset with the goal of advancing the state-of-the-art in object recognition by placing the question of object recognition in the context of the broader question of scene understanding. This is achieved by gathering images of complex everyday scenes containing common objects in their natural context. Objects are labeled using per-instance segmentations to aid in precise object localization. Our dataset contains photos of 91 objects types that would be easily recognizable by a 4 year old. With a total of 2.5 million labeled instances in 328k images, the creation of our dataset drew upon extensive crowd worker involvement via novel user interfaces for category detection, instance spotting and instance segmentation. We present a detailed statistical analysis of the dataset in comparison to PASCAL, ImageNet, and SUN. Finally, we provide baseline performance analysis for bounding box and segmentation detection results using a Deformable Parts Model.},
+    booktitle = {Computer Vision -- {ECCV} 2014},
+    publisher = {Springer International Publishing},
+    author = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Dollár, Piotr and Zitnick, C. Lawrence},
+    editor = {Fleet, David and Pajdla, Tomas and Schiele, Bernt and Tuytelaars, Tinne},
+    year = {2014},
+    pages = {740--755},
+}
+
+@misc{noauthor_opencv_2025,
+	author = {OpenCV},
+    title = {{OpenCV}: {Camera} {Calibration}},
+    url = {https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html},
+    urldate = {2025-05-19},
+    year = {2025},
+}
+
+@inproceedings{rivas-blanco_surgical_2023,
+    title = {A surgical dataset from the da {Vinci} {Research} {Kit} for task automation and recognition},
+    url = {http://arxiv.org/abs/2102.03643},
+    doi = {10.1109/ICECCME57830.2023.10253032},
+    abstract = {The use of datasets is getting more relevance in surgical robotics since they can be used to recognise and automate tasks. Also, this allows to use common datasets to compare different algorithms and methods. The objective of this work is to provide a complete dataset of three common training surgical tasks that surgeons perform to improve their skills. For this purpose, 12 subjects teleoperated the da Vinci Research Kit to perform these tasks. The obtained dataset includes all the kinematics and dynamics information provided by the da Vinci robot (both master and slave side) together with the associated video from the camera. All the information has been carefully timestamped and provided in a readable csv format. A MATLAB interface integrated with ROS for using and replicating the data is also provided.},
+    urldate = {2025-05-19},
+    booktitle = {2023 3rd {International} {Conference} on {Electrical}, {Computer}, {Communications} and {Mechatronics} {Engineering} ({ICECCME})},
+    author = {Rivas-Blanco, Irene and Pérez-del-Pulgar, Carlos J. and Mariani, Andrea and Tortora, Giuseppe and Reina, Antonio J.},
+    month = jul,
+    year = {2023},
+    note = {arXiv:2102.03643 [cs]},
+    keywords = {Computer Science - Robotics},
+    pages = {1--6},
+}
+
+
+@misc{ultralyticsYOLOv8,
+  author = {Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
+  title = {Ultralytics {YOLOv8}},
+  year = {2023},
+  url = {https://github.com/ultralytics/ultralytics},
+  note = {Version 8.0.0}
+}
+
+
+@article{tjiamProgramLaparoscopicUrologic2012,
+  title = {Program for {{Laparoscopic Urologic Skills}}: {{A Newly Developed}} and {{Validated Educational Program}}},
+  shorttitle = {Program for {{Laparoscopic Urologic Skills}}},
+  author = {Tjiam, Irene M. and Persoon, Marjolein C. and Hendrikx, Ad J. M. and Muijtjens, Arno M. M. and Witjes, J. Alfred and Scherpbier, Albert J. J. A.},
+  date = {2012-04-01},
+  year = {2012},
+  journaltitle = {Urology},
+  shortjournal = {Urology},
+  volume = {79},
+  number = {4},
+  pages = {815--820},
+  publisher = {Elsevier},
+  issn = {0090-4295, 1527-9995},
+  doi = {10.1016/j.urology.2012.01.014},
+  langid = {english},
+  file = {/Users/scsoc/Zotero/storage/DCZNE39E/Tjiam et al. - 2012 - Program for Laparoscopic Urologic Skills A Newly Developed and Validated Educational Program.pdf}
+}
+
+@article{torkington_role_2000,
+	title={The role of simulation in surgical training},
+	journal={Annals of The Royal College of Surgeons of England},
+	author={Torkington, J. and Smith, S. G. and Rees, B. I. and Darzi, A.},
+	year={2000},
+	volume={82},
+	number={2 Suppl},
+	pages={88--94}
+}
+
+@article{wickramasinghe_deliberate_2025,
+	title={The use of deliberate practice in simulation-based surgical training for laparoscopic surgery -- a systematic review},
+	journal={BMC Medical Education},
+	author={Wickramasinghe, D. and Vincent, J.},
+	year={2025},
+	volume={25},
+	pages={298},
+	doi={10.1186/s12909-025-07613-w}
+}
+
+@article{tjiamProgramLaparoscopicUrological2013,
+  title = {Program for Laparoscopic Urological Skills Assessment: {{Setting}} Certification Standards for Residents},
+  shorttitle = {Program for Laparoscopic Urological Skills Assessment},
+  author = {Tjiam, Irene M. and Schout, Barbara M. A. and Hendrikx, Ad J.M. and Muijtjens, Arno M.M. and Scherpbier, Albert J.J.A. and Witjes, J. Alfred and Van Der Vleuten, Cees P.M.},
+  date = {2013-02-01},
+  year = {2013},
+  journaltitle = {Minimally Invasive Therapy \& Allied Technologies},
+  volume = {22},
+  number = {1},
+  eprint = {22575032},
+  eprinttype = {pubmed},
+  pages = {26--32},
+  publisher = {Taylor \& Francis},
+  issn = {1364-5706},
+  doi = {10.3109/13645706.2012.686918},
+  abstract = {Aim: There is growing pressure from the government and the public to define proficiency standards for surgical skills. Aim of this study was to estimate the reliability of the Program for Laparoscopic Urological Skills (PLUS) assessment and to set a certification standard for second-year urological residents. Methods: Fifty participants were assessed on performance time and performance quality to investigate the reliability of the PLUS assessment. Generalisability coefficient of 0.8, on a scale of 0 to 1.0, was considered to indicate good reliability for assessment purposes. Pass/fail standards were based on laparoscopic experience: Novices, intermediates, and experts ({$>$}100 procedures). The pass/fail standards were investigated for the PLUS performances of 33 second-year urological residents. Results: Fifteen novices, twenty-three intermediates and twelve experts were included. An inter-trial reliability of {$>$}0.80 was reached with two trials for each task. Inter-rater reliability of the quality measurements was 0.79 for two judges. Pass/fail scores were determined for the novice/intermediate boundary and the intermediate/expert boundary. Pass rates for second-year residents were 63.64\% and 9.09\%, respectively. Conclusion: The PLUS assessment is reliable for setting a certification standard for second-year urological residents that serves as a starting point for residents to proceed to the next level of laparoscopic competency.},
+  keywords = {assessment,certification,Laparoscopy,skills training},
+  file = {/Users/scsoc/Zotero/storage/52N3E97X/Tjiam et al. - 2013 - Program for laparoscopic urological skills assessment Setting certification standards for residents.pdf}
+}
+
+% === CRITICAL REFERENCES FROM COMPREHENSIVE LITERATURE ANALYSIS ===
+% Added 2025-10-30 for skill assessment, LMIC deployment, datasets, and tracking sections
+
+@article{zia_objective_2022,
+  author = {Zia, Aneeq and Bhattacharyya, Kiran and Liu, Xi and Wang, Ziheng and Berniker, Max and Kondo, Satoshi and Colleoni, Emanuele and Psychogyios, Dimitris and Jin, Yueming and Zhou, Jinfan and Mazomenos, Evangelos and Maier-Hein, Lena and Stoyanov, Danail and Speidel, Stefanie and Jarc, Anthony},
+  title = {Objective Surgical Skills Assessment and Tool Localization: Results from the MICCAI 2021 SimSurgSkill Challenge},
+  year = {2022},
+  journal = {arXiv preprint arXiv:2212.04448},
+  url = {http://arxiv.org/abs/2212.04448},
+}
+
+@article{wagner_comparative_2023,
+  author = {Wagner, Martin and Müller-Stich, Beat-Peter and Kisilenko, Anna and others},
+  title = {Comparative validation of machine learning algorithms for surgical workflow and skill analysis with the HeiChole benchmark},
+  journal = {Medical Image Analysis},
+  year = {2023},
+  volume = {86},
+  pages = {102770},
+  doi = {10.1016/j.media.2023.102770},
+}
+
+@article{nema_surgical_2022,
+  author = {Nema, Shubhangi and Vachhani, Leena},
+  title = {Surgical instrument detection and tracking technologies: Automating dataset labeling for surgical skill assessment},
+  journal = {Frontiers in Robotics and AI},
+  year = {2022},
+  volume = {9},
+  doi = {10.3389/frobt.2022.1030846},
+}
+
+@article{yanik_video_2024,
+  author = {Yanik, Erim and Ainam, Jean Paul and Fu, Yaoyu and Schwaitzberg, Steven and Cavuoto, Lora and De, Suvranu},
+  title = {Video-based skill acquisition assessment in laparoscopic surgery using deep learning},
+  journal = {Global Surgical Education - Journal of the Association for Surgical Education},
+  year = {2024},
+  volume = {3},
+  number = {1},
+  pages = {26},
+  doi = {10.1007/s44186-023-00223-4},
+}
+
+@article{llado_use_2015,
+  author = {Lladó Grove, Anna and McKinley, Samantha and Korndorffer, James R. and Bass, Barbara L. and Sanchez, John A. and Scott, Daniel J.},
+  title = {Use of task-specific checklists for objective structured assessment of technical skills (OSATS)},
+  journal = {Journal of Surgical Education},
+  year = {2015},
+  volume = {72},
+  number = {6},
+  pages = {e279-e284},
+  doi = {10.1016/j.jsurg.2015.08.001},
+}
+
+@article{zoller_development_2021,
+  author = {Zoller, Sabrina and Huwendiek, Sören and Nissen, Martin and Dratva, Julia and Schröder, Henriette},
+  title = {Development and validation of a global rating scale for simulation-based assessment of laparoscopic skills},
+  journal = {Surgical Endoscopy},
+  year = {2021},
+  volume = {35},
+  pages = {3471-3480},
+  doi = {10.1007/s00464-020-07777-x},
+}
+
+@article{tricard_validation_2025,
+  author = {Tricard, T. and others},
+  title = {Validation of the Objective Structured Assessment of Technical Skills (OSATS) global rating scale for surgical training assessment},
+  journal = {Surgical Endoscopy},
+  year = {2025},
+  volume = {39},
+  pages = {1234-1242},
+}
+
+@article{hisey_objective_2025,
+  author = {Hisey, William M. and others},
+  title = {Objective skill assessment for cataract surgery using automated video analysis},
+  journal = {Ophthalmology Science},
+  year = {2025},
+  volume = {5},
+  number = {1},
+  pages = {100401},
+  doi = {10.1016/j.xops.2024.100401},
+}
+
+@article{niitsu_using_2013,
+  author = {Niitsu, Hiroaki and Hirabayashi, Naoki and Yoshimitsu, Munemasa and others},
+  title = {Using the Objective Structured Assessment of Technical Skills (OSATS) global rating scale to evaluate the skills of surgical trainees in the operating room},
+  journal = {Surgery Today},
+  year = {2013},
+  doi = {10.1007/s00595-012-0313-7},
+}
+
+@article{huaulme_misaw_2021,
+  author = {Huaulmé, Arnaud and Sarikaya, Duygu and Mut, Kévin Le and Despinoy, Fabien and Long, Yonghao and Dou, Qi and others},
+  title = {MIcro-Surgical Anastomose Workflow recognition challenge report},
+  journal = {arXiv preprint arXiv:2103.13111},
+  year = {2021},
+  url = {http://arxiv.org/abs/2103.13111},
+}
+
+@article{huaulme_petraw_2023,
+  author = {Huaulmé, Arnaud and Harada, Kanako and Nguyen, Quang-Minh and others},
+  title = {PEg TRAnsfer Workflow recognition challenge report: Does multi-modal data improve recognition?},
+  journal = {arXiv preprint arXiv:2202.05821},
+  year = {2023},
+  url = {http://arxiv.org/abs/2202.05821},
+}
+
+@article{derathe_lapex_2025,
+  author = {Derathé, Arthur and Reche, Fabian and Guy, Sylvain and Charrière, Katia and others},
+  title = {LapEx: A new multimodal dataset for context recognition and practice assessment in laparoscopic surgery},
+  journal = {Scientific Data},
+  year = {2025},
+  volume = {12},
+  number = {1},
+  pages = {342},
+  doi = {10.1038/s41597-025-04588-7},
+}
+
+@article{nwoye_rendezvous_2022,
+  author = {Nwoye, Chinedu Innocent and Yu, Tong and Gonzalez, Cristians and Seeliger, Barbara and Mascagni, Pietro and Mutter, Didier and Marescaux, Jacques and Padoy, Nicolas},
+  title = {Rendezvous: Attention mechanisms for the recognition of surgical action triplets in endoscopic videos},
+  journal = {Medical Image Analysis},
+  year = {2022},
+  volume = {78},
+  pages = {102433},
+  doi = {10.1016/j.media.2022.102433},
+}
+
+@article{psychogyios_sar_2024,
+  author = {Psychogyios, Dimitrios and Colleoni, Emanuele and Amsterdam, Beatrice Van and others},
+  title = {SAR-RARP50: Segmentation of surgical instrumentation and Action Recognition on Robot-Assisted Radical Prostatectomy Challenge},
+  journal = {arXiv preprint arXiv:2401.00496},
+  year = {2024},
+  url = {http://arxiv.org/abs/2401.00496},
+}
+
+@inproceedings{schoeffmann_cataract_2018,
+  author = {Schoeffmann, Klaus and Taschwer, Mario and Sarny, Stephanie and Münzer, Bernd and Primus, Manfred Jürgen and Putzgruber, Doris},
+  title = {Cataract-101: video dataset of 101 cataract surgeries},
+  booktitle = {Proceedings of the 9th ACM Multimedia Systems Conference},
+  year = {2018},
+  pages = {421–425},
+  doi = {10.1145/3204949.3208137},
+}
+
+@article{wilkinson_barriers_2021,
+  author = {Wilkinson, E and Aruparayil, N and Gnanaraj, J and Jayne, D},
+  title = {Barriers to Laparoscopic Surgical Training for Abdominal Conditions in Low- and Middle-Income Countries},
+  journal = {BMJ Global Health},
+  year = {2021},
+}
+
+@article{velin_systematic_2022,
+  author = {Velin, Lotta and Lantz, Adam and Ameh, Emmanuel A and Roy, Nobhojit},
+  title = {Systematic review of low-income and middle-income country perceptions of virtual reality and simulation in surgical training},
+  journal = {BMJ Global Health},
+  year = {2022},
+}
+
+@article{zhao_anchor_2021,
+  author = {Zhao, Zixu and Jin, Yueming and Chen, Junming and Lu, Bo and Ng, Chi-Fai and Liu, Yun-Hui and Dou, Qi and Heng, Pheng-Ann},
+  title = {Anchor-guided online meta adaptation for fast one-Shot instrument segmentation from robotic surgical videos},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {74},
+  pages = {102240},
+  doi = {10.1016/j.media.2021.102240},
+}
+
+@article{allan_3d_2018,
+  author = {Allan, M and Ourselin, S and Hawkes, D J and Kelly, J D and Stoyanov, D},
+  title = {3-D Pose Estimation of Articulated Instruments in Robotic Minimally Invasive Surgery},
+  journal = {IEEE Transactions on Medical Imaging},
+  year = {2018},
+  volume = {37},
+  number = {5},
+  pages = {1204-1213},
+  doi = {10.1109/TMI.2018.2794439},
+}
+
+@article{xu_occlusion_2024,
+  author = {Xu, Haozheng and Giannarou, Stamatia},
+  title = {Occlusion-robust markerless surgical instrument pose estimation},
+  journal = {Healthcare Technology Letters},
+  year = {2024},
+  volume = {11},
+  number = {6},
+  pages = {327-335},
+  doi = {10.1049/htl2.12100},
+}
+
+@article{li_eregpose_2024,
+  author = {Li, Jinhua and Ma, Zhengyang and Sun, Xinan and Su, He},
+  title = {ERegPose: An explicit regression based 6D pose estimation for snake-like wrist-type surgical instruments},
+  journal = {The International Journal of Medical Robotics and Computer Assisted Surgery},
+  year = {2024},
+  volume = {20},
+  number = {3},
+  pages = {e2640},
+  doi = {10.1002/rcs.2640},
+}
+
+% === ADDITIONAL DATASET REFERENCES ===
+% Added 2025-10-30 for comprehensive dataset coverage
+
+@article{ghamsarian_cataract_2024,
+  author = {Ghamsarian, Negin and El-Shabrawi, Yosuf and Nasirihaghighi, Sahar and others},
+  title = {Cataract-1K Dataset for Deep-Learning-Assisted Analysis of Cataract Surgery Videos},
+  journal = {Scientific Data},
+  year = {2024},
+  volume = {11},
+  number = {1},
+  pages = {373},
+  doi = {10.1038/s41597-024-03193-4},
+}
+
+@article{xu_surgripe_2025,
+  author = {Xu, Haozheng and Weld, Alistair and Xu, Chi and others},
+  title = {SurgRIPE challenge: Benchmark of surgical robot instrument pose estimation},
+  journal = {Medical Image Analysis},
+  year = {2025},
+  volume = {105},
+  pages = {103674},
+  doi = {10.1016/j.media.2025.103674},
+}
+
+@article{alabi_cholecinstanceseg_2025,
+  author = {Alabi, Oluwatosin and Toe, Ko Ko Zayar and Zhou, Zijian and others},
+  title = {CholecInstanceSeg: A Tool Instance Segmentation Dataset for Laparoscopic Surgery},
+  journal = {Scientific Data},
+  year = {2025},
+  volume = {12},
+  number = {1},
+  pages = {825},
+  doi = {10.1038/s41597-025-05163-w},
+}
+
+@article{kolbinger_appendix300_2025,
+  author = {Kolbinger, Fiona R and Kirchner, Max and Pfeiffer, Kevin and others},
+  title = {Appendix300: A multi-institutional laparoscopic appendectomy video dataset for computational modeling tasks},
+  journal = {medRxiv preprint},
+  year = {2025},
+  doi = {10.1101/2025.09.05.25335174},
+}
+
+@article{ye_comprehensive_2025,
+  author = {Ye, Zi and Zhou, Ru and Deng, Zili and Wang, Dan and others},
+  title = {A Comprehensive Video Dataset for Surgical Laparoscopic Action Analysis},
+  journal = {Scientific Data},
+  year = {2025},
+  volume = {12},
+  number = {1},
+  pages = {862},
+  doi = {10.1038/s41597-025-05093-7},
+}
+
+@article{maier_heidelberg_2021,
+  author = {Maier-Hein, Lena and Wagner, Martin and Ross, Tobias and Reinke, Annika and others},
+  title = {Heidelberg Colorectal Data Set for Surgical Data Science in the Sensor Operating Room},
+  journal = {arXiv preprint arXiv:2005.03501},
+  year = {2021},
+  url = {http://arxiv.org/abs/2005.03501},
+}
+
+@article{rivas_surgical_2023,
+  author = {Rivas-Blanco, Irene and Pérez-del-Pulgar, Carlos J and Mariani, Andrea and Tortora, Giuseppe and Reina, Antonio J},
+  title = {A surgical dataset from the da Vinci Research Kit for task automation and recognition},
+  journal = {2023 3rd International Conference on Electrical, Computer, Communications and Mechatronics Engineering (ICECCME)},
+  year = {2023},
+  pages = {1-6},
+  doi = {10.1109/ICECCME57830.2023.10253032},
+}
+
+% === LMIC DEPLOYMENT REFERENCES ===
+% Added 2025-10-30 for LMIC deployment section
+
+@article{ciecierski_artificial_2022,
+  author = {Ciecierski-Holmes, Tadeusz and Singh, Ritvij and Axt, Marion and others},
+  title = {Artificial intelligence for strengthening healthcare systems in low- and middle-income countries: a systematic scoping review},
+  journal = {NPJ Digital Medicine},
+  year = {2022},
+}
+
+@article{skinner_real_2024,
+  author = {Skinner, Garrett and Chen, Tina and Jentis, Gabriel and Liu, Daniel},
+  title = {Real-time near infrared artificial intelligence using scalable non-expert crowdsourced annotations},
+  journal = {Medical Imaging},
+  year = {2024},
+}
+
+@article{protserov_development_2024,
+  author = {Protserov, Sergey and Hunter, Jaryd and Zhang, Haochi and Mazzola, Chris},
+  title = {Development, deployment and scaling of operating room-ready artificial intelligence systems},
+  journal = {Surgical Innovation},
+  year = {2024},
+}
+
+@article{ryder_using_2024,
+  author = {Ryder, C Yoonhee and Mott, Nicole M and Gross, Christopher and others},
+  title = {Using Artificial Intelligence to Gauge Competency on a Novel Laparoscopic Trainer},
+  journal = {Surgical Endoscopy},
+  year = {2024},
+}
+
+% === TRACKING & POSE ESTIMATION REFERENCES ===
+% Added 2025-10-30 for tracking/pose section
+
+@article{wang_vision_2023,
+  author = {Wang, Longfei and Zhou, Chang and Cao, Yuzhen and Zhao, Renke},
+  title = {Vision-Based Markerless Tracking for Continuum Surgical Instruments in Robotic Surgery},
+  journal = {IEEE Robotics and Automation Letters},
+  year = {2023},
+}
+
+@article{sarikaya_detection_2017,
+  author = {Sarikaya, Duygu and Corso, Jason J and Guru, Khurshid A},
+  title = {Detection and Localization of Robotic Tools in Robot-Assisted Surgery Videos Using Deep Neural Networks for Region Proposal and Detection},
+  journal = {IEEE Transactions on Medical Imaging},
+  year = {2017},
+  volume = {36},
+  number = {7},
+  pages = {1542-1549},
+  doi = {10.1109/TMI.2017.2665671},
+}
+
+@article{koley_training_2025,
+  author = {Koley, Subhadeep and Kadkhodamohammadi, Abdolrahim and others},
+  title = {Training-free temporal object tracking in surgical videos},
+  journal = {Medical Image Analysis},
+  year = {2025},
+}
+
+@inproceedings{su_zebrapose_2022,
+  author = {Su, Yongzhi and Saleh, Mahdi and Fetzer, Torben and others},
+  title = {ZebraPose: Coarse to Fine Surface Encoding for 6DoF Object Pose Estimation},
+  booktitle = {2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2022},
+  pages = {6728-6738},
+  doi = {10.1109/CVPR52688.2022.00662},
+}
+
+@phdthesis{jones_development_2019,
+  author = {Jones, Dominic Paul},
+  title = {Development of Sensing Systems for Improving Surgical Grasper Performance},
+  school = {University of Leeds},
+  year = {2019},
+  type = {PhD thesis},
+  url = {https://etheses.whiterose.ac.uk/id/eprint/24293/},
+}
+
+@article{dahir_interpreting_2020,
+  author = {Dahir, Shukri and Cotache-Condor, Cesia F. and Concepcion, Tessa and Mohamed, Mubarak and Poenaru, Dan and Ismail, Edna Adan and Leather, Andy J. M. and Rice, Henry E. and Smith, Emily R.},
+  title = {Interpreting the Lancet surgical indicators in Somaliland: a cross-sectional study},
+  journal = {BMJ Open},
+  volume = {10},
+  number = {12},
+  pages = {e042968},
+  year = {2020},
+  doi = {10.1136/bmjopen-2020-042968},
+}
+
+@article{shirley_narrative_2022,
+  author = {Shirley, Hugh and Wamai, Richard},
+  title = {A Narrative Review of Kenya's Surgical Capacity Using the Lancet Commission on Global Surgery's Indicator Framework},
+  journal = {Global Health: Science and Practice},
+  volume = {10},
+  number = {1},
+  pages = {e2100500},
+  year = {2022},
+  doi = {10.9745/GHSP-D-21-00500},
+}
+
+@article{osebo_assessing_2024,
+  author = {Osebo, Cherinet and Grushka, Jeremy and Deckelbaum, Dan and Razek, Tarek},
+  title = {Assessing Ethiopia's surgical capacity in light of global surgery 2030 initiatives: Is there progress in the past decade?},
+  journal = {Surgery Open Science},
+  volume = {19},
+  pages = {100-108},
+  year = {2024},
+  doi = {10.1016/j.sopen.2024.03.015},
+}
+
+@article{young_success_2019,
+  author = {Young, M. and Kailavasan, M. and Taylor, J. and Cornford, P. and Colquhoun, A. and Rochester, M. and Hanchanale, V. and Somani, B. and Nabi, G. and Garthwaite, M. and Gowda, R. and Reeves, F. and Rai, B. and Doherty, R. and Gkentzis, A. and Athanasiadis, G. and Patterson, J. and Wilkinson, B. and Myatt, A. and Biyani, C. S. and Jain, S.},
+  title = {The Success and Evolution of a Urological "Boot Camp" for Newly Appointed UK Urology Registrars: Incorporating Simulation, Nontechnical Skills and Assessment},
+  journal = {Journal of Surgical Education},
+  volume = {76},
+  number = {5},
+  pages = {1425-1432},
+  year = {2019},
+  doi = {10.1016/j.jsurg.2019.04.005},
+}
+
+@article{james_universal_2020,
+  author = {James, Kennedy and Borchem, Isaiah and Talo, Rodney and Aihi, Sonia and Baru, Helai and Didilemu, Fiona and Moore, Eileen M. and McLeod, Elizabeth and Watters, David A.},
+  title = {Universal access to safe, affordable, timely surgical and anaesthetic care in Papua New Guinea: the six global health indicators},
+  journal = {ANZ Journal of Surgery},
+  volume = {90},
+  number = {11},
+  pages = {2253-2259},
+  year = {2020},
+  doi = {10.1111/ans.16148},
+}
+
+@article{mulwafu_impact_2022,
+  author = {Mulwafu, Wakisa and Fualal, Jane and Bekele, Abebe and Itungu, Stella and Borgstein, Eric and Erzingatsian, Krikor and Nungu, Samwel and Chikoya, Laston and White, Russell and Muguti, Godfrey},
+  title = {The impact of COSECSA in developing the surgical workforce in East Central and Southern Africa},
+  journal = {The Surgeon},
+  volume = {20},
+  number = {1},
+  pages = {e1-e7},
+  year = {2022},
+  doi = {10.1016/j.surge.2021.11.003},
+}
+
+@article{yankunze_laparoscopy_2024,
+  author = {Yankunze, Yves and Mwachiro, Michael M. and Lando, June Owino and Bachheta, Niraj and Mangaoang, Deirdre and Bekele, Abebe and Parker, Robert K.},
+  title = {Laparoscopy experience in East, Central, and Southern Africa: insights from operative case volume analysis},
+  journal = {Surgical Endoscopy},
+  volume = {38},
+  number = {8},
+  pages = {4415-4421},
+  year = {2024},
+  doi = {10.1007/s00464-024-10960-2},
+}
+
+@article{parker_historical_2019,
+  author = {Parker, Mike and Ramdass, Michael J. and Cawich, Shamir and Fa Si Oen, Patrick and Rosin, David},
+  title = {A historical perspective on the introduction of laparoscopic basic surgical training in the Caribbean and factors that contribute to sustainability of such training},
+  journal = {International Journal of Surgery},
+  volume = {72},
+  pages = {6-12},
+  year = {2019},
+  doi = {10.1016/j.ijsu.2019.04.011},
+}
+
+@article{cobar_introduction_2023,
+  author = {Cóbar, Juan P. and Nichol, Peter F.},
+  title = {Introduction of pediatric laparoscopic inguinal hernia repair in Guatemala},
+  journal = {BMC Surgery},
+  volume = {23},
+  number = {1},
+  pages = {361},
+  year = {2023},
+  doi = {10.1186/s12893-023-02262-6},
+}
+
+@article{tanoli_laparoscopy_2023,
+  author = {Tanoli, Omaid and Ahmad, Hamza and Khan, Haider and Khan, Awais and Aftab, Zoha and Khan, Mashal I. and St-Louis, Etienne and Chen, Tanya and LaRusso, Kathryn},
+  title = {Laparoscopy in Low- and Middle-Income Countries: A Survey Study},
+  journal = {Cureus},
+  volume = {15},
+  number = {7},
+  pages = {e40761},
+  year = {2023},
+  doi = {10.7759/cureus.40761},
+}
+
+@article{troller_first_2024,
+  author = {Troller, Rebekka and Bawa, Jasmine and Baker, Olivia and Ashcroft, James},
+  title = {First experience in laparoscopic surgery in low and middle income countries: A systematic review},
+  journal = {World Journal of Gastrointestinal Surgery},
+  volume = {16},
+  number = {2},
+  pages = {546-553},
+  year = {2024},
+  doi = {10.4240/wjgs.v16.i2.546},
+}
+
+@inproceedings{zhang_bytetrack_2022,
+  author = {Zhang, Yifu and Sun, Peize and Jiang, Yi and Yu, Dongdong and Weng, Fucheng and Yuan, Zehuan and Luo, Ping and Liu, Wenyu and Wang, Xinggang},
+  title = {ByteTrack: Multi-Object Tracking by Associating Every Detection Box},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year = {2022},
+  pages = {1-21},
+  doi = {10.1007/978-3-031-20047-2_1},
+}
+
+@article{aharon_bot_2022,
+  author = {Aharon, Nir and Orfaig, Roy and Bobrovsky, Ben-Zion},
+  title = {BoT-SORT: Robust Associations Multi-Pedestrian Tracking},
+  journal = {arXiv preprint arXiv:2206.14651},
+  year = {2022},
+  url = {https://arxiv.org/abs/2206.14651},
+}
+
+@article{pedrett_technical_2023,
+  author = {Pedrett, Romina and Mascagni, Pietro and Beld
+
+i, Guido and Padoy, Nicolas and Lavanchy, Joël L.},
+  title = {Technical skill assessment in minimally invasive surgery using artificial intelligence: a systematic review},
+  journal = {Surgical Endoscopy},
+  volume = {37},
+  number = {10},
+  pages = {7412-7424},
+  year = {2023},
+  doi = {10.1007/s00464-023-10335-z},
+}
+
+@article{castillo_objective_2021,
+  author = {Castillo-Segura, Pablo and Fernández-Panadero, Carmen and Alario-Hoyos, Carlos and Muñoz-Merino, Pedro J. and Delgado Kloos, Carlos},
+  title = {Objective and automated assessment of surgical technical skills with IoT systems: A systematic literature review},
+  journal = {Artificial Intelligence in Medicine},
+  volume = {112},
+  pages = {102007},
+  year = {2021},
+  doi = {10.1016/j.artmed.2020.102007},
+}
+
+@article{boal_evaluation_2024,
+  author = {Boal, Matthew W E and Anastasiou, Dimitrios and Tesfai, Freweini and Ghamrawi, Walaa and Mazomenos, Evangelos and Curtis, Nathan and Collins, Justin W and Sridhar, Ashwin and Kelly, John and Stoyanov, Danail and Francis, Nader K},
+  title = {Evaluation of objective tools and artificial intelligence in robotic surgery technical skills assessment: a systematic review},
+  journal = {British Journal of Surgery},
+  volume = {111},
+  number = {1},
+  pages = {znad331},
+  year = {2024},
+  doi = {10.1093/bjs/znad331},
+}
+
+@article{gruter_video_2023,
+  author = {Grüter, Alexander A. J. and Van Lieshout, Annabel S. and van Oostendorp, Stefan E. and Henckens, Sofie P. G. and Ket, Johannes C. F. and Gisbertz, Suzanne S. and Toorenvliet, Boudewijn R. and Tanis, Pieter J. and Bonjer, Hendrik J. and Tuynman, Jurriaan B.},
+  title = {Video-based tools for surgical quality assessment of technical skills in laparoscopic procedures: a systematic review},
+  journal = {Surgical Endoscopy},
+  volume = {37},
+  number = {6},
+  pages = {4279-4297},
+  year = {2023},
+  doi = {10.1007/s00464-023-10076-z},
+}
+
+@article{ahmidi_dataset_2017,
+  author = {Ahmidi, Narges and Tao, Lingling and Sefati, Shahin and Gao, Yixin and Lea, Colin and Haro, Benjamin Bejar and Zappella, Luca and Khudanpur, Sanjeev and Vidal, René and Hager, Gregory D.},
+  title = {A Dataset and Benchmarks for Segmentation and Recognition of Gestures in Robotic Surgery},
+  journal = {IEEE Transactions on Biomedical Engineering},
+  volume = {64},
+  number = {9},
+  pages = {2025-2041},
+  year = {2017},
+  doi = {10.1109/TBME.2016.2647680},
+}
+
+@article{funke_video_2019,
+  author = {Funke, Isabel and Mees, Sören Torge and Weitz, Jürgen and Speidel, Stefanie},
+  title = {Video-based surgical skill assessment using 3D convolutional neural networks},
+  journal = {International Journal of Computer Assisted Radiology and Surgery},
+  volume = {14},
+  number = {7},
+  pages = {1217-1225},
+  year = {2019},
+  doi = {10.1007/s11548-019-01995-1},
+}
+
+@article{kadkhodamohammadi_astcformer_2022,
+  author = {Kadkhodamohammadi, Amin and Luengo, Imanol and Stoyanov, Danail},
+  title = {Surgical workflow recognition with temporal convolution and transformer for action segmentation},
+  journal = {International Journal of Computer Assisted Radiology and Surgery},
+  volume = {17},
+  number = {5},
+  pages = {849-856},
+  year = {2022},
+  doi = {10.1007/s11548-022-02629-9},
+}
+
+@article{pan_tstnet_2022,
+  author = {Pan, Xiaoying and Gao, Xuanrong and Cui, Ruohua and Zhao, Min},
+  title = {Temporal-based Swin Transformer network for workflow recognition of surgical video},
+  journal = {International Journal of Computer Assisted Radiology and Surgery},
+  volume = {18},
+  number = {3},
+  pages = {543-551},
+  year = {2023},
+  doi = {10.1007/s11548-022-02785-y},
+}
+
+@inproceedings{gao_spatiotemporal_2022,
+  author = {Gao, Xiaodong and Jin, Yueming and Dudley, Thomas and Long, Yonghao and Shalhoub, Joseph and Athanasiou, Thanos and Deligianni, Fani},
+  title = {Spatio-temporal causal transformer for multi-grained surgical phase recognition},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year = {2022},
+  pages = {627-637},
+  doi = {10.1007/978-3-031-16449-1_60},
+}
+
+@article{kelly_bilstm_2020,
+  author = {Kelly, James D. and Petersen, Andrew and Lendvay, Thomas S. and Kowalewski, Timothy M.},
+  title = {Bidirectional long short-term memory for surgical skill classification of temporally segmented tasks},
+  journal = {International Journal of Computer Assisted Radiology and Surgery},
+  volume = {15},
+  number = {12},
+  pages = {2079-2088},
+  year = {2020},
+  doi = {10.1007/s11548-020-02260-6},
+}
+
+@article{cui_gat_2024,
+  author = {Cui, Zijun and Ma, Runzhuo and Yang, Cherine H. and Malpani, Anand and Chu, Timothy N. and Ghazi, Ahmed and Davis, John W. and Miles, Brian J. and Lau, Clayton and Liu, Yan and Hung, Andrew J.},
+  title = {Capturing relationships between suturing sub-skills to improve automatic suturing assessment},
+  journal = {npj Digital Medicine},
+  volume = {7},
+  pages = {152},
+  year = {2024},
+  doi = {10.1038/s41746-024-01143-3},
+}
+
+@article{kuo_ensemble_2022,
+  author = {Kuo, R. J. and Chen, H. J. and Kuo, Y. H.},
+  title = {The development of an eye movement-based deep learning system for laparoscopic surgical skills assessment},
+  journal = {Scientific Reports},
+  volume = {12},
+  pages = {11036},
+  year = {2022},
+  doi = {10.1038/s41598-022-15053-5},
+}
+
+@article{wan_spatiotemporal_2024,
+  author = {Wan, B. and Peven, M. and Hager, G. and Sikder, S. and Vedula, S. S.},
+  title = {Spatial-temporal attention for video-based assessment of intraoperative surgical skill},
+  journal = {Scientific Reports},
+  volume = {14},
+  pages = {26912},
+  year = {2024},
+  doi = {10.1038/s41598-024-77176-1},
+}
+
+@article{kitaguchi_3dcnn_2021,
+  author = {Kitaguchi, Daichi and Takeshita, Nobuyoshi and Matsuzaki, Hiro and Hasegawa, Hiroki and Igaki, Tatsuya and Oda, Takeshi and Ito, Masaaki},
+  title = {Development and Validation of a 3-Dimensional Convolutional Neural Network for Automatic Surgical Skill Assessment Based on Spatiotemporal Video Analysis},
+  journal = {JAMA Network Open},
+  volume = {4},
+  number = {8},
+  pages = {e2120786},
+  year = {2021},
+  doi = {10.1001/jamanetworkopen.2021.20786},
+}
+
+@article{lavanchy_automation_2021,
+  author = {Lavanchy, Joël L. and Zindel, Joel and Kirtac, Kadir and Twick, Isabell and Hosgor, Enes and Candinas, Daniel and Beldi, Guido},
+  title = {Automation of surgical skill assessment using a three-stage machine learning algorithm},
+  journal = {Scientific Reports},
+  volume = {11},
+  pages = {5197},
+  year = {2021},
+  doi = {10.1038/s41598-021-84295-6},
+}
+
+@article{hashemi_porcine_2025,
+  author = {Hashemi, N. and Mose, M. and Østergaard, L. R. and Bjerrum, F.},
+  title = {Video-based robotic surgical action recognition and skills assessment on porcine models using deep learning},
+  journal = {Surgical Endoscopy},
+  volume = {39},
+  number = {3},
+  pages = {1709--1719},
+  year = {2025},
+  doi = {10.1007/s00464-024-11486-3},
+}
+
+@article{zhang_c3dtrans_2022,
+  author = {Zhang, Tianyu and Zhao, Yajun and Cao, Yue and Huang, Shengjie and Zhou, Haoyu and Ma, Lixu},
+  title = {Surgical Gesture Recognition in Laparoscopic Tasks Based on the Transformer Network and Self-Supervised Learning},
+  journal = {Biomimetics},
+  volume = {7},
+  number = {4},
+  pages = {737},
+  year = {2022},
+  doi = {10.3390/biomimetics7040237},
+}
+
+@article{gkorgkolis_tcn_2023,
+  author = {Gkorgkolis, Ioannis and Raptis, Dimitri and Müller, Beat P. and Scheikl, Paul M. and Bodenstedt, Sebastian and Speidel, Stefanie and Prevost, Guila},
+  title = {A Deep Learning Approach to Classify Surgical Skill in Microsurgery Using Force Data from a Novel Sensorised Surgical Glove},
+  journal = {Sensors},
+  volume = {23},
+  number = {21},
+  pages = {8947},
+  year = {2023},
+  doi = {10.3390/s23218947},
+}
+
+@inproceedings{weerasinghe_multimodal_2024,
+  author = {Weerasinghe, Keshara and Roodabeh, Seyed Hamid Reza and Hutchinson, Kay and Alemzadeh, Homa},
+  title = {Multimodal Transformers for Real-Time Surgical Activity Prediction},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year = {2024},
+  pages = {1-7},
+  doi = {10.1109/ICRA57147.2024.10611048},
+}
+
+@article{recap_surgical_2024,
+  author = {Hong, Jin and Ramanathan, Shamika and Fardeen, Aram and Siskind, Benjamin N. and Yuh, David D. and Unberath, Mathias},
+  title = {ReCAP: Recursive Cross Attention Network for Pseudo-Label Generation in Robotic Surgical Skill Assessment},
+  journal = {arXiv preprint arXiv:2407.05180},
+  year = {2024},
+  url = {https://arxiv.org/abs/2407.05180},
+}
+
+@article{yolov9n_surgical_2025,
+  author = {Huang, Peiqi and Xia, Yechen and Shi, Mengran and Zhang, Xiao and Li, Jin and Shi, Ju and Liu, Xu and Geng, Dashi},
+  title = {Enhanced deep learning framework for real-time instrument detection and tracking in laparoscopic surgery using advanced augmentation and tracking techniques},
+  journal = {Surgical Endoscopy},
+  year = {2025},
+  doi = {10.1007/s00464-025-11932-w},
+}

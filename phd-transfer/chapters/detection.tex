@@ -1,0 +1,396 @@
+% ------------------------------------------------------------------------------
+% Chapter: Real-Time Laparoscopic Tool Detection for Surgical Training in Low-Resource Settings
+% ------------------------------------------------------------------------------
+
+% TODO: Address following point from MSc feedback
+% It would be good to see failure cases to help understand the limitations of the models.
+
+\chapter[Laparoscopic Tool Detection]{Real-Time Laparoscopic Tool Detection for Surgical Training in Low-Resource Settings}
+\label{ch:detection}
+
+% ------------------------------------------------------------------------------
+% Chapter Contents
+% ------------------------------------------------------------------------------
+\minitocheader
+\minitocsection{ch:detection:introduction}{Chapter Introduction}
+\minitocsubsection{ch:detection:introduction:objectives}{Chapter Objectives}
+\minitocsection{ch:detection:relatedwork}{Related Work}
+\minitocsection{ch:detection:datasets}{Datasets}
+\minitocsubsection{ch:detection:datasets:overview}{Overview of Surgical Instrument Datasets}
+\minitocsubsection{ch:detection:datasets:inhouse}{In-house Dataset}
+\minitocsubsection{ch:detection:datasets:wmu}{WMU Box Trainer Dataset (Laparoscopic Training Videos)}
+\minitocsubsection{ch:detection:datasets:artnet}{ART-Net Dataset (Laparoscopic Hysterectomy)}
+\minitocsubsection{ch:detection:datasets:endovis}{EndoVis 2015 Dataset (Laparoscopic Colorectal)}
+\minitocsection{ch:detection:methodology}{Methodology}
+\minitocsubsection{ch:detection:methodology:experiments}{Experiment Details}
+\minitocsubsection{ch:detection:methodology:models}{Choice of Models}
+\minitocsubsection{ch:detection:methodology:training}{Model Training}
+\minitocsubsection{ch:detection:methodology:compilation}{Model Compilation}
+\minitocsubsection{ch:detection:methodology:metrics}{Evaluation Metrics}
+% \minitocsubsection{ch:detection:methodology:loss}{Loss Functions}
+\minitocsection{ch:detection:results}{Results and Discussion}
+\minitocsubsection{ch:detection:results:quantitative}{Quantitative Analysis of Model Performance}
+\minitocsubsection{ch:detection:results:generalisation}{Intra- and Cross-Domain Generalisation Results}
+\minitocsubsection{ch:detection:results:compilation}{Simulated Resource-Constrained Results}
+\minitocsubsection{ch:detection:results:qualitative}{Qualitative Results}
+\minitocsubsection{ch:detection:results:limitations}{Limitations}
+\minitocsection{ch:detection:conclusion}{Chapter Summary}
+\minitocsubsection{ch:detection:summary:contributions}{Main Contributions}
+\minitocsubsection{ch:detection:summary:conclusions}{Conclusions}
+\minitocunnumberedsection{ch:detection:publications}{List of Publication}
+\minitocunnumberedsection{ch:detection:bibliography}{Bibliography}
+\minitocfooter
+
+\section{Chapter Introduction}
+\label{ch:detection:introduction}
+
+Real-time surgical tool detection is essential for downstream tasks such as automated surgical skill assessment. Naturally, we cannot assess surgical skill without being able to track the surgical tools, since the foundation of effective tracking comes from being able to reliably detect the tools. Thus, this chapter specifically focuses on the application of object detection models, state-of-the-art (SOTA) in computer vision, in a new domain, namely, surgical tool detection on a subset of the LASK dataset\footnote{We refer to this throughout the rest of the chapter as the in-house dataset since we only take the peg transfer task} introduced in Chapter~\ref{ch:datasets}. This includes an investigation into generalisability and inference speed in the context of low-resource settings with the aim of providing insights into surgical tool detection methods for automated surgical training skill assessment techniques in low-resource settings. This chapter is based on the following publication:
+
+\begin{itemize}
+    \item Choudhry, OS; Ali, SS; Biyani, CS; and Jones, DP., 2025. \textbf{Real-Time Tool Detection in Laparoscopic Datasets for Surgical Training in Low-Resource Settings.} In Joint 17\textsuperscript{th} AE-CAI Workshop\footnote{AE-CAI (Augmented Environments for Computer Assisted Interventions), CARE (Computer Assisted and Robotic Endoscopy) and OR 2.0 (Context-Aware Operating Theaters).} at 28\textsuperscript{th} International Conference on Medical Image Computing and Computer Assisted Intervention. Accepted for Special Issue Proceedings in IET Healthcare Technology Letters. Wiley.
+\end{itemize}
+
+\subsection{Chapter Objectives}
+\label{ch:detection:introduction:objectives}
+
+The primary objectives of this chapter are as follows:
+
+\begin{enumerate}
+    \item To evaluate and benchmark various SOTA object detection models (both convolution-based and transformer-based architectures) on the in-house laparoscopic peg transfer dataset for real-time surgical tool detection.
+    \item To assess the intra- and cross-domain generalisability of these models by testing them on additional laparoscopic instrument datasets, including both in-vitro training tasks and in-vivo clinical procedures.
+    \item To investigate model optimisation techniques (such as quantisation and pruning) to enable real-time inference on resource-constrained hardware typical of low-resource settings.
+    \item To provide insights into the trade-offs between detection accuracy, inference speed, and resource requirements for deploying surgical tool detection models in low-resource environments.
+\end{enumerate}
+
+\section{Related Work}
+\label{ch:detection:relatedwork}
+
+The landscape of object detection models has evolved significantly, with two dominant architectural families emerging: convolutional neural networks (CNNs) and transformer-based models. As detailed in Chapter~\ref{ch:literature-review}, CNNs leverage local feature extraction through hierarchical convolutions, offering efficient inference and strong inductive biases for grid-structured data. Convolutional detectors such as the YOLO series \citep{jocherYOLOv5Ultralytics2020,wangYOLOv7TrainableBagofFreebies2023,yaseenWhatYOLOv8InDepth2024,wang2024yolov10,jocher2024yolov11}, Faster R-CNN \citep{ren2016fasterrcnnrealtimeobject}, RetinaNet \citep{lin_focal_2017}, and EfficientDet \citep{tan2020efficientdet} have demonstrated strong performance across diverse computer vision benchmarks. In contrast, transformer-based approaches such as DETR \citep{carion2020detr}, RT-DETR \citep{wang_rt-detrv3_2024}, RF-DETR \citep{sapkota_rf-detr_2025}, and YOLOv12 \citep{tian_yolov12_2025} employ global self-attention to model long-range dependencies, achieving superior context modelling at the cost of significantly higher computational requirements (including memory, FLOPs, training data) and longer convergence times.
+
+For laparoscopic instrument detection specifically, recent work has favoured one-stage convolutional architectures due to their real-time inference capabilities \citep{loza_realtime_2024}. Traditional two-stage detectors (Faster R-CNN) fail to achieve real-time performance due to complex region proposal networks, while newer transformer-based surgical detectors (DTX) \citep{loza_realtime_2024} require substantial computational resources. YOLO-based backbones have emerged as the dominant choice for surgical tool detection and tracking tasks \citep{nyimyoTwoPointAssociationTracking2025,nwoyeSurgiTrackFinegrainedMulticlass2025,fathollahiVideoBasedSurgicalSkills2022}, combining sufficient accuracy with real-time speed, whereas DETR-style architectures have yet to demonstrate comparable efficiency for continuous laparoscopic video streams under reduced computational power. This trend extends to skill assessment applications.
+
+Deployment in resource-constrained environments introduces critical constraints \citep{kongComprehensiveSurveyModern2015,ciecierski-holmesArtificialIntelligenceStrengthening2022}: affordable edge devices cost less than \$300 (versus more than \$5,000 for high-end GPUs), operate at 10--25W (versus 200--350W for desktop GPUs), and often lack reliable internet connectivity for cloud-based inference. Transformer-based models typically require more than 12GB VRAM and high memory bandwidth for attention operations, making them infeasible for embedded deployment. Architectural modifications such as YOLOv7-RepFPN \citep{liuYOLOv7RepFPNImprovingRealtime2024a} (efficient re-parameterisation, reduced feature channels) and model variant selection (e.g. YOLOv8-Medium) \citep{myoRealTimeSurgicalInstrument2024} have demonstrated that CNN-based YOLO variants can achieve real-time performance (45--63FPS) on embedded devices (NVIDIA Jetson Orin Nano) with minimal accuracy degradation ($\sim$1\% mAP$_{50}$ drop). Thus, while transformer methods show promise in high-resource settings, CNN-based detectors remain the viable option for RCEs where energy efficiency and embedded deployment are prioritised.
+
+This chapter builds on the literature reviewed in Chapter~\ref{ch:literature-review} by systematically benchmarking representative models from both convolutional and transformer families across multiple surgical datasets, evaluating cross-domain generalisation, and quantifying real-time feasibility on low-cost edge devices suitable for LMIC deployment.
+
+\section{Datasets}
+\label{ch:detection:datasets}
+
+In this section, we describe the four datasets used for training and evaluating laparoscopic tool detection models. These datasets encompass both in-vitro surgical training tasks and in-vivo clinical procedures, providing a comprehensive basis for assessing model performance and generalisability across different contexts.
+
+\subsection{Overview of Surgical Instrument Datasets}
+\label{ch:detection:datasets:overview}
+
+High-quality datasets are essential for developing and evaluating accurate and generalisable tool detection methods to be used in laparoscopic videos from low-resource settings. In MIS, various public datasets have been released to facilitate computer vision research on instrument detection, tracking, segmentation, phase recognition, and tool pose estimation \citep{rodrigues_surgical_2022}. These datasets typically consist of endoscopic video frames annotated with instrument locations (e.g. bounding boxes or pixel masks) and occasionally other information such as tool type or surgical phase. They have enabled significant advances in surgical data science, including improved instrument detection accuracy with deep learning models. However, most existing datasets focus on data from high-resource settings (e.g. well-equipped surgical centres) and often involve robotic surgical systems or high-resolution laparoscopic imaging.
+
+Collecting similar datasets in low-resource settings presents additional challenges. RCEs may lack expensive laparoscopic trainers or recording infrastructure, making data acquisition difficult. Furthermore, manual annotation of videos requires expert time, which may be scarce in low-resource hospitals. As a result, there is a paucity of surgical tool datasets reflecting the conditions and constraints of low-resource settings. Moreover, most datasets focus on in-vivo procedures (within the human body) or cadavers and not in-vitro surgical training tasks. However, curating such datasets is crucial for creating robust tool detection models that can be generalised to diverse training environments. This work considers four different datasets (including the in-house dataset from Chapter~\ref{ch:datasets}) that span both in-vivo and surgical training tasks.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{detection/updated_samples.png}
+    \caption{\textbf{Sample dataset images.} For the in-vitro training context we use the in-house and WMU Box-Trainer datasets (both using the laparoscopic peg transfer task). For the in-vivo surgical context we use the ART-Net dataset for laparoscopic hysterectomy and the EndoVis 2015 dataset for laparoscopic colorectal. Images are cropped to fit and not to scale.}
+    \label{fig:detection:dataset_samples}
+\end{figure}
+
+\subsection{In-house Dataset}
+\label{ch:detection:datasets:inhouse}
+
+The in-house dataset (described in detail in Chapter~\ref{ch:datasets}) was collected at the 8\textsuperscript{th} Urology Simulation Boot Camp in Leeds, UK\footnote{Subset of the LASK dataset from the first of our dataset collection event, which only contained the peg transfer task.}. Recorded using a laparoscopic box trainer, it comprises 24 video trials each from a distinct urologist (14 novices/trainees and 10 experts/specialist clinicians), totalling 103,629 frames across $\sim$ 2 hours of footage. Roughly 3,700 frames were manually annotated with bounding boxes (though the full dataset included ground truth seven degrees-of-freedom motion data for location in 3D space and tool tip orientation, using a kinematic data collection setup). The dataset captures a peg transfer task using two laparoscopic tools (Short Fenestrated Grasper, Curved; Surgical Innovations, UK), under varied lighting conditions, in slightly lower quality (1280$\times$720 pixels), reflecting the challenges typical in low-resource settings. Out of the labelled frames, one video was entirely annotated (2,680 frames) and used for validation (to ensure no leakage between the training and test sets). The test frames originate from a single continuous video with larger variability, incorporating camera position and focus changes, occlusion, and luminance variability, with 2,680 frames compared to the $\sim$ 1,000 frames in the training set. There is more heterogeneity in the set this way, which is missable due to frame selection bias during annotation. Other training frames were selected by taking every 100\textsuperscript{th} frame from all other videos. There is no class imbalance since almost all frames contain both tools and tool tips -- or none at all.
+
+\subsection{WMU Box Trainer Dataset (Laparoscopic Training Videos)}
+\label{ch:detection:datasets:wmu}
+
+\citet{fathabadi_box-trainer_2022} presented the WMU Box Trainer dataset, a collection of videos captured during laparoscopic training exercises on a Fundamentals of Laparoscopic Surgery (FLS)-style box trainer. The dataset consists of circle-cutting, tool tip tracking and peg transfer videos. Images from the peg transfer videos were selected based on their context relevance. In total, there are 2,842 training and 219 test labelled images, with various annotations including bounding boxes, tool classification, truncation, difficulty, in/out-of-field and position (on/off peg). Recorded from multiple camera perspectives (top, side, and front), the images have resolutions of both 1,600$\times$1,216 and 1,024$\times$768 pixels. All images were used for generalisability validation using models trained on the in-house dataset.
+
+\subsection{ART-Net Dataset (Laparoscopic Hysterectomy)}
+\label{ch:detection:datasets:artnet}
+
+The ART-Net dataset was proposed by \citet{hasan_detection_2021}, originating from 29 clinical hysterectomy videos. Whilst 3,000 images were annotated solely with tool presence and absence, it contains 508 and 127 annotated images for training and testing, respectively. These annotations include segmentation masks and geometric primitives (keypoints for the tool's tip, mid-line and edges). Recorded in high definition (1,920$\times$1,080 pixels) in an in-vivo clinical setting, the dataset focuses on generic tool detection rather than fine-grained classification. Its rich annotations have enabled multi-task learning for segmentation and keypoint detection, though in this study, the segmentation masks are converted to bounding boxes for consistent evaluation across datasets.
+
+\subsection{EndoVis 2015 Dataset (Laparoscopic Colorectal)}
+\label{ch:detection:datasets:endovis}
+
+The \citet{EndoVisSubInstrumentGrandChallenge} dataset was part of the MICCAI 2015 Endoscopic Vision Instrument Segmentation and Tracking Sub-Challenge. Though over a decade old, it has been a standard dataset for benchmarking in the surgical data science community. It consists of images and videos for segmentation and tracking, with both rigid (in-vivo laparoscopic colorectal surgeries) and robotic instruments (ex-vivo sequences using a da Vinci instrument). However, the robotic data was not used due to this study's laparoscopic focus. Instead, both the segmentation ($\sim$ 160) and tracking ($\sim$ 180) images with available annotations were used. Originally, each frame was annotated with pixel-level segmentation masks for surgical instruments, which distinguishes parts such as the shaft and tip, which were converted to bounding boxes. All $\sim$ 340 images were used for validation.
+
+\input{tables/detection/detection-dataset-summary}
+
+\section{Methodology}
+\label{ch:detection:methodology}
+
+In this section, we outline our experimental setup, including details on the model architectures, training procedures, and evaluation metrics.
+
+\subsection{Experiment Details}
+\label{ch:detection:methodology:experiments}
+
+Multiple SOTA models were implemented and evaluated to address the resource constraints typical of low-resource settings, followed by generalisability and model optimisation experiments (Figure~\ref{fig:detection:experiments}). Initial model training and validation were conducted on a system configured with an AMD Ryzen 3900X CPU, 32GB RAM, and an NVIDIA GeForce RTX 3060 GPU (12GB VRAM), with Python 3.9.5 and PyTorch 2.2.1$+$cu121. The aim was to demonstrate that these models can be successfully deployed on less powerful, cost-effective hardware. Transfer learning was employed by fine-tuning models from existing SOTA checkpoints to reduce training times and leverage multiclass, multi-task learning. Models were fine-tuned on the in-house and ART-Net datasets (for an in-vitro and in-vivo context) and further validated on the WMU and EndoVis 2015 datasets, respectively. Whilst the tools in the WMU dataset have distinct coloured tips, task and background (Figure~\ref{fig:detection:dataset_samples}), which could hinder detection performance without additional fine-tuning, we recognise that variation in the data is a typical real-world problem. Thus, we treated the WMU and the EndoVis 2015 datasets as out-of-domain distribution external validation sets for generalisability. In practice, the goal is to ensure these models can eventually be deployed on even less powerful and more affordable hardware. An NVIDIA Jetson Orin Nano Super Developer Kit 8GB (comparative hardware $\sim$ \$249, which would be representative at a surgical training boot camp in a low-resource setting) was used to test the inference speed of these trained models.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=\linewidth]{detection/experiments-vertical.png}
+    \caption{\textbf{Pipeline for running experiments.} We train all SOTA detectors on the in-house and ART-Net datasets for in-vitro and in-vivo contexts. We then perform a generalisability test on the hold-out sets without additional training on the WMU Box-Trainer and EndoVis 2015 datasets. We then perform model optimisation using TensorRT, including model compilation, weight pruning and floating-point quantisation. This is compiled on the NVIDIA Jetson Orin Nano Super Developer Kit 8GB (edge-computing device) for inference and accuracy testing as validation for real-world deployment.}
+    \label{fig:detection:experiments}
+\end{figure}
+
+\subsection{Choice of Models}
+\label{ch:detection:methodology:models}
+
+Modern object detection methods can be categorised into anchor-based and anchor-free approaches. Anchor-based methods rely on predefined anchor boxes (also called priors or default boxes). These are a set of bounding boxes with predetermined shapes (aspect ratios) and scales positioned at regular grid locations across the feature map. During training, these anchor boxes are matched to ground truth objects based on Intersection over Union (IoU) overlap (see Equation \ref{eq:iou}), and the network learns to predict offsets (adjustments to position and size) relative to these anchors. For example, Faster R-CNN uses 9 anchors per grid cell (3 scales $\times$ 3 aspect ratios), while early YOLO versions used $k$-means clustering on training data to determine optimal anchor shapes. This design simplifies the detection task by providing the model with reasonable initial guesses, but introduces hyperparameters (number of anchors, aspect ratios, scales) that require dataset-specific tuning and may not generalize well to objects with aspect ratios not covered by the predefined set.
+
+In contrast, anchor-free methods eliminate predefined anchor boxes entirely and directly predict object properties from each spatial location in the feature map. These methods can be further divided into keypoint-based approaches (detecting object centers and sizes) and center-based approaches (predicting bounding box coordinates directly from the object center). Anchor-free methods reduce hyperparameter tuning, improve generalisation to objects of arbitrary shapes, and simplify the detection pipeline by removing anchor generation and matching steps. However, they may require more complex regression heads and can be more sensitive to localisation errors since there are no anchor priors to guide predictions.
+
+We hypothesize that anchor-free methods will perform better for laparoscopic instrument detection due to the high variability in tool aspect ratios during surgery. Surgical instruments exhibit extreme pose variations -- tools can appear nearly horizontal, vertical, or at arbitrary angles depending on the surgeon's manipulation, camera viewpoint, and tool insertion depth. Fixed anchor boxes optimised for natural images may not adequately cover this range, leading to poor anchor-to-object matching and degraded detection performance. Anchor-free methods, which directly regress bounding boxes without shape constraints, should better adapt to this variability. Furthermore, the variability of tool presentations in the training data may be enough for anchor-based methods to not provide any additional benefit over anchor-free ones. Additionally, we test both approaches across multiple model architectures and scales to systematically evaluate this hypothesis under controlled experimental conditions.
+
+\subsubsection{(a) Anchor-free Methods}
+\label{ch:detection:methodology:models:anchor-free}
+
+Anchor-free detection was evaluated using five different architectures from YOLOv8 and YOLOv12 -- Nano (N), Small (S), Medium (M), Large (L), and Extra Large (X) (see Table~\ref{tab:detection:yolo_params}). This allows investigation into the trade-offs between model size, inference speed, and detection accuracy. One of the main architectural shifts in YOLOv8 (relative to its YOLOv5 predecessor) is that it removes the pre-defined anchor boxes altogether, designed to be anchor-free by default \citep{yaseenWhatYOLOv8InDepth2024}. Instead, it relies on direct $x, y, w, h$ (horizontal bounding box centre in $x$-axis, vertical bounding box centre in $y$-axis, bounding box width, and bounding box height) regression from each point on the feature map using a center-based paradigm: each feature map location is treated as a potential object center, and the network predicts the distance from that center to the four bounding box edges (left, top, right, bottom distances). This anchor-free approach increases model complexity by using more parameters (decoupled heads with separate classification and regression branches) but often improves generalisation, especially for objects of varying aspect ratios, by learning data-driven bounding box distributions rather than relying on fixed priors.
+
+In addition, we implemented the ART-Net model (renamed SIMO for Single-Input-Multiple-Output to avoid confusion with the dataset of the same name), using both a ResNet50 and the original VGG16 backbone. SIMO was reimplemented from the author's original repository from TensorFlow into PyTorch, with modifications to the final layer to output bounding box annotations for left and right tools. We further trained the following transformer-based anchor-free models: the original DETR; RF-DETR across the smallest three architectures (N, S and M); RT-DETRv3 with various backbones including ResNet-18 (20M parameters), ResNet-34 (31M), and ResNet-50 (42M); DTX (utilising a ResNet-50 backbone with 6 encoder/decoder layers, 256 hidden dimensions, 100 queries); and DINOv3, where we freeze the smallest provided self-supervised backbone (21M for ViT-S/16) and fine-tune the detection adaptor (100M). Whilst we include these models for comparison as more relevant SOTA models, they are expected to be slower than convolutional architectures.
+
+\subsubsection{(b) Anchor-based Methods}
+\label{ch:detection:methodology:models:anchor-based}
+
+For anchor-based detection, we again examined different architectures of YOLOv10 and YOLOv11 (Table~\ref{tab:detection:yolo_params} illustrates the increasing YOLO model complexity from N to X variants). While YOLOv8 and YOLOv12 are anchor-free methods, YOLOv10 and YOLOv11 still follow an anchor-based paradigm. YOLOv10 introduces an NMS-free head through a dual label assignment strategy: during training, it uses both one-to-many assignment (multiple predictions per ground truth, like traditional YOLO) to provide rich supervisory signals for improved convergence, and one-to-one assignment (single best prediction per ground truth) to enable NMS-free inference at test time. The architecture continues using grid ``anchor points'' (fixed spatial locations on the feature map, typically at the center of each grid cell, serving as reference positions from which bounding box predictions are made) and anchor-style assignment in its training objectives. Each location (anchor point) on the feature map corresponds to a bounding-box prediction with learned offsets and scale factors relative to that anchor position, preserving the anchor-based design from earlier YOLO variants but eliminating the post-processing NMS step through the consistent one-to-one matching head \citep{wang2024yolov10}.
+
+YOLOv11 introduces new architectural components for improved efficiency and accuracy. The C3k2 module is an efficient bottleneck block with a variable depth parameter $k$ (typically $k=2$ in smaller models, increasing in larger variants), allowing the architecture to switch between shallower processing (fewer repeated bottleneck layers, reducing parameters and computation) for lightweight deployment and deeper feature extraction (more layers with residual connections) for accuracy-critical scenarios. The C2PSA (Convolutional block with Parallel Spatial Attention) module enhances feature representation by applying spatial attention mechanisms in parallel branches: it splits the input feature map into multiple paths, each applying different receptive fields through varying convolution kernel sizes, then combines these multi-scale spatial attention weights to emphasise informative regions while suppressing background noise. YOLOv11's outputs are expanded beyond object detection to cover instance segmentation (pixel-level masks), oriented bounding boxes (arbitrary angle predictions for rotated objects), pose estimation (keypoint localisation), object tracking (temporal identity association), and image classification, whilst retaining the multi-anchor layout in the detection head (multiple anchor boxes per grid location, each with different aspect ratios such as 1:1, 1:2, 2:1 to cover diverse object shapes). Consequently, the final detection head uses these pre-defined anchor points and their associated aspect ratios during both training and inference \citep{jocher2024yolov11}.
+
+We prioritised testing YOLO models due to their lightweight Nano and Small variants suited for embedded deployment. PP-YOLOE-S (late 2022) was excluded as YOLOv8 Small surpasses it in both accuracy (+1.8 AP) and latency (1.2ms vs $\sim$ 3ms), while YOLOv10/11 inherit PP-YOLOE's optimisations \citep{ppyolo}. For other anchor-based method comparisons, we trained RetinaNet with its Feature Pyramid Network (FPN) backbone (ResNet-50 by default) and focal loss objective for handling class imbalance, using 9 anchor boxes per spatial location (3 scales $\times$ 3 aspect ratios: 1:2, 1:1, 2:1) across five pyramid levels (P3--P7, covering small to large objects) \citep{lin_focal_2017}. Similarly, EfficientDet was trained with its compound-scaled BiFPN (Bi-directional Feature Pyramid Network, which adds learnable weights to multi-scale feature fusion and includes both top-down and bottom-up pathways for richer feature aggregation) using the default EfficientNet-B0 backbone (5.3M parameters), applying the same 9-anchor configuration per location but with fewer pyramid levels (P3--P7) and shared class/box prediction heads across scales to reduce parameter count \citep{tan2020efficientdet}.
+
+\input{tables/detection/detection-models}
+
+\subsection{Model Training}
+\label{ch:detection:methodology:training}
+
+All models were trained for a maximum of 300 epochs using a standardised protocol designed to maximise robustness and generalisability. Training employed transfer learning from pretrained weights: YOLO models were initialised from COCO-pretrained checkpoints (80 object classes including everyday objects, providing strong low-level feature extractors for edge detection, texture recognition, and spatial reasoning), transformer models (DETR, RT-DETR, RF-DETR) used ImageNet-pretrained backbones (1000 classes, covering general visual representations), and DINOv3 leveraged self-supervised pretraining on unlabelled web-scale image data (providing robust semantic embeddings without human annotations). This transfer learning approach significantly accelerates convergence, as the pretrained features capture transferrable universal visual patterns.
+
+The optimiser choice was architecture-dependent: AdamW with weight decay $1\times10^{-4}$ for transformer-based models (RT-DETR, RF-DETR, DINOv3), with separate learning rates for encoder ($1\times10^{-5}$) and decoder ($1\times10^{-4}$) components in RF-DETR. YOLOv12 models utilised AdamW with momentum 0.937, weight decay $1\times10^{-3}$, and warmup momentum 0.8 over 2 epochs. Input images were uniformly scaled to a resolution of $640\times640$ pixels, except for DINOv3 which required $224\times224$ due to ViT backbone constraints. Early stopping was enforced with a patience of 10 epochs, monitoring validation loss (threshold at $1\times10^{-4}$), to prevent over-fitting. During training, an Intersection over Union (IoU) threshold of 0.7 was used, and a dropout rate of 0.2 was applied as a regularisation measure.
+
+
+In addition, data augmentation techniques -- including multi-scale training (480-800 pixel range with 32-pixel steps), rotations ($\pm 10$\textdegree), shears ($\pm 0.2$), perspective transforms ($\pm 0.0005$), mixup ($\alpha=0.2$ weighted combination of random image pairs), mosaics (4-image composition with 1.0 probability), copy-paste (10\% probability for synthetic instance augmentation) and flips (10\% for vertical and 50\% for horizontal) -- were incorporated to enhance the models' generalisability. Hardware-specific optimisations included mixed-precision training (AMP) for transformer models, gradient clipping (max\_norm=0.1) for training stability, and exponential moving average (EMA) with decay 0.9997 for RF-DETR models, especially important given the similar characteristics of the training images. Training infrastructure utilised CUDA-optimised implementations, disk caching for dataset management, and 4 parallel workers for data loading. Model checkpoints were saved every epoch with best model selection based on validation mAP$_{50}$, enabling robust model selection and preventing catastrophic forgetting during extended training periods. Inference speed initially obtained on the YOLO models also incorporated the built-in Ultralytics fusion option, enabled, which preserves the same number of parameters but combines layers to improve inference speed.
+
+\subsection{Model Compilation}
+\label{ch:detection:methodology:compilation}
+
+After initial training and validation, YOLO models were deployed on the Jetson to assess inference performance under edge computing conditions. We compiled the trained models using TensorRT to optimise the models for real-time inference on this embedded platform. TensorRT, an SDK by NVIDIA, allows for model optimisation, achieving high-performance deep learning inference on NVIDIA GPUs, including those found in edge computing devices like the Jetson. It optimises trained neural networks for deployment, yielding significantly higher throughput and lower latency, essential for real-time applications. TensorRT achieves this through various techniques, including graph optimisations like layer fusion (combining multiple operations into a single GPU kernel, choosing the most efficient implementations for the target hardware, reducing the overhead of launching individual operations, e.g. a convolution layer followed by a bias addition and a ReLU activation can often be fused into a single operation), pruning weights whose magnitude are close to zero, and kernel selection (choosing the most efficient kernel for each layer based on the target GPU architecture and input data types).
+
+Furthermore, TensorRT supports floating-point quantisation, allowing the reduction of precision in the network's weights and activations. The significance of FP32 (32-bit floating point precision) and FP16 (16-bit floating point precision) is that FP32 offers high precision and is typically used during model training, but demands more memory and computational resources. In contrast, FP16 provides lower precision, reducing memory footprint and faster computation on compatible NVIDIA GPUs, often resulting in increased inference speed and throughput. While FP16 offers efficiency benefits over FP32, there's a potential trade-off with accuracy. Thus, we experiment with both modes of quantisation.
+
+However, a limitation here is that due to the architectures of some of the models, we could not appropriately compile them using the TensorRT SDK, especially due to memory constraints on the NVIDIA Jetson, resulting in compiling some of the models being impossible. Due to the calibration performed during compilation, it was not possible to compile on another device and then evaluate on the Jetson itself. Thus, we only focused on the YOLO models, where there is adequate support for compilation through the Ultralytics Python library.
+
+\subsection{Evaluation Metrics}
+\label{ch:detection:methodology:metrics}
+
+\subsubsection{(a) Accuracy}
+\label{ch:detection:methodology:metrics:accuracy}
+
+Models must be quantitatively evaluated for performance comparison and to validate the generalisability of the methods. The standard COCO metric yields mean Average Precision (mAP) scores for detected tool bounding boxes. For more detail, intersection over Union (IoU) is a metric used across various loss functions in the models and defined as the ratio of the intersection area to the union area of the two bounding boxes. An IoU score of 1 indicates perfect alignment, while 0 indicates no overlap. An IoU loss is defined as $1 - IoU$. Mean Average Precision (mAP) measures the average precision across all classes for all $n$ images at different IoU thresholds. Specifically, mAP$_{50}$ refers to the mAP at an IoU threshold of 0.5, meaning that a predicted bounding box is considered correct if its IoU with the ground truth is greater than 50\% (see Equation~\ref{eq:detection:map50}). mAP$_{50:95}$ is a more stringent metric that averages the precision ($AP$) across multiple IoU thresholds $t$ from 0.5 to 0.95 in increments of 0.05 (see Equation~\ref{eq:detection:map5095}) -- the most widely used computer vision metric symbolic to a confidence interval. This also allows us to produce precision and recall values.
+
+\begin{small}
+\begin{equation}
+     \label{eq:iou}
+     \myequations{Intersection over Union (IoU) metric}
+    \text{IoU} = \frac{\text{\footnotesize{Area of Intersection}}}{\text{\footnotesize{Area of Union}}}.
+\end{equation}
+\end{small}
+
+\noindent AP (average precision) (see Equations \ref{eq:ap} and \ref{eq:apthreshold}) can be used to summarise a model's performance by computing the area under its precision-recall curve, using $p(r)$ - precision $p$ as a function of recall, $r$ - recall from 0 to 1, $k$ - an index used to iterate through discrete recall points, $n$ - the total number of recall points under consideration, $p(k)$ - precision $p$ at the $k$-th recall point and $r(k)$ - recall value at index $k$.
+ 
+\begin{small}
+\begin{equation}
+    \label{eq:ap}
+    \myequations{Average Precision (AP) - continuous form}
+    \text{AP} = \int_{0}^{1} p(r)\,dr
+\end{equation}
+\begin{equation}
+    \label{eq:apthreshold}
+    \myequations{Average Precision (AP) - discrete form}
+    \text{AP} = \sum_{k=0}^{n-1} \bigl[r(k) - r(k+1)\bigr] \, p(k)
+\end{equation}
+\end{small}
+
+\begin{equation}
+     \label{eq:detection:map50}
+     \myequations{Mean Average Precision at IoU threshold 0.5}
+    \text{mAP}_{50} = \frac{1}{n} \sum_{i=1}^{n} \text{AP}_{i}(\text{IoU} > 0.5)
+\end{equation}
+
+\begin{equation}
+     \label{eq:detection:map5095}
+     \myequations{Mean Average Precision across IoU thresholds 0.5 to 0.95}
+    \text{mAP}_{50:95} = \frac{1}{41n} \sum_{t=0.5}^{0.95} \sum_{i=1}^{n} \text{AP}_{i}(\text{IoU} > t)
+\end{equation}
+
+\subsubsection{(b) Inference}
+\label{ch:detection:methodology:metrics:inference}
+
+Models must also be quantitatively evaluated for inference performance. This can be defined as the time taken -- usually in milliseconds (ms) -- from after pre-processing the image until the model produces an output (before any post-processing). We do not consider end-to-end performance, as our context defines surgical tool detection as an initial step prior to downstream tasks. Due to the constraints of a low-resource setting, the models must perform with some level of real-time performance, which we benchmark at 30FPS ($\sim$ 33.3ms per frame) and 60FPS ($\sim$ 16.67ms per frame). We can also use this to define ``small models'' as those which surpass this threshold as an objective metric, rather than the less interpretable floating-point operations per second (i.e. FLOPs).
+
+% \subsection{Loss Functions}
+% \label{ch:detection:methodology:loss}
+
+% During training, each object detector optimises a composite loss that balances classification and localisation accuracy. The following paragraphs summarise the loss functions adopted by each model family used in this work, organised by their detection paradigm.
+
+% \paragraph{YOLOv8 (anchor-free).}
+% YOLOv8 predicts bounding boxes and class probabilities without predefined anchors, using a decoupled detection head with separate branches for classification, objectness (confidence that a grid cell contains an object), and bounding-box regression \citep{yaseenWhatYOLOv8InDepth2024}. The classification branch minimises a binary cross-entropy (BCE) loss, often combined with focal weighting to down-weight easy examples and focus learning on hard negatives. The objectness branch penalises false predictions of empty grid cells using a separate BCE term. The localisation branch employs a Complete Intersection over Union (CIoU) loss that measures overlap, centre-point distance, and aspect-ratio consistency between predicted and ground-truth boxes. Additionally, a Distribution Focal Loss (DFL) refines bounding-box coordinates by modelling each coordinate (left, top, right, bottom distances from the cell centre) as a discrete probability distribution over nearby bins, encouraging the network to learn sharper, more precise localisations. These components are linearly combined into a total loss:
+% \begin{equation}
+% \label{eq:detection:loss_yolov8}
+% \myequations{YOLOv8 composite loss function}
+% \mathcal{L}_{\text{YOLOv8}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{BCE}} + \lambda_{\mathrm{obj}}\,\mathcal{L}_{\mathrm{obj}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{CIoU}} + \lambda_{\mathrm{dfl}}\,\mathcal{L}_{\mathrm{DFL}},
+% \end{equation}
+% where $\lambda_{\cdot}$ are hyperparameters controlling the contribution of each term.
+
+% \paragraph{YOLOv10 (anchor-based).}
+% YOLOv10 retains a one-stage pipeline but introduces a dual label assignment training scheme to eliminate non-maximum suppression (NMS) at inference \citep{wang2024yolov10}. During training, it uses both one-to-many assignment (multiple predictions per ground truth object, providing rich supervisory signals for gradient flow) and one-to-one assignment (single best prediction per ground truth, ensuring consistent matching without NMS). The loss consists of classification and objectness terms computed using binary cross-entropy (with optional focal weighting for severe class imbalance) and a bounding-box regression term based on CIoU. Some YOLOv10 variants augment the regression loss with auxiliary penalties (e.g. MPDIoU that incorporates additional bounding box proposals, or WIoU that applies dynamic weighting to prioritise hard examples) to improve convergence on small or overlapping targets. The general form is:
+% \begin{equation}
+% \label{eq:detection:loss_yolov10}
+% \myequations{YOLOv10 composite loss function}
+% \mathcal{L}_{\text{YOLOv10}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{BCE}} + \lambda_{\mathrm{obj}}\,\mathcal{L}_{\mathrm{obj}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{CIoU}}.
+% \end{equation}
+
+% \paragraph{YOLOv11 (anchor-based).}
+% YOLOv11 enhances the YOLOv10 design by introducing three key modifications to the loss formulation \citep{jocher2024yolov11}. First, the bounding-box loss uses an enhanced CIoU (eCIoU) formulation that penalises not only the overlap ratio but also the Euclidean distance between box centres and the difference in aspect ratios with additional scaling factors, improving localisation on small and densely packed targets. Second, a Weighted Binary Cross-Entropy (WBCE) classification loss incorporates class-specific weights to mitigate data imbalance (where background or certain tool classes dominate) and stabilise gradients during training. Third, similar to YOLOv8, a distribution focal loss is applied to refine box coordinates by modelling each edge offset as a discrete probability distribution. The composite loss is:
+% \begin{equation}
+% \label{eq:detection:loss_yolov11}
+% \myequations{YOLOv11 composite loss function}
+% \mathcal{L}_{\text{YOLOv11}} = \lambda_{\mathrm{WBCE}}\,\mathcal{L}_{\mathrm{WBCE}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{eCIoU}} + \lambda_{\mathrm{dfl}}\,\mathcal{L}_{\mathrm{DFL}}.
+% \end{equation}
+
+% \paragraph{YOLOv12 (anchor-free).}
+% YOLOv12 adopts an attention-centric redesign that integrates efficient transformer-style attention modules into both the backbone and detection head, trading minimal latency for improved accuracy through hybrid convolutional-attention architecture \citep{tian_yolov12_2025}. The loss function follows a similar structure to YOLOv8, combining classification (BCE or focal loss), objectness, and bounding-box regression (CIoU or GIoU), with an optional distribution focal loss for coordinate refinement. The attention modules do not introduce new loss terms but rather enhance feature representations, allowing the existing loss functions to guide learning more effectively. The loss formulation is:
+% \begin{equation}
+% \label{eq:detection:loss_yolov12}
+% \myequations{YOLOv12 composite loss function}
+% \mathcal{L}_{\text{YOLOv12}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{BCE}} + \lambda_{\mathrm{obj}}\,\mathcal{L}_{\mathrm{obj}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{CIoU}} + \lambda_{\mathrm{dfl}}\,\mathcal{L}_{\mathrm{DFL}}.
+% \end{equation}
+
+% \paragraph{RetinaNet.}
+% RetinaNet is a one-stage detector that introduced the focal loss to address the extreme foreground-background imbalance inherent in dense detection (where the vast majority of anchor boxes correspond to background) \citep{lin_focal_2017}. The classification loss is a focal loss defined as:
+% \begin{equation}
+% \label{eq:detection:focal_loss}
+% \myequations{Focal loss for RetinaNet}
+% \mathcal{L}_{\mathrm{FL}}(p_t) = -\alpha_t\,(1 - p_t)^\gamma \log p_t,
+% \end{equation}
+% where $p_t$ is the model-estimated probability for the true class, $\alpha_t$ is a balancing factor (typically 0.25) that adjusts the contribution of positive and negative examples, and $\gamma$ is the focusing parameter (typically 2) that down-weights well-classified examples, forcing the model to focus on hard, misclassified instances. Bounding-box regression employs the smooth $\ell_1$ (Huber) loss on the differences between predicted and true box coordinates (encoded as offsets from anchor boxes). The total loss is a weighted sum:
+% \begin{equation}
+% \label{eq:detection:loss_retinanet}
+% \myequations{RetinaNet composite loss function}
+% \mathcal{L}_{\text{RetinaNet}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{FL}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{smooth-}\ell_1}.
+% \end{equation}
+
+% \paragraph{EfficientDet.}
+% EfficientDet builds upon RetinaNet, combining the focal loss (with typical parameters $\alpha=0.25$ and $\gamma=1.5$) for classification with a smooth $\ell_1$ loss for bounding-box regression \citep{tan2020efficientdet}. The network incorporates weighted bidirectional feature fusion (BiFPN with learnable weights for multi-scale feature aggregation) and compound model scaling (jointly scaling network depth, width, and input resolution), but these architectural enhancements do not introduce new loss terms. Some EfficientDet variations replace the smooth $\ell_1$ loss with IoU-based metrics (e.g. GIoU or CIoU) to further improve localisation accuracy by directly optimising box overlap. The loss formulation is:
+% \begin{equation}
+% \label{eq:detection:loss_efficientdet}
+% \myequations{EfficientDet composite loss function}
+% \mathcal{L}_{\text{EfficientDet}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{FL}} + \lambda_{\mathrm{box}}\,\mathcal{L}_{\mathrm{smooth-}\ell_1}.
+% \end{equation}
+
+% \paragraph{DETR and transformer-based detectors.}
+% DETR formulates detection as a set prediction problem, eliminating hand-crafted anchors and NMS through end-to-end learning \citep{carion2020detr}. Its training objective uses bipartite matching (Hungarian algorithm) to assign predicted boxes to ground-truth objects in a one-to-one manner, minimising the total matching cost across all predictions. For each matched pair, the classification loss is a cross-entropy computed over all possible classes plus a special ``no-object'' category (representing background). The localisation loss combines an $\ell_1$ loss on the box coordinates (measuring absolute coordinate differences) with a Generalised IoU (GIoU) loss (penalising both overlap and the area of the smallest enclosing box, encouraging predictions to be close even when IoU is zero). These losses are weighted and summed over all predictions:
+% \begin{equation}
+% \label{eq:detection:loss_detr}
+% \myequations{DETR composite loss function}
+% \mathcal{L}_{\text{DETR}} = \lambda_{\mathrm{cls}}\,\mathcal{L}_{\mathrm{CE}} + \lambda_{\mathrm{L1}}\,\mathcal{L}_{\ell_1} + \lambda_{\mathrm{GIoU}}\,\mathcal{L}_{\mathrm{GIoU}}.
+% \end{equation}
+
+% \paragraph{RT-DETR and DTX.}
+% RT-DETR (Real-Time DETR) inherits DETR's set-based formulation but introduces an efficient hybrid encoder (combining multi-scale CNN features with sparse transformer layers) and uncertainty-minimal query selection to accelerate convergence \citep{wang_rt-detrv3_2024}. The loss function remains structurally similar to DETR, using bipartite matching with cross-entropy for classification and $\ell_1$ plus GIoU for localisation, but may incorporate auxiliary losses at intermediate decoder layers (hierarchical dense positive supervision) during training to provide richer gradient signals. DTX (Dense Transformer Network) similarly adopts the DETR framework but introduces dense query selection (generating more object queries from feature maps rather than learning them from scratch) and simplified decoder layers \citep{loza_realtime_2024}. The loss formulation follows DETR's structure with potential adjustments to loss weights or the addition of auxiliary supervision terms to speed up convergence.
+
+% \paragraph{RF-DETR.}
+% RF-DETR (Robust Features DETR) leverages robust features from a self-supervised DINOv2 Vision Transformer backbone and integrates Deformable-DETR design choices (multi-scale deformable attention modules that attend to sparse sampling locations) \citep{sapkota_rf-detr_2025}. The loss function combines classification (cross-entropy), $\ell_1$ coordinate regression, and GIoU terms, similar to DETR, but benefits from the improved feature representations provided by the pretrained backbone. The frozen DINOv2 features reduce the burden on the loss function to learn discriminative representations from scratch, allowing faster convergence with the same loss formulation.
+
+% \paragraph{DINOv3.}
+% DINOv3 provides self-supervised Vision Transformer backbones with a lightweight DETR detection adapter (a few additional transformer layers and prediction heads) trained on top of frozen backbone features \citep{simeoni_dinov3_2025}. The detection adapter uses the standard DETR loss formulation: bipartite matching followed by cross-entropy classification loss and combined $\ell_1$ plus GIoU localisation loss. The key advantage is that the frozen DINOv3 backbone provides strong patch-level embeddings without task-specific training, enabling competitive detection accuracy with minimal fine-tuning of the adapter layers.
+
+% \paragraph{SIMO (ART-Net reimplementation).}
+% The SIMO model is a reimplementation of the ART-Net architecture, which was originally designed for multi-task learning encompassing tool presence classification, segmentation, and geometric keypoint detection \citep{hasan_detection_2021}. For bounding-box detection (used in this work), SIMO relies on standard cross-entropy loss for tool presence classification and smooth $\ell_1$ or IoU-based regression loss for bounding boxes derived from segmentation masks. The original ART-Net framework included additional geometric loss terms (e.g. keypoint localisation using $\ell_2$ distance, algebraic pose constraints) that are not applicable when only bounding-box annotations are available, resulting in suboptimal performance compared to models explicitly designed for bounding-box detection.
+
+% \paragraph{Discussion.}
+% In summary, most one-stage detectors employ a combination of cross-entropy or focal loss for classification (to handle class imbalance and focus on hard examples), IoU-based metrics (CIoU, GIoU, or eCIoU) for bounding-box regression (to directly optimise overlap and geometric alignment), and auxiliary terms such as objectness losses or distribution focal losses to refine predictions. Anchor-free models (YOLOv8, YOLOv12) simplify training by predicting box centres and sizes directly from each feature map location, while anchor-based models (YOLOv10, YOLOv11) still rely on predefined grid cells but incorporate enhanced IoU losses and class-balanced classification to improve accuracy. RetinaNet and EfficientDet use focal loss to handle the extreme foreground-background imbalance in dense anchor-based detection. Transformer-based models (DETR, RT-DETR, RF-DETR, DTX, DINOv3) use bipartite matching and combine $\ell_1$ and GIoU losses to train end-to-end detectors without NMS, trading increased training complexity for global context modelling and set-based prediction.
+
+\section{Results and Discussion}
+\label{ch:detection:results}
+
+In this section, we present and discuss the results, analysing the quantitative performance metrics, generalisability across different datasets, and the impact of model optimisation techniques on inference speed and accuracy.
+
+\subsection{Quantitative Analysis of Model Performance}
+\label{ch:detection:results:quantitative}
+
+Table~\ref{tab:detection:modelresults} presents the comprehensive benchmark results of all tested models on the in-house dataset. The anchor-free YOLOv8-X model was the most accurate, achieving a mAP$_{50}$ of 99.5\% and a mAP$_{50:95}$ of 96.6\% on the test set with an inference time of 21.7ms, approximately 46 frames-per-second (FPS), demonstrating its effectiveness in real-time surgical tool detection. The most efficient model was YOLOv11-N, achieving a mAP$_{50}$ of 99.5\% (±0\%) and a mAP$_{50:95}$ of 94.5\% (-2.1\%) at 1.7ms/588FPS (with only 2.6 million parameters and 5.2MB weights, $\sim$ 26x less than YOLOv8-X at 131MB).
+
+Direct model comparisons show that there was not necessarily a correlation between higher accuracy and using a more complex architecture. It is possible that smaller networks generalised better and faster than larger models. Though the different YOLO versions vary in many other properties, which could be investigated further, we notice that they all perform very similarly. In fact, some of the results are so similar (especially those above $99\%$, within a single percentage point of each other) that some discrepancy in the results could be due to labelling bias. Even though it could be expected that the anchor-free property of YOLOv8 could be better suited for detecting laparoscopic tools (whose aspect ratios can change drastically with varying orientations, positions and camera angles), we see no significant differences in performance.
+
+RetinaNet may have been an exception to this due to anchor-box optimisation, which resulted in an almost perfect mAP$_{50}$ score. The reimplemented SIMO vastly underperformed compared to the original results -- its twin-head design optimised for segmentation under-utilises bounding-box supervision, requiring keypoints (missing in our data, resulting in poorer performance). Likewise, many of the transformer-based models did not outperform the convolution-based methods. The DETR's low recall could be attributed to its slow bipartite-matching convergence on small objects and requiring large-scale data to converge, which our dataset cannot provide. Like EfficientDet and DETR, these models likely all require better configuration for improved results, as it is surprising these models were so poor compared to the YOLO methods.
+
+\input{tables/detection/detection-quantitative}
+
+\subsection{Intra- and Cross-Domain Generalisation Results}
+\label{ch:detection:results:generalisation}
+
+Our experiments highlight a fundamental discrepancy between controlled training environments and actual clinical scenes (see Table~\ref{tab:detection:modelresults} and Table~\ref{tab:generalisedresults}). These disparities are characterised by higher image resolution, more distinct edges, straightforward scenes with less background motion, lack of occlusion, smoke, glare and other major visual artefacts, all leading to more straightforward scenes. Consequently, while YOLO-based models can reach near-perfect instance detection in the surgical training setting, we observed mAP$_{50:95}$ drops of $\sim$ 20\%, up to $\sim$ 50\% on in-vivo data.
+
+The methods perform remarkably similarly (better in some cases) on the external validation EndoVis 2015 dataset compared to the ART-Net dataset. However, there are clear and consistent extreme drops on the WMU dataset, illustrating problems with more considerable variation in surgical training environments due to specific features which may or may not be present (see Section~\ref{ch:detection:datasets:wmu}). This suggests the over-fitting problem was due to the data distribution shift rather than the models themselves or training configuration. Thus, models should be trained using various setups with different tools and backgrounds to improve generalisation. We noticed much better performance when fine-tuning using some sample frames of the WMU dataset (pre-validation), and are confident in the generalisability of these models, contingent on the distribution of the training data. Nevertheless, due to the lack of generalisation after applying various techniques to reduce over-fitting, we see models did so anyway and were unable to handle the data distribution shift.
+
+\input{tables/detection/detection-generalisation}
+
+\normalsize
+
+\subsection{Simulated Resource-Constrained Results}
+\label{ch:detection:results:compilation}
+
+Table~\ref{tab:compilationresults} contains the inference speed and accuracy results using the simulated low-cost hardware\footnote{All power settings (15W, 25W and maximum power) were tested using both only with the CPU and also with the GPU. Overall, it could be observed that using more power for the device did not significantly impact the inference time, meaning parallel inference could be considered in future work.}.
+Interestingly, we do not witness a drop in performance through compilation at FP32 and FP16. Thus, we hypothesise three potential explanations: (i) the models may have partially over-fit on the initial training data. In such cases, the decision boundaries are overly sharp, and quantisation to FP16 does not introduce sufficient perturbation to degrade predictions. Ideally, models should learn just enough structure to generalise; here, excess memorisation may have led to a form of quantisation-invariance, preserving accuracy despite reduced precision. (ii) The calibration set of 100 randomly-selected images, while balanced across the dataset, may have been too limited in size or complexity to expose edge cases. If calibration images are overly simple (e.g. clear tool visibility, minimal occlusion), then TensorRT's quantisation ranges are optimised for non-challenging scenes, which artificially preserves performance. A larger, more diverse calibration subset with complex scenarios (occlusion, blur, atypical lighting) would provide a more robust estimate of quantisation sensitivity. (iii) Even the smallest YOLO Nano variants are already highly expressive relative to the simplicity of the laparoscopic training task, which has low scene variability compared to in-vivo surgery. This architectural headroom means that even after precision reduction, the representational capacity remains sufficient. This raises the possibility that even smaller architectures or bespoke, lightweight models could achieve comparable performance at even higher efficiency.
+
+\input{tables/detection/detection-compilation}
+
+\subsection{Qualitative Results}
+\label{ch:detection:results:qualitative}
+
+\Cref{fig:detection:detections} shows some sample frames with labelled tools and predictions. Based on \cref{tab:detection:modelresults}, the given YOLO configurations displayed swift convergence, with a usable model after a handful of epochs. RetinaNet performed best in instances of partial occlusion, overlap, or abnormal aspect ratios, suggesting the anchor-box optimisation assisted in its performance under challenging examples. In general, we do notice that the YOLOv10 and YOLOv11 models seemed to capture some difficult cases better than YOLOv8, especially when the tool tip was occluded in the scene. The SIMO, EfficientDet and DETR models seemed to approximate the position of the tool in the image but were not very precise with bounding box locations. In transformer-based models, we see a loss of bounding-box precision when the tool overlays or contacts the pegs, particularly at the tool tip, due to transient peg-tool occlusions, specular highlights that flatten local gradients, and similarity in shape/texture, which together make the tool tip boundary ambiguous for attention-based decoders.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{detection/detections and labels.png}
+    \caption{\textbf{Sample Tool Detection Results using YOLOv8-X.}}
+    \label{fig:detection:detections}
+\end{figure}
+
+\subsection{Limitations}
+\label{ch:detection:results:limitations}
+
+Due to occasional tool occlusion, human bias in labelling makes some results challenging to interpret quantitatively. One model may have a slightly worse accuracy score, but it is better when evaluated qualitatively. Not all annotations were performed by the same person, introducing a lack of inter-annotator agreement. Furthermore, a more detailed hyperparameter search, training-epoch sensitivity analysis or architectural ablations could have been performed to investigate the non-YOLO models further. Similarly, a deeper ablation or theoretical insight explaining how specific architectural elements (e.g. heads, attention blocks, or anchor generation) influence the discrepancy of results between anchor-based and anchor-free models in the laparoscopic context. In addition, we did not design bespoke architectures tailored specifically for laparoscopic tool detection; instead, we adapted existing general-purpose object detection frameworks, which may limit optimal performance in this domain (with the exception of DTX as a recent SOTA method in the laparoscopic tool detection task). A balance between architectural innovations to deal with discrepancies in in-vivo data should be tested to maintain real-time performance on constrained hardware.
+
+Moreover, whilst only compilation results of FP32 and FP16 were reported, compilation with INT8 was tested. Whilst it improved inference speeds up to 50\% compared to FP16, it resulted in an unfavourable $\sim$ 1\% reduction in mAP$_{50}$ and $\sim$ 20\% reduction in mAP$_{50:95}$; hence, these results were discarded. We only compiled the YOLO models due to the simplified compilation process provided by the Ultralytics library, as not all models can be compiled through TensorRT \citep{ultralyticsYOLOv8}. The compilation experiments were further restricted by the use of a single embedded hardware platform, and calibration was conducted on a relatively small validation subset, which may not fully capture accuracy degradation under quantisation. Future work should examine cross-device reproducibility, energy-per-frame measurements, and larger calibration sets to improve the robustness of deployment conclusions.
+
+\section{Chapter Summary}
+\label{ch:detection:conclusion}
+
+In low-resource settings, there is a critical need for skilled surgeons. Alternative training processes that include computer-assisted surgical skill evaluation are essential to address this gap. Using tool detection, surgical videos can be leveraged to derive insights into surgical skill assessment. 
+Thus, this chapter tests multiple anchor-based and anchor-free deep learning SOTA models with various hardware configurations on a newly curated in-house laparoscopic box-trainer dataset. Overall, the anchor-free YOLOv8-X model was the most accurate, achieving mAP$_{50}$ of 99.5\% and mAP$_{50:95}$ of 96.6\% with an inference time of 23.5ms/\,$\sim$ 42.6FPS on an NVIDIA Jetson Orin Nano 8GB (comparable low-cost hardware which could be expected in a resource-constrained environment). The most efficient model was YOLOv11-N, providing 3.1ms/$\sim$ 322.6FPS with a performance difference of +0\% mAP$_{50}$ and --2.1\% mAP$_{50:95}$. The results highlight the models' potential for effective real-time detection of surgical tools and are suitable for further downstream assessment of surgical skills, even in resource-constrained environments.
+
+\subsection{Main Contributions}
+\label{ch:detection:summary:contributions}
+
+This chapter presented a comprehensive benchmarking study of SOTA object detection models for laparoscopic tool detection in resource-constrained environments. Though we do not propose any methodological innovations, this work's novelty lies in systematic benchmarking and deployment of SOTA detectors to determine, under controlled and reproducible real-world conditions, how existing architectures of very different sizes behave when compiled and deployed on low-cost hardware. This work provides the first systematic benchmark of SOTA anchor-based and anchor-free object detection models for laparoscopic tool detection, explicitly targeting deployment in RCEs. We compare performance across four datasets (in-house, WMU, ART-Net and EndoVis), analyse cross-domain generalisation gaps, and quantify real-time feasibility on NVIDIA Jetson Orin Nano edge-computing devices. These results establish practical deployment baselines and inform future integration of tool detection into automated surgical skill assessment. 
+
+\subsection{Conclusions}
+\label{ch:detection:summary:conclusions}
+
+Despite increasing research on laparoscopic tool detection, few studies articulate how these methods translate to RCEs or tangibly improve surgical training. This chapter investigates multiple SOTA object detection architectures on the newly curated in-house laparoscopic box-trainer dataset, emphasising real-time performance on low-cost embedded devices. We successfully show the potential of standard SOTA models, especially the YOLO series, for exceedingly fast, generalisable and accurate laparoscopic tool detection. We have demonstrated that these methods can be used as backbones for more complex deep learning architectures of surgical skill assessment models for deployment in RCEs to increase and quicken the throughput of surgical trainees.
+
+Our findings establish that the YOLO family, particularly Nano variants, provides the most practical balance of accuracy, deployment simplicity, and real-time performance for embedded surgical training applications. These models can serve as robust backbones for automated skill assessment systems in resource-constrained environments, enabling scalable and objective surgical training. In particular, our findings suggest that the YOLO family provides the most practical balance of accuracy, ease of training, and deployment simplicity, supported by well-maintained frameworks such as Ultralytics. Compilation with TensorRT was straightforward for YOLO models, highlighting their suitability for integration into embedded workflows. Based on our experiments, the Nano variants (e.g. YOLOv11-N) consistently achieved performance comparable to larger counterparts but with markedly higher inference speeds. We therefore recommend prioritising Nano models in resource-constrained or embedded contexts, as they maximise throughput without sacrificing accuracy. For training, careful but not exhaustive hyperparameter optimisation was sufficient, indicating that lightweight models can be robustly adapted to laparoscopic domains with limited compute. For deployment, FP16 compilation should be preferred for balancing accuracy and speed, while INT8 may be considered only when extreme efficiency gains are required, given its associated drop in mAP. Overall, the evidence supports adopting lightweight YOLO Nano models as the default configuration for embedded laparoscopic applications, reserving larger models only when domain-specific accuracy requirements demonstrably justify the latency overhead.
+
+\section*{List of Publication}
+\label{ch:detection:publications}
+
+\begin{itemize}
+    \item Choudhry, OS; Ali, SS; Biyani, CS; and Jones, DP., 2025. \textbf{Real-Time Tool Detection in Laparoscopic Datasets for Surgical Training in Low-Resource Settings.} In Joint 17\textsuperscript{th} AE-CAI Workshop\footnote{AE-CAI (Augmented Environments for Computer Assisted Interventions), CARE (Computer Assisted and Robotic Endoscopy) and OR 2.0 (Context-Aware Operating Theaters).} at 28\textsuperscript{th} International Conference on Medical Image Computing and Computer Assisted Intervention. Accepted for Special Issue Proceedings in IET Healthcare Technology Letters. Wiley.
+\end{itemize}
+
+\clearpage
+\phantomsection
+\label{ch:detection:bibliography}
+{\footnotesize
+\bibliographystyle{config/lsharvard}
+\bibliography{references}
+}
