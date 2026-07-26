@@ -2,6 +2,12 @@
 
 This repository consolidates several of my academic papers and manuscripts into a single archive. It brings together a PhD transfer report and conference/society submissions spanning AI in education and surgical/clinical research, preserving the LaTeX/Markdown source, figures, data, and final compiled documents.
 
+[![Papers](https://img.shields.io/badge/Papers-4%20manuscripts-1f4e79?style=flat-square)](#contents)
+![Venues](https://img.shields.io/badge/Venues-IEEE%20EDUCON%20%7C%20IEEE%20FIE%20%7C%20ALSGBI-0057B8?style=flat-square)
+![Built with](https://img.shields.io/badge/Built%20with-LaTeX-008080?style=flat-square&logo=latex&logoColor=white)
+![Type](https://img.shields.io/badge/Type-snapshot%20archive-lightgrey?style=flat-square)
+[![Licence](https://img.shields.io/badge/Licence-CC%20BY%204.0-orange?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
+
 ## Contents
 
 | Folder | Venue | Topic |

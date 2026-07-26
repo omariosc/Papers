@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: >-
+  Papers: consolidated archive of academic manuscripts
+message: 'If you use this work, please cite it as below.'
+type: software
+authors:
+  - given-names: Omar
+    family-names: Choudhry
+    affiliation: School of Computing, University of Leeds
+    website: 'https://omarchoudhry.co.uk'
+repository-code: 'https://github.com/omariosc/Papers'
+url: 'https://github.com/omariosc/Papers'
+abstract: >-
+  Consolidated snapshot archive of academic papers and manuscripts, spanning a PhD transfer report on AI-driven surgical skill training in low- and middle-income countries, IEEE EDUCON 2026 and IEEE FIE 2026 engineering-education papers, and an ALSGBI 2025 systematic review and meta-analysis. LaTeX source, figures, data and compiled documents are preserved.
+keywords:
+  - academic-papers
+  - latex
+  - surgical-ai
+  - engineering-education
+  - systematic-review
+  - archive
+license: MIT
